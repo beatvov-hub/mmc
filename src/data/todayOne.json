@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-11-30",
   "entries": [
     {
       "date": "2026-08-28",
@@ -4416,6 +4416,60 @@
         }
       ],
       "license": "Apache License 2.0 (Zulip software)"
+    },
+    {
+      "date": "2026-11-30",
+      "slug": "espanso-expand-editorial-fix-request-template-free-open-source",
+      "useCategory": "文書・データ整理",
+      "name": "Espanso",
+      "category": "Text Expander / GPL-3.0 OSS",
+      "officialUrl": "https://espanso.org/",
+      "summary": "Espansoは、短い合図を入力すると、登録した定型文や複数行のひな形へ置き換えるテキスト展開ツールです。",
+      "whyToday": "記事の修正依頼では、URLや該当箇所、直したい内容のどれかが抜けると、確認のやり取りを重ねることがあります。Espansoなら入力した合図を同じ項目のひな形に展開でき、依頼の書き出しをそろえられます。",
+      "useFor": "例えば、編集者が記事の表記修正を依頼する想定例です。Windows用Espansoを入れ、公開記事のURL・該当箇所・修正案を並べた複数行のひな形をmatch/base.ymlへ登録し、固有の合図を決めます。メモ帳で「:proof」と入力して改行と項目の並びを確かめてから、必要に応じてCMS等の入力欄で使います。得られるのは、必要事項から書き始められる依頼文のひな形です。最初は公開情報とダミー文面で、意図しない展開が起きないかも確認します。実機検証は未実施です。",
+      "recommendedFor": {
+        "employeeId": "MMC-011",
+        "reason": "編集主任のコトちゃんに、修正依頼に必要な対象URL・該当箇所・原文・修正案・確認元を並べるテンプレート文面と短い合図を設計してもらい、編集担当者が使える設定案を受け取る想定です。"
+      },
+      "keiComment": "依頼の書き出しに必要な項目を決めておけば、編集者と確認者の間で場所や根拠を聞き直す手間を抑えられます。古いURLや会社名を固定文に入れるとそのまま展開されるので、更新頻度の低い項目だけをひな形に含めるのがよさそうです。",
+      "verifiedAt": "2026-11-30",
+      "status": "published",
+      "pricing": "EspansoはGPL-3.0ライセンスのオープンソースソフトウェアとして無償で利用できます。この例の静的な文章展開に外部APIやホスティングは不要です。",
+      "conditions": "Windows用Espansoの導入と、設定ファイルmatch/base.ymlを編集できる環境が必要です。短縮合図と置換文をYAMLのmatches項目に記述します。共有端末へ導入する場合は社内のソフトウェア利用ルールを確認してください。",
+      "license": "GNU General Public License v3.0 (GPL-3.0)",
+      "notes": "Espansoは入力した文字を定型文へ展開するデスクトップソフトウェアで、Agent SkillやMCPサーバーではありません。",
+      "archiveTitle": "Espansoで記事の修正依頼ひな形を一発入力できる？",
+      "archiveDescription": "記事の修正依頼に対象URLや該当箇所を書き忘れがちな編集担当向けに、Espansoで複数行テンプレートを短い合図から入力する方法を紹介。無料で使える範囲と誤展開の防ぎ方も確認します。",
+      "forWho": "記事の修正依頼でURLや該当箇所などを書き漏らし、相手との確認往復が増えがちな編集・広報担当者向けです。",
+      "cautions": "Espansoは登録文を入力する仕組みで、依頼内容の正確さを検査するものではありません。アプリをまたいで短縮合図が展開されることがあるため、固有の合図を選び、機密情報や変わりやすい値は定型文に固定しないでください。",
+      "faq": [
+        {
+          "question": "複数行のひな形も登録できますか？",
+          "answer": "はい。公式ドキュメントでは置換文に改行を含める方法として、改行コードまたはYAMLの複数行文字列を示しています。"
+        },
+        {
+          "question": "Espansoは修正内容の正しさも確認しますか？",
+          "answer": "いいえ。登録した合図を置換文へ展開するテキスト入力ツールです。対象箇所や修正案、参照元の確認は利用者が行います。"
+        }
+      ],
+      "officialSources": [
+        {
+          "label": "Espanso公式インストールページ（Windows版）",
+          "url": "https://espanso.org/install/"
+        },
+        {
+          "label": "Espanso公式Getting Started（matchesの作成手順）",
+          "url": "https://espanso.org/docs/get-started/"
+        },
+        {
+          "label": "Espanso公式Matches Basics（複数行置換）",
+          "url": "https://espanso.org/docs/matches/basics/"
+        },
+        {
+          "label": "Espanso公式GitHubライセンス（GPL-3.0）",
+          "url": "https://github.com/espanso/espanso/blob/dev/LICENSE"
+        }
+      ]
     }
   ]
 }
