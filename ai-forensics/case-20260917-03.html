@@ -3,17 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Geminiの連携アプリは、切断と活動削除を別々に行う｜AI鑑識室｜毎日見るコワークス</title>
-    <meta name="description" content="Googleは、GeminiのPersonal IntelligenceでGoogle Photos、YouTube、Workspace、検索サービスなどを連携でき、メール、ファイル、写真、位置情報などが個人向けの応答に使われ得ると案内しています。連携アプリを切断したり連携元でデータを消したりしても、Gemini Apps Activityからは自動削除されません。Keep Activityがオンなら、連携アプリ由来の情報を含む活動はGoogleサービス改善・生成AIモデルの改善に使われ得ます。連携を止める操作と、残った活動を削除する操作を分ける記事です。" />
+    <title>Geminiの連携を外したら過去の情報も消える？ 個人向け機能の対象と履歴の確認｜AI鑑識室｜毎日見るコワークス</title>
+    <meta name="description" content="GoogleのPersonal Intelligenceは段階的に提供され、18歳以上の個人Googleアカウントが対象です。アプリの接続を解除しただけでは、過去のチャットに含まれる情報は自動では消えません。接続と該当チャット、履歴やデータ利用の設定を分けて確認します。" />
     <link rel="canonical" href="https://mainichi-miru.com/ai-forensics/case-20260917-03" />
-<meta property="og:title" content="Geminiの連携アプリは、切断と活動削除を別々に行う｜AI鑑識室｜毎日見るコワークス" />
-    <meta property="og:description" content="Googleは、GeminiのPersonal IntelligenceでGoogle Photos、YouTube、Workspace、検索サービスなどを連携でき、メール、ファイル、写真、位置情報などが個人向けの応答に使われ得ると案内しています。連携アプリを切断したり連携元でデータを消したりしても、Gemini Apps Activityからは自動削除されません。Keep Activityがオンなら、連携アプリ由来の情報を含む活動はGoogleサービス改善・生成AIモデルの改善に使われ得ます。連携を止める操作と、残った活動を削除する操作を分ける記事です。" />
+<meta property="og:title" content="Geminiの連携を外したら過去の情報も消える？ 個人向け機能の対象と履歴の確認｜AI鑑識室｜毎日見るコワークス" />
+    <meta property="og:description" content="GoogleのPersonal Intelligenceは段階的に提供され、18歳以上の個人Googleアカウントが対象です。アプリの接続を解除しただけでは、過去のチャットに含まれる情報は自動では消えません。接続と該当チャット、履歴やデータ利用の設定を分けて確認します。" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://mainichi-miru.com/ai-forensics/case-20260917-03" />
 <meta property="og:image" content="https://mainichi-miru.com/image/top005.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="../favicon.ico" />
     <link rel="stylesheet" href="../styles.css?v=20261016-logo" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Geminiの連携を外したら過去の情報も消える？ 個人向け機能の対象と履歴の確認", "description": "GoogleのPersonal Intelligenceは段階的に提供され、18歳以上の個人Googleアカウントが対象です。アプリの接続を解除しただけでは、過去のチャットに含まれる情報は自動では消えません。接続と該当チャット、履歴やデータ利用の設定を分けて確認します。", "datePublished": "2026-09-17", "mainEntityOfPage": "https://mainichi-miru.com/ai-forensics/case-20260917-03", "inLanguage": "ja", "dateModified": "2026-11-29"}</script>
     <!-- GOOGLE_TAG_START -->
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-35Q8QP7V1W"></script>
@@ -29,8 +30,7 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9855736132276938"
       crossorigin="anonymous"></script>
     <!-- ADSENSE_END -->
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Geminiの連携アプリは、切断と活動削除を別々に行う", "description": "Googleは、GeminiのPersonal IntelligenceでGoogle Photos、YouTube、Workspace、検索サービスなどを連携でき、メール、ファイル、写真、位置情報などが個人向けの応答に使われ得ると案内しています。連携アプリを切断したり連携元でデータを消したりしても、Gemini Apps Activityからは自動削除されません。Keep Activityがオンなら、連携アプリ由来の情報を含む活動はGoogleサービス改善・生成AIモデルの改善に使われ得ます。連携を止める操作と、残った活動を削除する操作を分ける記事です。", "datePublished": "2026-09-17", "mainEntityOfPage": "https://mainichi-miru.com/ai-forensics/case-20260917-03", "inLanguage": "ja"}</script>
-</head>
+  </head>
   <body class="subpage ai-forensics-page forensics-article-page">
     <!-- SITE_HEADER_START -->
     <header class="site-header" aria-label="サイトヘッダー">
@@ -64,7 +64,7 @@
       <nav class="profile-breadcrumb forensics-breadcrumb" aria-label="パンくずリスト">
         <a href="../">ホーム</a>
         <a href="./">AI鑑識室</a>
-        <strong>Geminiの連携アプリは切断後に活動も削除する</strong>
+        <strong>Gemini連携の解除と履歴を確認</strong>
         <a class="profile-back" href="./">記事一覧へ戻る</a>
       </nav>
 
@@ -75,16 +75,17 @@
               <span>セキュリティ・権限</span>
               <span>標準</span>
               <time datetime="2026-09-17">2026.09.17</time>
+              <span>更新 <time datetime="2026-11-29">2026.11.29</time></span>
             </div>
-            <h1>Geminiの連携アプリは、切断と活動削除を別々に行う</h1>
-            <p>Googleは、GeminiのPersonal IntelligenceでGoogle Photos、YouTube、Workspace、検索サービスなどを連携でき、メール、ファイル、写真、位置情報などが個人向けの応答に使われ得ると案内しています。連携アプリを切断したり連携元でデータを消したりしても、Gemini Apps Activityからは自動削除されません。Keep Activityがオンなら、連携アプリ由来の情報を含む活動はGoogleサービス改善・生成AIモデルの改善に使われ得ます。連携を止める操作と、残った活動を削除する操作を分ける記事です。</p>
-            <ul class="forensics-target-list"><li>GeminiへGmail、Google Photos、Workspaceなどを連携する人</li><li>連携を外した後のGemini Apps Activityを確認したい人</li></ul>
+            <h1>Geminiの連携を外したら過去の情報も消える？ 個人向け機能の対象と履歴の確認</h1>
+            <p>GoogleのPersonal Intelligenceは段階的に提供され、18歳以上の個人Googleアカウントが対象です。アプリの接続を解除しただけでは、過去のチャットに含まれる情報は自動では消えません。接続と該当チャット、履歴やデータ利用の設定を分けて確認します。</p>
+            <ul class="forensics-target-list"><li>個人向けGeminiにGmailやGoogleフォトなどを連携する人</li><li>連携解除後のチャットや利用設定を確認したい人</li></ul>
             <ul class="pill-list forensics-article-tags"><li>Gemini</li><li>Connected Apps</li><li>Personal Intelligence</li><li>Gemini Apps Activity</li><li>Gmail</li><li>Google Drive</li></ul>
           </div>
           <div class="forensics-level" aria-label="確認レベル">
             <div class="forensics-level-head">
               <strong>確認レベル 4</strong>
-              <span>Gemini連携は、切断・活動削除・Keep Activityを別々に確認する</span>
+              <span>個人向けの対象条件・接続解除・チャット削除を確認</span>
             </div>
             <div class="forensics-level-meter" aria-hidden="true">
               <span class="forensics-level-dot is-active">1</span>
@@ -94,16 +95,16 @@
               <span class="forensics-level-dot">5</span>
             </div>
             <small>危険度ではなく、必要な確認の程度を表しています。</small>
-            <p>連携を外した後はGemini Apps Activityを削除し、今後の扱いはKeep Activityで確認しましょう。</p>
+            <p>対象の個人アカウントとアプリ連携を確認し、必要に応じて該当するチャットも見直しましょう。</p>
           </div>
         </header>
 
         <section class="forensics-article-section">
           <div class="forensics-step-label">Step 1</div>
           <h2>身近な事例を知る</h2>
-          <article class="scenario-card"><h3>Geminiから仕事用DriveとGmailを外したが、過去に使った情報も消えたか不安</h3><p>業務資料やメールを探すためにGeminiへ連携しましたが、用途が終わったため接続を外しました。連携元のファイルを消せばGemini側の活動も消えるのか、設定をどこまで見直せばよいか知りたい状況です。</p></article>
+          <article class="scenario-card"><h3>個人のGmailとGeminiの連携を外したが、過去の情報も消えたか不安</h3><p>個人のメールをGeminiで探した後、接続を外しました。以前の会話に含まれる情報も消えるのか確認したい状況です。</p></article>
 
-          <aside class="scenario-note"><strong>なぜ確認が必要？</strong><p>連携の切断、連携元データの削除、Gemini Apps Activityの削除、Keep Activityの設定は別の操作です。どれか一つだけで過去・今後の扱いを全て変えたと決めつけないことが重要です。</p></aside>
+          <aside class="scenario-note"><strong>なぜ確認が必要？</strong><p>連携の解除、連携元データの削除、Geminiのチャットの削除は別の操作です。</p></aside>
         </section>
 
         <section class="forensics-article-section forensics-question" data-forensics-question data-recommended="disconnect-and-delete">
@@ -115,8 +116,8 @@
               <label class="forensics-choice-card" data-choice-card>
                 <input type="checkbox" value="disconnect-and-delete" data-choice-id="disconnect-and-delete" />
                 <span>
-                  <strong>連携アプリを切断し、Gemini Apps Activityを確認・削除し、Keep Activityも見直す</strong>
-                  <small>連携解除と活動削除は別の操作です。</small>
+                  <strong>接続を解除し、情報を含むチャットと履歴・利用設定を確認する</strong>
+                  <small>接続解除と過去のチャット削除は別です。</small>
                 </span>
               </label>
               <label class="forensics-choice-card" data-choice-card>
@@ -139,9 +140,9 @@
           <div class="forensics-answer-result" data-answer-result hidden tabindex="-1">
             <p class="forensics-answer-empty" data-answer-empty hidden>まず一つ以上選んでから確認してみてください。</p>
             <strong>推奨される行動</strong>
-<ul><li>連携アプリを切断し、Gemini Apps Activityを確認・削除し、Keep Activityも見直す</li></ul>
+<ul><li>接続を解除し、情報を含むチャットと履歴・利用設定を確認する</li></ul>
             <p>選んだカードの表示を見ながら、今回はどの行動が安心につながるか確認できます。</p>
-            <p>Personal Intelligenceで連携を切り、Gemini Apps Activityで過去の活動を削除し、今後の活動をKeep Activity設定で確認します。</p>
+            <p>Googleは、連携アプリから取得した情報をGeminiが再び使用しないようにするには、対象アプリの接続解除と、その情報を含むすべてのチャットの削除の両方を案内しています。</p>
           </div>
         </section>
 
@@ -151,23 +152,28 @@
           <div class="inspection-grid">
             <article class="inspection-card priority-high">
               <span>優先して確認</span>
-              <h3>連携しているアプリ</h3>
-              <p>Photos、YouTube、Workspace、検索サービスなど、どのアプリをGeminiへ連携しているか確認します。</p>
+              <h3>利用できるアカウント</h3>
+              <p>Personal Intelligenceは段階的に提供され、Googleの現行案内では18歳以上の個人Googleアカウントとオンの履歴設定が必要です。仕事用・学校用・管理対象アカウントでは利用できません。</p>
             </article>
             <article class="inspection-card priority-high">
               <span>優先して確認</span>
-              <h3>Gemini Apps Activity</h3>
-              <p>アプリ切断や連携元データの削除では、この活動は自動削除されません。</p>
+              <h3>アプリ連携の確認</h3>
+              <p>パソコン版Geminiの「設定とヘルプ」→「パーソナル インテリジェンス」→「アプリ連携」で対象アプリを確認し、必要に応じて接続を解除します。</p>
             </article>
             <article class="inspection-card priority-high">
               <span>優先して確認</span>
-              <h3>Keep Activity</h3>
-              <p>オンの場合、連携アプリ由来の情報を含む活動がGoogleサービス・生成AIの改善に使われ得ます。</p>
+              <h3>過去のチャット</h3>
+              <p>Googleは接続を解除しただけでは過去のチャットの情報を使用する可能性があり、チャットだけを削除しても連携アプリから情報を取得する可能性があると説明しています。必要に応じて対象情報を含むすべてのチャットと連携を別々に確認します。</p>
+            </article>
+            <article class="inspection-card priority-high">
+              <span>優先して確認</span>
+              <h3>連携元のデータと反映</h3>
+              <p>連携元のGmailやGoogleフォトでデータを削除・更新した場合、Geminiの体験への反映まで数日かかることがあります。Gemini側のチャット削除は連携元のデータ削除とは別です。</p>
             </article>
             <article class="inspection-card priority-medium">
               <span>できれば確認</span>
-              <h3>他サービス側のデータ</h3>
-              <p>Gemini Apps Activityを削除しても、他のGoogleサービスが保存するデータは別に管理されます。</p>
+              <h3>履歴とデータ利用</h3>
+              <p>履歴への保存と、チャット内容や音声・動画のモデル学習などへの利用はそれぞれ確認します。詳しい条件やフィードバック送信時の扱いはGoogleの最新のプライバシー案内を確認します。</p>
             </article>
           </div>
         </section>
@@ -175,7 +181,7 @@
         <section class="forensics-article-section verdict-section">
           <div class="forensics-step-label">Step 4</div>
           <h2>現時点での見立て</h2>
-          <div class="verdict-card"><span>確度は高め</span><strong>Geminiの連携解除は、過去の活動を消す操作ではない</strong><p>連携を止めると今後のアクセス範囲を見直せますが、すでにGemini Apps Activityへ保存された情報は別途管理・削除が必要です。連携の目的が終わったら、切断と活動削除、Keep Activityを順に確認します。</p></div>
+          <div class="verdict-card"><span>確度は高め</span><strong>連携解除と該当する過去のチャットは別々に確認する</strong><p>Googleは、接続解除だけでは過去のチャットにある情報を使用する可能性があると案内しています。対象アプリとチャットの両方を確認します。</p></div>
         </section>
 
         <section class="forensics-article-section action-section">
@@ -183,15 +189,15 @@
           <h2>安全な対処方法</h2>
           <div class="action-grid">
             <div><h3>安心につながる行動</h3><ul class="action-list safe-action-list">
-            <li><strong>Personal Intelligenceで連携しているアプリを確認・切断する</strong><span>Geminiに連携するアプリは設定から管理できます。</span></li>
-            <li><strong>Gemini Apps Activityを確認して不要な活動を削除する</strong><span>連携解除や連携元の削除では活動は自動削除されません。</span></li>
-            <li><strong>Keep Activityを見直す</strong><span>オンの場合、今後の活動はGoogleサービス改善に使われ得ます。</span></li>
-            <li><strong>他のGoogleサービス側の履歴・データも別に確認する</strong><span>Gemini Apps Activityの削除は他サービスのデータ削除ではありません。</span></li>
+            <li><strong>個人アカウントとPersonal Intelligenceの利用条件を確認する</strong><span>Googleの案内は仕事・学校・管理対象のアカウントを対象としていません。</span></li>
+            <li><strong>アプリ連携の設定で対象アプリの接続を確認・解除する</strong><span>今後の連携利用を見直せます。</span></li>
+            <li><strong>対象情報を含むチャットを確認し、必要に応じて削除する</strong><span>接続解除だけでは過去のチャットは自動削除されません。</span></li>
+            <li><strong>履歴とデータ利用の設定をそれぞれ確認する</strong><span>履歴の保存とAIモデルへの利用は区別して考えるためです。</span></li>
             </ul></div>
             <div><h3>避けたい行動</h3><ul class="action-list avoid-action-list">
-            <li><strong>連携を切断しただけで、過去のGemini活動まで消えたと考える</strong><span>GoogleはGemini Apps Activityから自動削除されないと案内しています。</span></li>
-            <li><strong>連携元のメールやファイルを消せば、Gemini側にも即時反映されると考える</strong><span>Geminiでの体験に反映されるまで日数がかかる場合があります。</span></li>
-            <li><strong>Keep Activityの状態を確認せず、連携アプリを増やす</strong><span>活動の扱いはKeep Activity設定にも関係します。</span></li>
+            <li><strong>接続解除だけで過去のチャットも消えると考える</strong><span>接続とチャットは別に管理します。</span></li>
+            <li><strong>連携元の削除がGeminiに直ちに反映されると考える</strong><span>Googleは反映まで数日かかる場合があると説明しています。</span></li>
+            <li><strong>個人向けの手順を仕事・学校アカウントへそのまま適用する</strong><span>対象機能と組織の設定が異なります。</span></li>
             </ul></div>
           </div>
         </section>
@@ -199,9 +205,9 @@
         <section class="forensics-article-section positive-use-section">
           <div class="forensics-step-label">Step 6</div>
           <h2>AIの前向きな活用</h2>
-          <h3>連携は、必要な期間・必要なアプリだけにする</h3>
-          <p>資料探しや予定整理が必要な期間だけアプリを連携し、終われば切断と活動確認を行えば、Geminiの個人向け機能を目的に合わせて使えます。</p>
-          <ul class="positive-example-list"><li>旅行準備中だけ予定を連携する</li><li>作業終了後にDrive連携を外す</li><li>活動履歴を定期的に見直す</li><li>Keep Activityを用途に合わせて設定する</li></ul>
+          <h3>必要な連携と履歴を見直す</h3>
+          <p>目的に合わせてアプリ連携とチャットを別々に管理します。</p>
+          <ul class="positive-example-list"><li>個人アカウントを確認する</li><li>不要な連携を解除する</li><li>関連するチャットを見直す</li></ul>
         </section>
 
         <section class="makoto-comment-section">
@@ -210,21 +216,26 @@
           </figure>
           <div>
             <h2>誠主任からひとこと</h2>
-            <blockquote>連携を外すと、すべて片付いた気になりやすいです。でも接続の入口と、すでに残った活動は別の場所にあります。私は『もう使わない』と決めた時こそ、切断の次に活動履歴まで確認したいです。</blockquote>
+            <blockquote>連携の入口を閉じることと、過去の会話に残った情報を確認することは別です。個人向けと仕事・学校向けの条件も分けて、必要な操作を選びましょう。</blockquote>
           </div>
         </section>
 
         <section class="one-line-lesson">
           <h2>今回、覚えておきたいこと</h2>
-          <p>Geminiの連携アプリは、切断後にGemini Apps Activityも別に削除する。</p>
+          <p>Geminiの連携解除と該当チャットの削除は別に確認する。</p>
         </section>
 
         <section class="forensics-article-section sources-section">
           <h2>情報源</h2>
           <ul class="forensics-source-list">
             <li>
-              <strong><a href="https://support.google.com/gemini/answer/16836988?hl=en-GB" target="_blank" rel="noopener noreferrer">About personalisation with Connected Apps<span class="visually-hidden">（外部リンク）</span></a></strong>
-              <span>Gemini Apps Help</span>
+              <strong><a href="https://support.google.com/gemini/answer/16598406?co=GENIE.Platform%3DDesktop&amp;hl=ja" target="_blank" rel="noopener noreferrer">Google アプリを接続して Gemini のエクスペリエンスをパーソナライズ<span class="visually-hidden">（外部リンク）</span></a></strong>
+              <span>Google Gemini アプリ ヘルプ</span>
+              <span>その他</span>
+            </li>
+            <li>
+              <strong><a href="https://support.google.com/gemini/answer/13278892?co=GENIE.Platform%3DDesktop&amp;hl=ja" target="_blank" rel="noopener noreferrer">Gemini アプリの履歴を管理、削除する<span class="visually-hidden">（外部リンク）</span></a></strong>
+              <span>Google Gemini アプリ ヘルプ</span>
               <span>その他</span>
             </li>
           </ul>
@@ -232,48 +243,49 @@
         <section class="forensics-article-section forensics-related">
           <h2>関連記事</h2>
           <div class="forensics-related-grid">
-          <a class="forensics-card tone-calm" href="case-20261020-01" data-forensics-card data-category="security" data-level="3" data-difficulty="beginner" data-search-text="GeminiからNotebookを編集・削除できる　Connected Appsの設定を確認 Gemini Notebook連携の削除権限を確認 Google Workspace Updatesは2026年10月23日、Gemini NotebookをGeminiアプリのConnected Appとして利用できる機能を案内しました。Geminiのチャットからノートブックやソースの作成・編集・削除、一覧表示、内容への質問ができます。一般には連携が既定でオン（欧州経済領域ではオフ）で、Google Workspaceでは対象のグループまたは組織部門でGeminiとGemini Notebookの両方をオンにする必要があります。Geminiアプリの「設定 &gt; Connected Apps」で連携状態を確認し、削除を頼むときは対象のノートブックとソースを明示してから実行しましょう。 セキュリティ・権限 はじめて Gemini Gemini Notebook Connected Apps 連携設定 ノート削除 ソース管理 Workspace管理 Geminiアプリを仕事や日常で使う人 AIアシスタントに外部サービスを接続する前に確認したい人">
+          <a class="forensics-card tone-caution" href="ex2" data-forensics-card data-category="security" data-level="1" data-difficulty="beginner" data-search-text="Geminiの履歴オフでも即時削除ではない。約2か月の保持を知っておこう Geminiの履歴オフと約2か月の保持 個人用Googleアカウントでは、Geminiの一時チャットと［履歴］をオフにした後の新しいチャットは、約2か月間アカウントに保持されます。一時チャットはAIモデルの学習に使われず、履歴オフ後の新規チャットもフィードバックを送信した場合を除き生成AIモデルの学習には使われません。履歴への表示、学習への利用、データの保持は分けて確認しましょう。 セキュリティ・権限 はじめて Gemini プライバシー 履歴 一時チャット データ保存 初心者 個人のGoogleアカウントでGeminiを使う人 生成AIへ入力する情報の扱いが気になる人">
             <div class="forensics-card-head">
-              <span class="forensics-card-icon" aria-hidden="true">gemini-notebook-connected-app</span>
+              <span class="forensics-card-icon" aria-hidden="true">privacy-settings</span>
               <div>
-                <p>Gemini Notebook連携の削除権限を確認</p>
-                <h3>GeminiからNotebookを編集・削除できる　Connected Appsの設定を確認</h3>
+                <p>Geminiの履歴オフと約2か月の保持</p>
+                <h3>Geminiの履歴オフでも即時削除ではない。約2か月の保持を知っておこう</h3>
               </div>
             </div>
             <div class="forensics-card-meta">
-              <time datetime="2026-10-20">2026.10.20</time>
+              <time datetime="2026-08-26">2026.08.26</time>
+              <span>更新 <time datetime="2026-11-26">2026.11.26</time></span>
               <span>セキュリティ・権限</span>
               <span>はじめて</span>
             </div>
-            <p class="forensics-card-summary">Google Workspace Updatesは2026年10月23日、Gemini NotebookをGeminiアプリのConnected Appとして利用できる機能を案内しました。Geminiのチャットからノートブックやソースの作成・編集・削除、一覧表示、内容への質問ができます。一般には連携が既定でオン（欧州経済領域ではオフ）で、Google Workspaceでは対象のグループまたは組織部門でGeminiとGemini Notebookの両方をオンにする必要があります。Geminiアプリの「設定 &gt; Connected Apps」で連携状態を確認し、削除を頼むときは対象のノートブックとソースを明示してから実行しましょう。</p>
+            <p class="forensics-card-summary">個人用Googleアカウントでは、Geminiの一時チャットと［履歴］をオフにした後の新しいチャットは、約2か月間アカウントに保持されます。一時チャットはAIモデルの学習に使われず、履歴オフ後の新規チャットもフィードバックを送信した場合を除き生成AIモデルの学習には使われません。履歴への表示、学習への利用、データの保持は分けて確認しましょう。</p>
             <div class="forensics-card-level">
-              <strong>確認レベル 3</strong>
-              <span>Googleの機能説明と設定場所を確認</span>
+              <strong>確認レベル 1</strong>
+              <span>使う前に履歴設定を1か所確認</span>
             </div>
-            <ul class="forensics-card-audience"><li>Geminiアプリを仕事や日常で使う人</li><li>AIアシスタントに外部サービスを接続する前に確認したい人</li></ul>
-            <ul class="pill-list forensics-card-tags"><li>Gemini</li><li>Gemini Notebook</li><li>Connected Apps</li></ul>
+            <ul class="forensics-card-audience"><li>個人のGoogleアカウントでGeminiを使う人</li><li>生成AIへ入力する情報の扱いが気になる人</li></ul>
+            <ul class="pill-list forensics-card-tags"><li>Gemini</li><li>プライバシー</li><li>履歴</li></ul>
             <span class="mini-button">記事を見る</span>
           </a>
-          <a class="forensics-card tone-calm" href="case-20261026-01" data-forensics-card data-category="security" data-level="3" data-difficulty="beginner" data-search-text="Android AutoのGeminiにGmailをつなぐ前に　車内で使う個人情報と設定 車載Geminiの個人情報連携を確認 Googleは2026年10月20日、GeminiをAndroid AutoとGoogle built-in搭載車へ広げ、Personal Intelligenceによる個人向け回答の展開を始めたと発表しました。本人が接続を許可した場合、GeminiはGmailやカレンダー、Google Photos、Maps、YouTube、Searchなどの情報を使って回答できます。車載機能の利用前にGemini設定で接続アプリを選び、個人情報を車内で使いたくない場合はPersonal Intelligenceを有効にしないでください。Google built-in搭載車では、スマートフォンが接続されている間に限って個人向け回答を共有するとGoogleは説明しています。機能は段階展開中で、アカウントや地域などの対象条件があるため、発表だけで日本の自分の車でも利用可能とは判断できません。 セキュリティ・権限 はじめて Gemini Android Auto Google built-in Personal Intelligence Connected Apps プライバシー 車載AI Android AutoやGoogle built-in搭載車でGeminiを使う人 車内でメールや写真の個人情報をAIに参照させるか判断したい人">
+          <a class="forensics-card tone-calm" href="case-20261030-03" data-forensics-card data-category="security" data-level="3" data-difficulty="beginner" data-search-text="Geminiに連携アプリを使わせたくないときは？エージェント権限の停止 Geminiのアプリ使用を停止 Googleは公式ヘルプで、GeminiやGoogleのAIエージェントによるリンク済みアプリの使用を停止する方法を案内しています。エージェントの使用停止とアプリ自体の連携解除は別の設定です。 セキュリティ・権限 はじめて Gemini AIエージェント アプリ連携 Googleアカウント 権限 Geminiに連携アプリの利用を許可した人 アプリとAIの権限を見直したい人">
             <div class="forensics-card-head">
-              <span class="forensics-card-icon" aria-hidden="true">car-gemini-connected-apps</span>
+              <span class="forensics-card-icon" aria-hidden="true">shield</span>
               <div>
-                <p>車載Geminiの個人情報連携を確認</p>
-                <h3>Android AutoのGeminiにGmailをつなぐ前に　車内で使う個人情報と設定</h3>
+                <p>Geminiのアプリ使用を停止</p>
+                <h3>Geminiに連携アプリを使わせたくないときは？エージェント権限の停止</h3>
               </div>
             </div>
             <div class="forensics-card-meta">
-              <time datetime="2026-10-26">2026.10.26</time>
+              <time datetime="2026-10-30">2026.10.30</time>
               <span>セキュリティ・権限</span>
               <span>はじめて</span>
             </div>
-            <p class="forensics-card-summary">Googleは2026年10月20日、GeminiをAndroid AutoとGoogle built-in搭載車へ広げ、Personal Intelligenceによる個人向け回答の展開を始めたと発表しました。本人が接続を許可した場合、GeminiはGmailやカレンダー、Google Photos、Maps、YouTube、Searchなどの情報を使って回答できます。車載機能の利用前にGemini設定で接続アプリを選び、個人情報を車内で使いたくない場合はPersonal Intelligenceを有効にしないでください。Google built-in搭載車では、スマートフォンが接続されている間に限って個人向け回答を共有するとGoogleは説明しています。機能は段階展開中で、アカウントや地域などの対象条件があるため、発表だけで日本の自分の車でも利用可能とは判断できません。</p>
+            <p class="forensics-card-summary">Googleは公式ヘルプで、GeminiやGoogleのAIエージェントによるリンク済みアプリの使用を停止する方法を案内しています。エージェントの使用停止とアプリ自体の連携解除は別の設定です。</p>
             <div class="forensics-card-level">
               <strong>確認レベル 3</strong>
-              <span>Google公式発表とヘルプを確認</span>
+              <span>公式資料を確認</span>
             </div>
-            <ul class="forensics-card-audience"><li>Android AutoやGoogle built-in搭載車でGeminiを使う人</li><li>車内でメールや写真の個人情報をAIに参照させるか判断したい人</li></ul>
-            <ul class="pill-list forensics-card-tags"><li>Gemini</li><li>Android Auto</li><li>Google built-in</li></ul>
+            <ul class="forensics-card-audience"><li>Geminiに連携アプリの利用を許可した人</li><li>アプリとAIの権限を見直したい人</li></ul>
+            <ul class="pill-list forensics-card-tags"><li>Gemini</li><li>AIエージェント</li><li>アプリ連携</li></ul>
             <span class="mini-button">記事を見る</span>
           </a>
           </div>
@@ -281,7 +293,7 @@
         <nav class="forensics-article-nav" aria-label="記事ナビゲーション">
           <a class="mini-button" href="./">AI鑑識室の記事一覧へ戻る</a>
 <a class="mini-button mini-button-secondary" href="case-20260916-02">前の記事</a>
-<a class="mini-button mini-button-secondary" href="case-20260917-02">次の記事</a>
+<a class="mini-button mini-button-secondary" href="case-20260917-01">次の記事</a>
         </nav>
       </article>
       <!-- MMC_ADMAX_START -->
@@ -322,9 +334,9 @@
             <a href="../contact">お問い合わせ</a>
             <a href="../privacy-policy">プライバシーポリシー</a>
           </nav>
-          <nav class="site-footer-nav site-footer-nav--quiz" aria-label="毎日一問。メニュー">
-            <p class="site-footer-nav__title">毎日一問。</p>
-            <a href="../quiz/">毎日一問。トップ</a>
+          <nav class="site-footer-nav site-footer-nav--quiz" aria-label="AI学習室メニュー">
+            <p class="site-footer-nav__title">AI学習室</p>
+            <a href="../quiz/">AI学習室トップ</a>
             <a class="site-footer-nav__child" href="../quiz/g-kentei/">G検定</a>
             <a class="site-footer-nav__child" href="../quiz/it-passport/">ITパスポート</a>
             <a class="site-footer-nav__child" href="../quiz/generative-ai-passport/">生成AIパスポート</a>

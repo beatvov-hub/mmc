@@ -1,15 +1,154 @@
 {
-  "id":"case-20260917-03","publishedAt":"2026-09-17","title":"Geminiの連携アプリは、切断と活動削除を別々に行う","shortTitle":"Geminiの連携アプリは切断後に活動も削除する","category":"security","difficulty":"standard",
-  "targetAudience":["GeminiへGmail、Google Photos、Workspaceなどを連携する人","連携を外した後のGemini Apps Activityを確認したい人"],
-  "summary":"Googleは、GeminiのPersonal IntelligenceでGoogle Photos、YouTube、Workspace、検索サービスなどを連携でき、メール、ファイル、写真、位置情報などが個人向けの応答に使われ得ると案内しています。連携アプリを切断したり連携元でデータを消したりしても、Gemini Apps Activityからは自動削除されません。Keep Activityがオンなら、連携アプリ由来の情報を含む活動はGoogleサービス改善・生成AIモデルの改善に使われ得ます。連携を止める操作と、残った活動を削除する操作を分ける記事です。",
-  "scenario":{"headline":"Geminiから仕事用DriveとGmailを外したが、過去に使った情報も消えたか不安","description":"業務資料やメールを探すためにGeminiへ連携しましたが、用途が終わったため接続を外しました。連携元のファイルを消せばGemini側の活動も消えるのか、設定をどこまで見直せばよいか知りたい状況です。","whyItMatters":"連携の切断、連携元データの削除、Gemini Apps Activityの削除、Keep Activityの設定は別の操作です。どれか一つだけで過去・今後の扱いを全て変えたと決めつけないことが重要です。"},
-  "question":{"text":"Geminiの連携アプリを使い終えた時、適切な対応は？","choices":[{"id":"disconnect-and-delete","label":"連携アプリを切断し、Gemini Apps Activityを確認・削除し、Keep Activityも見直す","description":"連携解除と活動削除は別の操作です。"},{"id":"disconnect-only","label":"連携アプリを切断すれば、Gemini Apps Activityも自動的に消えると考える","description":"Googleは自動削除されないと案内しています。"},{"id":"delete-source-only","label":"GmailやDrive側でデータを消せば、Geminiに残る活動も消えると考える","description":"連携元の削除はGemini Apps Activityの削除とは別です。"}],"recommendedAnswers":["disconnect-and-delete"],"explanation":"Personal Intelligenceで連携を切り、Gemini Apps Activityで過去の活動を削除し、今後の活動をKeep Activity設定で確認します。"},
-  "inspectionPoints":[{"title":"連携しているアプリ","description":"Photos、YouTube、Workspace、検索サービスなど、どのアプリをGeminiへ連携しているか確認します。","priority":"high"},{"title":"Gemini Apps Activity","description":"アプリ切断や連携元データの削除では、この活動は自動削除されません。","priority":"high"},{"title":"Keep Activity","description":"オンの場合、連携アプリ由来の情報を含む活動がGoogleサービス・生成AIの改善に使われ得ます。","priority":"high"},{"title":"他サービス側のデータ","description":"Gemini Apps Activityを削除しても、他のGoogleサービスが保存するデータは別に管理されます。","priority":"medium"}],
-  "verificationLevel":4,"verificationLabel":"Gemini連携は、切断・活動削除・Keep Activityを別々に確認する","verificationMessage":"連携を外した後はGemini Apps Activityを削除し、今後の扱いはKeep Activityで確認しましょう。",
-  "verdict":{"label":"Geminiの連携解除は、過去の活動を消す操作ではない","description":"連携を止めると今後のアクセス範囲を見直せますが、すでにGemini Apps Activityへ保存された情報は別途管理・削除が必要です。連携の目的が終わったら、切断と活動削除、Keep Activityを順に確認します。","confidence":"high"},
-  "safeActions":[{"action":"Personal Intelligenceで連携しているアプリを確認・切断する","reason":"Geminiに連携するアプリは設定から管理できます。"},{"action":"Gemini Apps Activityを確認して不要な活動を削除する","reason":"連携解除や連携元の削除では活動は自動削除されません。"},{"action":"Keep Activityを見直す","reason":"オンの場合、今後の活動はGoogleサービス改善に使われ得ます。"},{"action":"他のGoogleサービス側の履歴・データも別に確認する","reason":"Gemini Apps Activityの削除は他サービスのデータ削除ではありません。"}],
-  "avoidActions":[{"action":"連携を切断しただけで、過去のGemini活動まで消えたと考える","reason":"GoogleはGemini Apps Activityから自動削除されないと案内しています。"},{"action":"連携元のメールやファイルを消せば、Gemini側にも即時反映されると考える","reason":"Geminiでの体験に反映されるまで日数がかかる場合があります。"},{"action":"Keep Activityの状態を確認せず、連携アプリを増やす","reason":"活動の扱いはKeep Activity設定にも関係します。"}],
-  "positiveUse":{"title":"連携は、必要な期間・必要なアプリだけにする","description":"資料探しや予定整理が必要な期間だけアプリを連携し、終われば切断と活動確認を行えば、Geminiの個人向け機能を目的に合わせて使えます。","examples":["旅行準備中だけ予定を連携する","作業終了後にDrive連携を外す","活動履歴を定期的に見直す","Keep Activityを用途に合わせて設定する"]},
-  "makotoComment":"連携を外すと、すべて片付いた気になりやすいです。でも接続の入口と、すでに残った活動は別の場所にあります。私は『もう使わない』と決めた時こそ、切断の次に活動履歴まで確認したいです。","oneLineLesson":"Geminiの連携アプリは、切断後にGemini Apps Activityも別に削除する。","tags":["Gemini","Connected Apps","Personal Intelligence","Gemini Apps Activity","Gmail","Google Drive"],
-  "sources":[{"title":"About personalisation with Connected Apps","publisher":"Gemini Apps Help","sourceType":"official-product-documentation","publishedAt":null,"url":"https://support.google.com/gemini/answer/16836988?hl=en-GB"}],"visualSuggestion":{"mainVisual":"Geminiの連携アプリを切断する設定、Gemini Apps Activityを削除する画面、Keep Activityを確認する画面を別々の手順として並べる図。","cardIcon":"gemini-connected-apps-activity","accentTone":"caution"}
+  "id": "case-20260917-03",
+  "publishedAt": "2026-09-17",
+  "title": "Geminiの連携を外したら過去の情報も消える？ 個人向け機能の対象と履歴の確認",
+  "shortTitle": "Gemini連携の解除と履歴を確認",
+  "category": "security",
+  "difficulty": "standard",
+  "targetAudience": [
+    "個人向けGeminiにGmailやGoogleフォトなどを連携する人",
+    "連携解除後のチャットや利用設定を確認したい人"
+  ],
+  "summary": "GoogleのPersonal Intelligenceは段階的に提供され、18歳以上の個人Googleアカウントが対象です。アプリの接続を解除しただけでは、過去のチャットに含まれる情報は自動では消えません。接続と該当チャット、履歴やデータ利用の設定を分けて確認します。",
+  "scenario": {
+    "headline": "個人のGmailとGeminiの連携を外したが、過去の情報も消えたか不安",
+    "description": "個人のメールをGeminiで探した後、接続を外しました。以前の会話に含まれる情報も消えるのか確認したい状況です。",
+    "whyItMatters": "連携の解除、連携元データの削除、Geminiのチャットの削除は別の操作です。"
+  },
+  "question": {
+    "text": "Geminiの連携アプリを使い終えた時、適切な対応は？",
+    "choices": [
+      {
+        "id": "disconnect-and-delete",
+        "label": "接続を解除し、情報を含むチャットと履歴・利用設定を確認する",
+        "description": "接続解除と過去のチャット削除は別です。"
+      },
+      {
+        "id": "disconnect-only",
+        "label": "連携アプリを切断すれば、Gemini Apps Activityも自動的に消えると考える",
+        "description": "Googleは自動削除されないと案内しています。"
+      },
+      {
+        "id": "delete-source-only",
+        "label": "GmailやDrive側でデータを消せば、Geminiに残る活動も消えると考える",
+        "description": "連携元の削除はGemini Apps Activityの削除とは別です。"
+      }
+    ],
+    "recommendedAnswers": [
+      "disconnect-and-delete"
+    ],
+    "explanation": "Googleは、連携アプリから取得した情報をGeminiが再び使用しないようにするには、対象アプリの接続解除と、その情報を含むすべてのチャットの削除の両方を案内しています。"
+  },
+  "inspectionPoints": [
+    {
+      "title": "利用できるアカウント",
+      "description": "Personal Intelligenceは段階的に提供され、Googleの現行案内では18歳以上の個人Googleアカウントとオンの履歴設定が必要です。仕事用・学校用・管理対象アカウントでは利用できません。",
+      "priority": "high"
+    },
+    {
+      "title": "アプリ連携の確認",
+      "description": "パソコン版Geminiの「設定とヘルプ」→「パーソナル インテリジェンス」→「アプリ連携」で対象アプリを確認し、必要に応じて接続を解除します。",
+      "priority": "high"
+    },
+    {
+      "title": "過去のチャット",
+      "description": "Googleは接続を解除しただけでは過去のチャットの情報を使用する可能性があり、チャットだけを削除しても連携アプリから情報を取得する可能性があると説明しています。必要に応じて対象情報を含むすべてのチャットと連携を別々に確認します。",
+      "priority": "high"
+    },
+    {
+      "title": "連携元のデータと反映",
+      "description": "連携元のGmailやGoogleフォトでデータを削除・更新した場合、Geminiの体験への反映まで数日かかることがあります。Gemini側のチャット削除は連携元のデータ削除とは別です。",
+      "priority": "high"
+    },
+    {
+      "title": "履歴とデータ利用",
+      "description": "履歴への保存と、チャット内容や音声・動画のモデル学習などへの利用はそれぞれ確認します。詳しい条件やフィードバック送信時の扱いはGoogleの最新のプライバシー案内を確認します。",
+      "priority": "medium"
+    }
+  ],
+  "verificationLevel": 4,
+  "verificationLabel": "個人向けの対象条件・接続解除・チャット削除を確認",
+  "verificationMessage": "対象の個人アカウントとアプリ連携を確認し、必要に応じて該当するチャットも見直しましょう。",
+  "verdict": {
+    "label": "連携解除と該当する過去のチャットは別々に確認する",
+    "description": "Googleは、接続解除だけでは過去のチャットにある情報を使用する可能性があると案内しています。対象アプリとチャットの両方を確認します。",
+    "confidence": "high"
+  },
+  "safeActions": [
+    {
+      "action": "個人アカウントとPersonal Intelligenceの利用条件を確認する",
+      "reason": "Googleの案内は仕事・学校・管理対象のアカウントを対象としていません。"
+    },
+    {
+      "action": "アプリ連携の設定で対象アプリの接続を確認・解除する",
+      "reason": "今後の連携利用を見直せます。"
+    },
+    {
+      "action": "対象情報を含むチャットを確認し、必要に応じて削除する",
+      "reason": "接続解除だけでは過去のチャットは自動削除されません。"
+    },
+    {
+      "action": "履歴とデータ利用の設定をそれぞれ確認する",
+      "reason": "履歴の保存とAIモデルへの利用は区別して考えるためです。"
+    }
+  ],
+  "avoidActions": [
+    {
+      "action": "接続解除だけで過去のチャットも消えると考える",
+      "reason": "接続とチャットは別に管理します。"
+    },
+    {
+      "action": "連携元の削除がGeminiに直ちに反映されると考える",
+      "reason": "Googleは反映まで数日かかる場合があると説明しています。"
+    },
+    {
+      "action": "個人向けの手順を仕事・学校アカウントへそのまま適用する",
+      "reason": "対象機能と組織の設定が異なります。"
+    }
+  ],
+  "positiveUse": {
+    "title": "必要な連携と履歴を見直す",
+    "description": "目的に合わせてアプリ連携とチャットを別々に管理します。",
+    "examples": [
+      "個人アカウントを確認する",
+      "不要な連携を解除する",
+      "関連するチャットを見直す"
+    ]
+  },
+  "makotoComment": "連携の入口を閉じることと、過去の会話に残った情報を確認することは別です。個人向けと仕事・学校向けの条件も分けて、必要な操作を選びましょう。",
+  "oneLineLesson": "Geminiの連携解除と該当チャットの削除は別に確認する。",
+  "tags": [
+    "Gemini",
+    "Connected Apps",
+    "Personal Intelligence",
+    "Gemini Apps Activity",
+    "Gmail",
+    "Google Drive"
+  ],
+  "sources": [
+    {
+      "title": "Google アプリを接続して Gemini のエクスペリエンスをパーソナライズ",
+      "publisher": "Google Gemini アプリ ヘルプ",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://support.google.com/gemini/answer/16598406?co=GENIE.Platform%3DDesktop&hl=ja"
+    },
+    {
+      "title": "Gemini アプリの履歴を管理、削除する",
+      "publisher": "Google Gemini アプリ ヘルプ",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://support.google.com/gemini/answer/13278892?co=GENIE.Platform%3DDesktop&hl=ja"
+    }
+  ],
+  "visualSuggestion": {
+    "mainVisual": "Geminiの連携アプリを切断する設定、Gemini Apps Activityを削除する画面、Keep Activityを確認する画面を別々の手順として並べる図。",
+    "cardIcon": "gemini-connected-apps-activity",
+    "accentTone": "caution"
+  },
+  "relatedArticleIds": [
+    "ex2",
+    "case-20261030-03"
+  ],
+  "updatedAt": "2026-11-29"
 }
