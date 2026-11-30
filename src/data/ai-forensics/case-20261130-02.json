@@ -1,0 +1,142 @@
+{
+  "id": "case-20261130-02",
+  "publishedAt": "2026-11-30",
+  "title": "Notion AIミーティングノートの音声はどこに残る？ 録音前に確認する保存先と共有範囲",
+  "shortTitle": "Notionの会議録音と保存先",
+  "category": "work-use",
+  "difficulty": "beginner",
+  "targetAudience": [
+    "Notion AIミーティングノートで会議を記録する人",
+    "録音前に保存先や閲覧範囲を確認したい人"
+  ],
+  "summary": "Notion AIミーティングノートでは、音声の処理方法や一時保存が端末によって異なります。録音前に参加者への説明・同意、音声の扱い、ノートの共有範囲を確認しましょう。",
+  "scenario": {
+    "headline": "社外参加者のいる会議をNotionで記録したい",
+    "description": "文字起こしを始める前に、録音データがどこに残り、誰がノートを開けるか確認したい場面です。",
+    "whyItMatters": "音声と文字起こしは別のデータで、処理や保存の条件も異なります。"
+  },
+  "question": {
+    "text": "録音前にどう確認する？",
+    "choices": [
+      {
+        "id": "check",
+        "label": "参加者への説明・同意と保存先、ノートの共有範囲を確認する",
+        "description": "録音の目的と情報の扱いを共有してから開始できます。"
+      },
+      {
+        "id": "wrong",
+        "label": "要約ができれば音声も文字起こしも必ず即時削除されると考える",
+        "description": "端末や処理状況によって一時保存の条件が異なります。"
+      },
+      {
+        "id": "wrong2",
+        "label": "参加者に伝えず録音を始める",
+        "description": "事前の説明や同意、組織の方針を確認します。"
+      }
+    ],
+    "recommendedAnswers": [
+      "check"
+    ],
+    "explanation": "参加者に録音目的を伝え、使う端末の音声処理とNotionページの共有設定を確認してから開始します。"
+  },
+  "inspectionPoints": [
+    {
+      "title": "録音前の説明と同意",
+      "description": "Notionは録音・文字起こしの前に参加者全員から同意を得ることを推奨しています。適用されるルールや組織の方針を確認し、迷ったら管理者に相談します。",
+      "priority": "high"
+    },
+    {
+      "title": "パソコン・ブラウザの音声",
+      "description": "音声はリアルタイム文字起こしのため処理事業者へ送られ、端末内に最大24時間一時保存されます。処理に失敗した場合はNotionのサーバーにアップロードされ、再試行のため最大3日間保持されます。",
+      "priority": "high"
+    },
+    {
+      "title": "モバイルの音声",
+      "description": "モバイルでは音声がNotionのサーバーにアップロードされます。処理成功後に削除されますが、処理や削除に失敗した場合は最大30日間残ることがあります。端末内の一時コピーにも別の削除条件があります。",
+      "priority": "high"
+    },
+    {
+      "title": "ノートと文字起こしの共有",
+      "description": "音声の処理と、Notionページ上のノート・文字起こしの共有は別です。開始前にページの共有設定を開いて、誰が閲覧できるか確認します。",
+      "priority": "medium"
+    },
+    {
+      "title": "削除の確認",
+      "description": "不要になった記録はワークスペースの方針とNotionの最新ヘルプに従って管理します。録音停止や音声の削除だけで、ノートや文字起こしまで消えたとは考えないでください。",
+      "priority": "medium"
+    }
+  ],
+  "verificationLevel": 3,
+  "verificationLabel": "公式資料と確認手順を確認",
+  "verificationMessage": "利用している機能と設定を確認してから、必要な操作を選びましょう。",
+  "verdict": {
+    "label": "録音前に同意、音声の処理、ノートの共有を別々に確認する。",
+    "description": "参加者に録音目的を伝え、使う端末の音声処理とNotionページの共有設定を確認してから開始します。",
+    "confidence": "high"
+  },
+  "safeActions": [
+    {
+      "action": "参加者へ録音と利用目的を伝え、必要な同意を確認する",
+      "reason": "会議の記録について事前に合意できます。"
+    },
+    {
+      "action": "利用端末の音声処理と一時保存を公式ヘルプで確認する",
+      "reason": "パソコンとモバイルで処理経路が異なります。"
+    },
+    {
+      "action": "Notionページの共有設定と記録の保管方針を確認する",
+      "reason": "文字起こしや要約を読める人を把握できます。"
+    },
+    {
+      "action": "機微な内容や判断に迷う会議は管理者に相談する",
+      "reason": "組織の方針や契約上の制限を確認するためです。"
+    }
+  ],
+  "avoidActions": [
+    {
+      "action": "録音を停止すれば、すべての記録が消えると考える",
+      "reason": "音声、文字起こし、ノートは別に扱われます。"
+    },
+    {
+      "action": "同意や共有範囲を確認せず録音する",
+      "reason": "会議参加者や組織のルールに影響します。"
+    }
+  ],
+  "positiveUse": {
+    "title": "必要な設定を確認して使う",
+    "description": "使う機能と情報の扱いを確認し、目的に合った選択をします。",
+    "examples": [
+      "参加者へ録音と利用目的を伝え、必要な同意を確認する",
+      "利用端末の音声処理と一時保存を公式ヘルプで確認する",
+      "Notionページの共有設定と記録の保管方針を確認する"
+    ]
+  },
+  "makotoComment": "便利な議事録こそ、誰に説明して、どの記録を誰と共有するかを先に決めておきましょう。",
+  "oneLineLesson": "音声・文字起こし・ノートの扱いを分けて確認する。",
+  "tags": [
+    "Notion",
+    "AI議事録",
+    "会議録音",
+    "プライバシー",
+    "共有設定"
+  ],
+  "sources": [
+    {
+      "title": "AIミーティングノートのセキュリティとプライバシー",
+      "publisher": "Notion ヘルプセンター",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://www.notion.com/ja/help/ai-meeting-notes-security-and-privacy"
+    }
+  ],
+  "visualSuggestion": {
+    "mainVisual": "確認する対象と操作を順番に示す図",
+    "cardIcon": "shield",
+    "accentTone": "calm"
+  },
+  "relatedArticleIds": [
+    "case-20261026-03",
+    "case-20260917-01",
+    "case-20261122-03"
+  ]
+}

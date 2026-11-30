@@ -1,0 +1,138 @@
+{
+  "id": "case-20261130-01",
+  "publishedAt": "2026-11-30",
+  "title": "パソコン版Chromeに怪しい通知が出るときは？ 通知元と許可の確認方法",
+  "shortTitle": "パソコン版Chromeの怪しい通知",
+  "category": "security",
+  "difficulty": "beginner",
+  "targetAudience": [
+    "パソコン版Chromeで不審な通知を受け取った人",
+    "サイトの通知許可を見直したい人"
+  ],
+  "summary": "パソコンで怪しい通知が出ても、通知文だけでは感染の有無は判断できません。通知内のリンクを開かずChromeの設定から通知を許可したサイトを確認し、不要な許可をブロックします。",
+  "scenario": {
+    "headline": "「ウイルス感染」と書かれた通知が繰り返し出る",
+    "description": "画面の隅に警告風の通知が現れ、電話やソフトの導入を促しています。",
+    "whyItMatters": "サイト通知、ページ内のポップアップ、アプリの通知は別々に確認します。"
+  },
+  "question": {
+    "text": "まず何を確認する？",
+    "choices": [
+      {
+        "id": "check",
+        "label": "通知を開かずChromeの設定でサイトの通知許可を確認する",
+        "description": "不明なサイトへの許可を見直せます。"
+      },
+      {
+        "id": "wrong",
+        "label": "通知に表示された番号へ電話する",
+        "description": "偽サポートへの誘導かもしれません。"
+      },
+      {
+        "id": "wrong2",
+        "label": "通知が出たので感染が確定したと考える",
+        "description": "通知文だけでは感染の有無はわかりません。"
+      }
+    ],
+    "recommendedAnswers": [
+      "check"
+    ],
+    "explanation": "Chromeの設定からサイトごとの通知許可を確認し、心当たりのないサイトをブロックします。通知以外の表示なら原因を分けて調べます。"
+  },
+  "inspectionPoints": [
+    {
+      "title": "通知元を設定から確認",
+      "description": "Chrome右上のメニューから「設定」→「プライバシーとセキュリティ」→「サイトの設定」→「通知」を開き、通知を許可したサイトを確認します。表示名はバージョンによって異なります。",
+      "priority": "high"
+    },
+    {
+      "title": "不要なサイトをブロック",
+      "description": "許可済み一覧の該当サイトのメニューからブロックを選びます。正規の会議やメールなど、必要な通知まで止めないよう確認します。",
+      "priority": "high"
+    },
+    {
+      "title": "通知とポップアップは別",
+      "description": "Webページ内の別画面や広告なら、同じ「サイトの設定」にある「ポップアップとリダイレクト」も確認します。",
+      "priority": "high"
+    },
+    {
+      "title": "改善しないとき",
+      "description": "Chromeの拡張機能やOSの通知も別に確認します。仕事や学校の管理対象端末では管理者に相談します。",
+      "priority": "medium"
+    },
+    {
+      "title": "入力や実行をした場合",
+      "description": "ソフトの導入、遠隔操作の許可、パスワード入力や支払いをした場合は、通知を消すだけで済ませず、公式窓口や管理者へ何をしたか伝えて相談します。",
+      "priority": "medium"
+    }
+  ],
+  "verificationLevel": 3,
+  "verificationLabel": "公式資料と確認手順を確認",
+  "verificationMessage": "利用している機能と設定を確認してから、必要な操作を選びましょう。",
+  "verdict": {
+    "label": "怪しい通知は開かず、Chromeの通知許可から確認する。",
+    "description": "Chromeの設定からサイトごとの通知許可を確認し、心当たりのないサイトをブロックします。通知以外の表示なら原因を分けて調べます。",
+    "confidence": "high"
+  },
+  "safeActions": [
+    {
+      "action": "通知のリンクや番号を使わずChromeの設定を開く",
+      "reason": "不審な誘導先に進まないためです。"
+    },
+    {
+      "action": "通知を許可したサイトを確認し、不要なものをブロックする",
+      "reason": "サイトごとの通知権限を見直せます。"
+    },
+    {
+      "action": "実行や支払いをした場合は公式窓口や管理者に相談する",
+      "reason": "行った操作に応じた対応が必要です。"
+    }
+  ],
+  "avoidActions": [
+    {
+      "action": "警告に表示された番号に電話する",
+      "reason": "偽の窓口に誘導されるおそれがあります。"
+    },
+    {
+      "action": "通知を止めれば感染の可能性も必ず消えると決めつける",
+      "reason": "通知と端末の状態は別に確認が必要です。"
+    }
+  ],
+  "positiveUse": {
+    "title": "必要な設定を確認して使う",
+    "description": "使う機能と情報の扱いを確認し、目的に合った選択をします。",
+    "examples": [
+      "通知のリンクや番号を使わずChromeの設定を開く",
+      "通知を許可したサイトを確認し、不要なものをブロックする",
+      "実行や支払いをした場合は公式窓口や管理者に相談する"
+    ]
+  },
+  "makotoComment": "通知が出た理由を一つずつ分けて確認しましょう。不要な許可を見直して、必要なお知らせは残せます。",
+  "oneLineLesson": "怪しい通知は開かず、サイトごとの許可を確認する。",
+  "tags": [
+    "Chrome",
+    "パソコン",
+    "通知",
+    "偽警告",
+    "サイト権限"
+  ],
+  "sources": [
+    {
+      "title": "通知を使用してアラートを受け取る - パソコン",
+      "publisher": "Google Chrome ヘルプ",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://support.google.com/chrome/answer/3220216?co=GENIE.Platform%3DDesktop&hl=ja"
+    }
+  ],
+  "visualSuggestion": {
+    "mainVisual": "確認する対象と操作を順番に示す図",
+    "cardIcon": "shield",
+    "accentTone": "calm"
+  },
+  "relatedArticleIds": [
+    "case-20261029-02",
+    "case-20261129-01",
+    "case-20260816-03"
+  ]
+}
