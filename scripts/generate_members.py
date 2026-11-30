@@ -639,6 +639,21 @@ def find_profiles() -> dict[str, dict[str, list[str]]]:
     return profiles
 
 
+
+# 2026-12-01の現行部署・役職。過去ログは変更しない。
+ROLE_UPDATES = {
+    "hono": [("総務課長", "総務部長兼経理部長"), ("総務課の", "総務部の"), ("🏢 毎日見るコワークス</p>", "総務部／経理部</p>"), ("<dt>所属</dt><dd>🏢 毎日見るコワークス</dd>", "<dt>所属</dt><dd>総務部／経理部</dd>"), ("🏢 毎日見るコワークス</dd>", "🏢 毎日見るコワークス / 総務部／経理部</dd>")],
+    "michael": [("海外調査部 主任", "海外調査部長"), ("海外調査部の主任", "海外調査部長")],
+    "akito": [("AI開発推進主任", "開発推進部長"), ("開発推進室の主任", "開発推進部長"), ("開発推進室", "開発推進部"), ("アキト主任", "アキト部長")],
+    "makoto": [("AIリテラシー推進室の主任", "AIリテラシー推進部長"), ("AIリテラシー推進室 主任", "AIリテラシー推進部長"), ("AIリテラシー推進室", "AIリテラシー推進部")],
+    "koto": [("編集主任", "編集課長")],
+}
+
+def apply_current_roles(page: str, slug: str) -> str:
+    for old, new in ROLE_UPDATES.get(slug, []):
+        page = page.replace(old, new)
+    return page
+
 def main() -> None:
     profiles = find_profiles()
     conversation_history = load_conversation_history()
@@ -654,6 +669,7 @@ def main() -> None:
         page = update_head(page, sections, meta)
         new_main = render_main(sections, meta, conversation_history, lounge_logs)
         page = re.sub(r"    <main class=\"member-detail-main\">.*?    </main>", new_main, page, count=1, flags=re.S)
+        page = apply_current_roles(page, meta["slug"])
         path.write_text(page, encoding="utf-8", newline="\n")
         print(f"updated {path.relative_to(ROOT)}")
 
