@@ -16,6 +16,17 @@ def esc(value: str) -> str:
     return html.escape(value, quote=True)
 
 
+def render_hotpot(hotpot: dict) -> str:
+    bases = "".join(f'<label class="hotpot-base-card"><input type="radio" name="base" value="{esc(k)}" {"checked" if i == 0 else ""}><span class="hotpot-base-image" style="--tile:{i}" aria-hidden="true"></span><span class="hotpot-base-card__text"><strong>{esc(k)}</strong><small>{esc("・".join(v))}</small><b class="hotpot-base-card__price">100 MMC</b></span></label>' for i, (k, v) in enumerate(hotpot["bases"].items()))
+    soups = "".join(f'<option value="{esc(s)}">{esc(s)}</option>' for s in hotpot["soups"])
+    sprites = {"肉類": "meat", "海鮮": "seafood", "野菜・きのこ": "vegetables", "その他": "other"}
+    groups = "".join(f'<fieldset><legend>{esc(k)}</legend><div class="hotpot-options">' + "".join(f'<label class="hotpot-option"><input type="checkbox" name="ingredient" value="{esc(v)}"><span class="hotpot-option-image hotpot-option-image--{sprites[k]}" style="--tile:{i}" aria-hidden="true"></span><span>{esc(v)}</span></label>' for i, v in enumerate(values)) + '</div></fieldset>' for k, values in hotpot["options"].items())
+    return f'''<section class="market-limited hotpot" id="winter-hotpot" aria-labelledby="hotpot-title">
+<header class="market-limited__heading"><p class="market-eyebrow">WINTER MENU</p><h2 id="hotpot-title">選べるひとり鍋</h2><p>食堂のお盆にのせた、あつあつの一人鍋。ベース・具材・スープを選んで、自分だけの一杯を。</p></header>
+<div class="hotpot-layout"><div><img class="hotpot-photo" src="assets/hotpot-winter.png" alt="白い小鍋に野菜や肉が入った一人鍋" loading="lazy"><div class="hotpot-menu-price"><span class="hotpot-menu-price__label">ひとり鍋 基本セット</span><span class="hotpot-menu-price__amount"><strong>100</strong> MMC</span><span class="hotpot-menu-price__includes">ベース4品 ＋ お好きな具材2品 ＋ スープ</span></div><div class="hotpot-price-notes"><span>追加具材 <b>＋20 MMC</b> / 品</span><span>〆の雑炊 <b>＋10 MMC</b></span></div><p class="hotpot-offer-note">火・木・土は〆の雑炊無料、金曜は基本セット半額。日本時間で自動計算します。</p><p>架空のお店の注文内容を作る体験です。実際の販売・決済・記録は行いません。</p></div>
+<form id="hotpot-form"><p id="hotpot-service" role="status"></p><label>注文者（任意）<input name="customer" maxlength="40" placeholder="社員名など"></label><div class="hotpot-base-choice"><div class="hotpot-base-heading"><span id="hotpot-base-label">1. ベースセット</span><span class="hotpot-base-price"><small>本日の基本価格</small><strong id="hotpot-base-price">100</strong> <b>MMC</b></span></div><p>ベース4品・具材2品・スープがセット</p><div class="hotpot-base-cards" role="radiogroup" aria-labelledby="hotpot-base-label">{bases}</div><span id="hotpot-base-offer" class="hotpot-base-offer" hidden>金曜日は通常100 MMCから半額！</span></div><p>2. オプション具材を2品以上選択（各具材1回まで）</p>{groups}<label>3. スープ<select name="soup">{soups}</select></label><label><input type="checkbox" name="rice"> 4. 食後の〆に雑炊を追加</label><div class="hotpot-result" aria-live="polite"><div class="hotpot-total-row"><span>お会計 <small>（架空の社内通貨）</small></span><strong id="hotpot-total">計算中</strong></div><p id="hotpot-summary"></p><p id="hotpot-error"></p></div><button type="submit">注文内容を確認</button><p id="hotpot-confirmation" role="status"></p></form></div></section>'''
+
+
 def render() -> str:
     data = json.loads(DATA.read_text(encoding="utf-8"))
     products = data["products"]
@@ -66,6 +77,8 @@ def render() -> str:
     fair = data.get("skewerFair", {})
     fair_cards = []
     for item in fair.get("items", []):
+        if item.get("availability") != "permanent":
+            continue
         price = f'<p class="market-card__price"><strong>{int(item["price"])}</strong><span>MMC</span></p>' if item.get("price") is not None else ""
         fair_cards.append(
             f'''<article class="market-card market-skewer__card">
@@ -75,8 +88,8 @@ def render() -> str:
         )
     fair_markup = (
         f'''<section class="market-limited market-skewer" id="skewer-fair" aria-labelledby="skewer-fair-title">
-  <img class="market-skewer__banner" src="assets/{esc(fair["banner"])}" alt="" loading="lazy" decoding="async" />
-  <header class="market-limited__heading"><p class="market-eyebrow">{esc(fair["eyebrow"])}</p><h2 id="skewer-fair-title">{esc(fair["title"])}</h2><p>{esc(fair["description"])}</p><p>2026年11月1日からの期間限定企画です。掲載商品は架空のメニューです。</p></header>
+
+  <header class="market-limited__heading"><p class="market-eyebrow">{esc(fair["eyebrow"])}</p><h2 id="skewer-fair-title">{esc(fair["title"])}</h2><p>{esc(fair["description"])}</p><p>掲載商品は架空のメニューです。</p></header>
   <div class="market-grid">{"".join(fair_cards)}</div>
 </section>''' if fair_cards else ""
     )
@@ -134,6 +147,7 @@ def render() -> str:
       </div>
     </section>
     <section class="market-catalog" aria-labelledby="market-catalog-title">
+    {render_hotpot(data["winterHotpot"])}
     {fair_markup}
     <p class="market-archive-link"><a href="archive/">過去の期間限定メニューを見る →</a></p>
       <header class="market-catalog__heading"><p class="market-eyebrow">TAKE A LOOK AROUND</p><h2 id="market-catalog-title">お店の商品</h2><p>カテゴリーを選んで、気になる棚をのぞいてみてください。</p></header>
@@ -143,6 +157,7 @@ def render() -> str:
     <aside class="market-notice"><span aria-hidden="true">✳</span><div><h2>このお店について</h2><p>Bean &amp; Bits MARKETは、毎日見るコワークスの創作世界内に存在する架空の社内ショップです。掲載商品および社内通貨MMCは、実際の商品販売や金銭取引を伴いません。実物の提供・発送も行っておらず、MMCと日本円との換算比率も設定していません。</p></div></aside>
     <a class="market-back" href="../../lounge">← 社員ラウンジへ戻る</a>
   </main>
+  <script src="hotpot.js" defer></script>
 </body>
 </html>
 '''
