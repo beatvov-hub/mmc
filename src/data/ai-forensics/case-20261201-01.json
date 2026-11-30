@@ -1,0 +1,149 @@
+{
+  "id": "case-20261201-01",
+  "publishedAt": "2026-12-01",
+  "title": "Googleアカウントの復元先に知らない電話番号が出たら？ 確認と復旧の手順",
+  "shortTitle": "Googleの復元先に知らない番号",
+  "category": "security",
+  "difficulty": "beginner",
+  "targetAudience": [
+    "Googleアカウントにログインできない人",
+    "復元画面に見覚えのない連絡先が出た人"
+  ],
+  "summary": "復元画面に知らない番号が出ても、それだけで乗っ取りとは断定できません。入力したアカウントを確認し、Google公式の復元手順で利用可能な方法を試しましょう。",
+  "scenario": {
+    "headline": "復元画面に見覚えのない電話番号が出た",
+    "description": "ログインできないためパスワードを再設定しようとすると、知らない番号のヒントが表示されました。",
+    "whyItMatters": "伏せ字、アカウントの取り違え、不正利用など複数の可能性があります。"
+  },
+  "question": {
+    "text": "最初に何を確認する？",
+    "choices": [
+      {
+        "id": "check",
+        "label": "入力したメールアドレスと使える別の復元方法を確認する",
+        "description": "正しいアカウントか確かめて公式手順を進めます。"
+      },
+      {
+        "id": "wrong",
+        "label": "知らない番号が出たので必ず乗っ取りだと断定する",
+        "description": "伏せ字で自分の番号と気づかない場合や別アカウントの場合もあります。"
+      },
+      {
+        "id": "wrong2",
+        "label": "復旧代行を名乗る相手に確認コードを渡す",
+        "description": "認証情報を他人に渡してはいけません。"
+      }
+    ],
+    "recommendedAnswers": [
+      "check"
+    ],
+    "explanation": "入力したアカウントを確認してGoogle公式の復元手順を使い、復旧後は再設定先とセキュリティを見直します。"
+  },
+  "inspectionPoints": [
+    {
+      "title": "メールアドレスを確かめる",
+      "description": "Googleは、復元対象のメールアドレスの間違いや、伏せ字で以前登録した番号と分かりにくい可能性を挙げています。",
+      "priority": "high"
+    },
+    {
+      "title": "公式の復元手順を試す",
+      "description": "自分でGoogleアカウントの復元ページを開き、使用できる別の復元方法や表示される本人確認の質問を試します。復元が必ず成功するわけではありません。",
+      "priority": "high"
+    },
+    {
+      "title": "一部の方法が一時的に使えない場合",
+      "description": "Googleは再設定の試行回数によって特定の復元方法が一時的に無効になることがあり、画面に再利用できる日付が表示されると説明しています。別の方法も確認します。",
+      "priority": "high"
+    },
+    {
+      "title": "復旧した後",
+      "description": "ログインできたら再設定先などのアカウント情報を確認し、見覚えのない情報を削除します。Googleのセキュリティ診断も確認します。",
+      "priority": "medium"
+    },
+    {
+      "title": "職場・学校のアカウント",
+      "description": "個人用と復元方法が異なる場合があります。組織の管理者へ相談し、パスワードや確認コードを第三者に渡さないでください。",
+      "priority": "medium"
+    }
+  ],
+  "verificationLevel": 3,
+  "verificationLabel": "公式資料と確認手順を確認",
+  "verificationMessage": "利用している機能と設定を確認してから、必要な操作を選びましょう。",
+  "verdict": {
+    "label": "知らない番号だけで断定せず、正しいアカウントと公式復元手順を確認する。",
+    "description": "入力したアカウントを確認してGoogle公式の復元手順を使い、復旧後は再設定先とセキュリティを見直します。",
+    "confidence": "high"
+  },
+  "safeActions": [
+    {
+      "action": "入力したメールアドレスを確認する",
+      "reason": "別のアカウントを選んでいる可能性を確かめます。"
+    },
+    {
+      "action": "Google公式の復元ページで利用できる方法を試す",
+      "reason": "本人確認と再設定の案内を確認できます。"
+    },
+    {
+      "action": "復旧後に再設定先とセキュリティ診断を確認する",
+      "reason": "不明な設定を見直すためです。"
+    },
+    {
+      "action": "職場や学校のアカウントは管理者に相談する",
+      "reason": "組織の復元手順が異なる場合があります。"
+    }
+  ],
+  "avoidActions": [
+    {
+      "action": "復旧代行を名乗る相手にパスワードや確認コードを伝える",
+      "reason": "第三者による不正利用につながります。"
+    },
+    {
+      "action": "伏せ字の番号だけで乗っ取りを確定する",
+      "reason": "複数の可能性があるためです。"
+    }
+  ],
+  "positiveUse": {
+    "title": "確認できる情報から整理する",
+    "description": "個人情報や認証情報を入力せず一般的な確認項目の整理にAIを使い、実際の操作は公式案内で確かめます。",
+    "examples": [
+      "入力したメールアドレスを確認する",
+      "Google公式の復元ページで利用できる方法を試す",
+      "復旧後に再設定先とセキュリティ診断を確認する"
+    ]
+  },
+  "makotoComment": "慌てて第三者に頼らず、まずアカウント名と公式の復元方法から確認しましょう。",
+  "oneLineLesson": "知らない番号だけで断定せず、正しいアカウントと公式復元手順を確認する。",
+  "tags": [
+    "Googleアカウント",
+    "アカウント復元",
+    "再設定",
+    "電話番号",
+    "セキュリティ"
+  ],
+  "sources": [
+    {
+      "title": "パスワードを再設定できない",
+      "publisher": "Google アカウント ヘルプ",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://support.google.com/accounts/answer/1723426?hl=ja"
+    },
+    {
+      "title": "Google アカウントや Gmail を復元する方法",
+      "publisher": "Google アカウント ヘルプ",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://support.google.com/accounts/answer/7682439?hl=ja"
+    }
+  ],
+  "visualSuggestion": {
+    "mainVisual": "確認する対象と操作を順番に示す図",
+    "cardIcon": "shield",
+    "accentTone": "calm"
+  },
+  "relatedArticleIds": [
+    "case-20261106-03",
+    "case-20261031-02",
+    "case-20261106-02"
+  ]
+}

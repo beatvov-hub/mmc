@@ -1,0 +1,142 @@
+{
+  "id": "case-20261201-03",
+  "publishedAt": "2026-12-01",
+  "title": "Chromeに知らない拡張機能があるときは？ 権限の確認と削除方法",
+  "shortTitle": "Chromeの知らない拡張機能",
+  "category": "security",
+  "difficulty": "beginner",
+  "targetAudience": [
+    "パソコン版Chromeで見覚えのない拡張機能を見つけた人",
+    "拡張機能の権限を見直したい人"
+  ],
+  "summary": "Chromeの拡張機能一覧で名前と権限を確認し、個人の環境で不要と判断できるものは無効化または削除できます。管理対象の場合は組織の担当者へ相談しましょう。",
+  "scenario": {
+    "headline": "Chromeに覚えのない拡張機能が表示された",
+    "description": "普段使わないアイコンを見つけ、何を読み取れるか確認したい場面です。",
+    "whyItMatters": "拡張機能によってアクセスできるサイトやデータが異なります。"
+  },
+  "question": {
+    "text": "安全に確認するには？",
+    "choices": [
+      {
+        "id": "check",
+        "label": "Chromeの拡張機能一覧で名前と権限を確認する",
+        "description": "不要なものを見直せます。"
+      },
+      {
+        "id": "wrong",
+        "label": "知らないものはすべて不正ソフトだと決めつける",
+        "description": "別のアプリや管理者が導入した可能性もあります。"
+      },
+      {
+        "id": "wrong2",
+        "label": "削除できない場合は管理制限を回避する",
+        "description": "管理対象なら担当者に相談します。"
+      }
+    ],
+    "recommendedAnswers": [
+      "check"
+    ],
+    "explanation": "Chromeの拡張機能管理画面で確認し、個人の環境で不要なものを停止または削除します。"
+  },
+  "inspectionPoints": [
+    {
+      "title": "拡張機能一覧を開く",
+      "description": "パソコン版Chrome右上のメニューから「拡張機能」→「拡張機能を管理」を開き、名称と有効状態を確認します。",
+      "priority": "high"
+    },
+    {
+      "title": "詳細とサイトへのアクセス",
+      "description": "対象の「詳細」で権限を確認します。Googleはサイトへのアクセスについて、クリック時、特定サイト、すべてのサイトなどの選択肢を案内しています。選択肢は拡張機能により異なります。",
+      "priority": "high"
+    },
+    {
+      "title": "不要なものを停止・削除",
+      "description": "一覧で無効にするか「削除」を選び、確認画面で確定します。必要な機能やデータへの影響を確認してから判断します。",
+      "priority": "high"
+    },
+    {
+      "title": "覚えのない理由",
+      "description": "GoogleはWindowsやMacのアプリと一緒に拡張機能がインストールされる場合があると説明しています。身に覚えがないというだけで不正と断定しません。",
+      "priority": "medium"
+    },
+    {
+      "title": "管理対象・不審な状況",
+      "description": "仕事や学校の管理対象で削除できない場合は管理者へ相談します。不審な操作や認証情報の入力があった場合も、状況を記録して管理者や公式窓口に相談します。",
+      "priority": "medium"
+    }
+  ],
+  "verificationLevel": 3,
+  "verificationLabel": "公式資料と確認手順を確認",
+  "verificationMessage": "利用している機能と設定を確認してから、必要な操作を選びましょう。",
+  "verdict": {
+    "label": "拡張機能一覧で名前と権限を確認し、不要なものを見直す。",
+    "description": "Chromeの拡張機能管理画面で確認し、個人の環境で不要なものを停止または削除します。",
+    "confidence": "high"
+  },
+  "safeActions": [
+    {
+      "action": "Chromeの拡張機能管理画面を開く",
+      "reason": "名前と有効状態を確認できます。"
+    },
+    {
+      "action": "詳細でサイトへのアクセス範囲を確認する",
+      "reason": "どのサイトを読み取れるか見直せます。"
+    },
+    {
+      "action": "不要と判断できる拡張機能を無効化または削除する",
+      "reason": "使わない機能の権限を整理できます。"
+    },
+    {
+      "action": "管理対象や削除できない場合は管理者へ相談する",
+      "reason": "組織の設定や必要な業務機能を確認できます。"
+    }
+  ],
+  "avoidActions": [
+    {
+      "action": "見覚えがないだけで不正と断定する",
+      "reason": "アプリや管理者による導入もあり得ます。"
+    },
+    {
+      "action": "管理対象の制限を自己判断で回避する",
+      "reason": "組織の管理者に確認します。"
+    }
+  ],
+  "positiveUse": {
+    "title": "確認できる情報から整理する",
+    "description": "個人情報や認証情報を入力せず一般的な確認項目の整理にAIを使い、実際の操作は公式案内で確かめます。",
+    "examples": [
+      "Chromeの拡張機能管理画面を開く",
+      "詳細でサイトへのアクセス範囲を確認する",
+      "不要と判断できる拡張機能を無効化または削除する"
+    ]
+  },
+  "makotoComment": "知らない表示を見つけたら、名前と権限を落ち着いて確認し、必要なものだけ残しましょう。",
+  "oneLineLesson": "拡張機能一覧で名前と権限を確認し、不要なものを見直す。",
+  "tags": [
+    "Chrome",
+    "拡張機能",
+    "サイト権限",
+    "削除",
+    "セキュリティ"
+  ],
+  "sources": [
+    {
+      "title": "拡張機能をインストールして管理する",
+      "publisher": "Google Chrome ヘルプ",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://support.google.com/chrome/answer/2664769?hl=ja"
+    }
+  ],
+  "visualSuggestion": {
+    "mainVisual": "確認する対象と操作を順番に示す図",
+    "cardIcon": "shield",
+    "accentTone": "calm"
+  },
+  "relatedArticleIds": [
+    "case-20261031-01",
+    "case-20261130-01",
+    "case-20261120-02"
+  ]
+}
