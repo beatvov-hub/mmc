@@ -18,3 +18,13 @@ test("preview overrides are confined to local development hosts", () => {
   assert.equal(previewMode(location("mainichi-miru.com", "?mmcSeason=autumn")), null);
   assert.equal(previewMode(location("localhost", "?mmcSeason=unknown")), null);
 });
+
+
+test("Christmas starts and ends at midnight Japan time", () => {
+  const event = events.christmas2026;
+  assert.equal(isActive(event, Date.parse("2026-11-30T14:59:59Z")), false);
+  assert.equal(isActive(event, Date.parse("2026-11-30T15:00:00Z")), true);
+  assert.equal(isActive(event, Date.parse("2026-12-25T14:59:59Z")), true);
+  assert.equal(isActive(event, Date.parse("2026-12-25T15:00:00Z")), false);
+  assert.equal(previewMode({hostname:"localhost", search:"?mmcSeason=christmas"}), "christmas");
+});

@@ -6,7 +6,12 @@
     autumn2026: {
       start: Date.UTC(2026, 9, 30, 15),
       end: Date.UTC(2026, 10, 30, 15),
-      stylesheet: "../styles/seasonal-decorations.css?v=autumn2026"
+      stylesheet: "../styles/seasonal-decorations.css?v=christmas2026"
+    },
+    christmas2026: {
+      start: Date.UTC(2026, 10, 30, 15),
+      end: Date.UTC(2026, 11, 25, 15),
+      stylesheet: "../styles/seasonal-decorations.css?v=christmas2026"
     }
   };
 
@@ -14,13 +19,13 @@
   function previewMode(location) {
     if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return null;
     const mode = new URLSearchParams(location.search).get("mmcSeason");
-    return ["off", "autumn", "reduced"].includes(mode) ? mode : null;
+    return ["off", "autumn", "christmas", "reduced"].includes(mode) ? mode : null;
   }
   if (typeof module !== "undefined" && module.exports) module.exports = { events, isActive, previewMode };
   if (typeof document === "undefined") return;
 
   const script = document.currentScript;
-  const event = events.autumn2026;
+  let event = null;
   const preview = previewMode(window.location);
   const header = document.querySelector(".site-header");
   if (!script || !header || window.__mmcSeasonalInitialized) return;
@@ -28,19 +33,24 @@
   let root = null, stylesheet = null, endTimer = null, resizeFrame = null;
 
   function leaf(className) {
+    if (event === events.christmas2026) return `<svg class="mmc-seasonal__leaf ${className}" viewBox="0 0 100 110" aria-hidden="true"><path d="M50 7v15" stroke="#bd9860" stroke-width="3"/><rect x="43" y="19" width="14" height="8" rx="2" fill="#caaa70"/><circle cx="50" cy="60" r="33" fill="currentColor" stroke="#a68550" stroke-width="3"/><path d="M30 46c5-9 11-13 18-14" fill="none" stroke="#fff3d0" stroke-opacity=".65" stroke-width="4" stroke-linecap="round"/><path d="m50 43 3 10 10 1-8 6 3 10-8-6-8 6 3-10-8-6 10-1Z" fill="#f9e5af"/></svg>`;
     return `<svg class="mmc-seasonal__leaf ${className}" viewBox="0 0 100 110" aria-hidden="true"><path d="M50 91 39 78 23 79 28 65 10 54 26 48 21 30 39 36 50 9 61 36 79 30 74 48 90 54 72 65 77 79 61 78Z" fill="currentColor" stroke="#9e5430" stroke-width="2" stroke-linejoin="round"/><path d="M50 101V38M50 80 31 57M50 80 69 57" fill="none" stroke="#fff1d0" stroke-opacity=".65" stroke-width="2" stroke-linecap="round"/></svg>`;
   }
 
   function createDecoration() {
     const layer = document.createElement("div");
     layer.id = "mmc-seasonal-decorations";
-    layer.className = "mmc-seasonal";
+    layer.className = "mmc-seasonal" + (event === events.christmas2026 ? " mmc-seasonal--christmas" : "");
     layer.setAttribute("aria-hidden", "true");
     layer.innerHTML = `<div class="mmc-seasonal__rail mmc-seasonal__rail--left"><div class="mmc-seasonal__top">${leaf("leaf-a")}${leaf("leaf-b")}</div><div class="mmc-seasonal__bottom">${leaf("leaf-c")}${leaf("leaf-d")}${leaf("leaf-e")}</div></div><div class="mmc-seasonal__rail mmc-seasonal__rail--right"><div class="mmc-seasonal__top">${leaf("leaf-f")}${leaf("leaf-g")}</div><div class="mmc-seasonal__bottom">${leaf("leaf-h")}${leaf("leaf-i")}${leaf("leaf-j")}</div></div>`;
     const garland = document.createElement("div");
     garland.className = "mmc-seasonal__garland";
     garland.setAttribute("aria-hidden", "true");
     garland.innerHTML = `<svg viewBox="0 0 390 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 3Q195 24 390 3" fill="none" stroke="#b8875c" stroke-width="1.5"/><g fill="#b85236"><path d="m37 7 5 6 6-2-2 6-4 5-4-5-2-6Z"/><path d="m145 17 5 5 5-2-1 5-4 4-4-4-1-5Z"/><path d="m282 14 5 5 5-2-1 5-4 4-4-4-1-5Z"/></g><g fill="#d49a47"><path d="m90 13 5 5 5-2-1 5-4 4-4-4-1-5Z"/><path d="m214 18 5 5 5-2-1 5-4 4-4-4-1-5Z"/><path d="m346 8 5 5 5-2-1 5-4 4-4-4-1-5Z"/></g></svg>`;
+    if (event === events.christmas2026) {
+      garland.classList.add("mmc-seasonal__garland--christmas");
+      garland.innerHTML = `<svg viewBox="0 0 390 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 3Q195 26 390 3" fill="none" stroke="#63805e" stroke-width="1.5"/><g fill="#be4d42"><circle cx="45" cy="11" r="3"/><circle cx="150" cy="21" r="3"/><circle cx="285" cy="18" r="3"/></g><g fill="#d5a858"><circle cx="95" cy="17" r="3"/><circle cx="220" cy="23" r="3"/><circle cx="345" cy="12" r="3"/></g><g fill="#769569"><circle cx="70" cy="14" r="3"/><circle cx="185" cy="23" r="3"/><circle cx="320" cy="15" r="3"/></g></svg>`;
+    }
     header.appendChild(garland);
     document.body.appendChild(layer);
     root = layer;
@@ -75,12 +85,15 @@
     stylesheet = null;
   }
   function sync() {
-    if (preview === "off" || (!preview && !isActive(event, Date.now()))) hide();
-    else show();
+    const now = Date.now();
+    const selected = preview === "autumn" ? events.autumn2026 : preview === "christmas" || preview === "reduced" ? events.christmas2026 : Object.values(events).find((item) => isActive(item, now));
+    if (root && (preview === "off" || event !== selected)) hide();
+    event = selected || null;
+    if (preview !== "off" && event) show();
     clearTimeout(endTimer);
-    if (!preview && Date.now() < event.end) {
-      const next = Date.now() < event.start ? event.start : event.end;
-      endTimer = setTimeout(sync, Math.min(next - Date.now() + 20, 2147483647));
+    if (!preview) {
+      const next = Object.values(events).flatMap((item) => [item.start, item.end]).filter((time) => time > now).sort((a, b) => a - b)[0];
+      if (next) endTimer = setTimeout(sync, Math.min(next - now + 20, 2147483647));
     }
   }
   if (preview === "reduced") document.documentElement.classList.add("mmc-seasonal-reduced");
