@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-02",
   "entries": [
     {
       "date": "2026-08-28",
@@ -4468,6 +4468,64 @@
         {
           "label": "Espanso公式GitHubライセンス（GPL-3.0）",
           "url": "https://github.com/espanso/espanso/blob/dev/LICENSE"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "slug": "zint-create-event-guide-qr-code-free-open-source",
+      "useCategory": "デザイン・動画・ゲーム制作",
+      "name": "Zint",
+      "category": "Barcode Generator / Desktop GUI・GPL-3.0-or-later OSS",
+      "officialUrl": "https://zint.org.uk/",
+      "summary": "Zint Barcode Studioは、URLなどのデータをQRコード画像にして保存できる無料のオープンソースソフトです。",
+      "whyToday": "イベント掲示や案内カードでは、長いURLを手入力してもらうと入力間違いやアクセスの手間が起こります。Zint Barcode Studioなら公開URLをQR画像にでき、デザイン作業へ渡す素材をデスクトップ上で用意できます。",
+      "useFor": "例えば、イベント会場の掲示から公開案内ページへ誘導する想定例です。Windows版の公式ZIPを展開し、Zint Barcode Studio（qtZint.exe）でSymbologyをQR Codeにして、Data to Encodeへ公開URLを入力します。プレビュー後にSave...で画像を保存し、まずダミーの案内カード1枚へ配置します。別端末で読み取り、目的のページが開くか確かめてから印刷へ回します。得られるのはQR画像で、案内ページやカードのレイアウトは別に用意します。実機検証は未実施です。",
+      "recommendedFor": {
+        "employeeId": "MMC-009",
+        "reason": "広報部長のケイに、まず公開イベント案内URLから掲示用QR画像を作る想定案を任せ、印刷担当へ渡せるSVG素材と遷移先の確認項目を受け取る想定です。"
+      },
+      "keiComment": "URLをQR画像にしてデザイン担当へ渡せるので、掲示物の制作に取り込みやすいですね。採用時は、読み取れるかだけでなく、公開後も使えるURLを登録したかを先に確認しましょう。",
+      "verifiedAt": "2026-12-02",
+      "status": "published",
+      "pricing": "Zint Barcode StudioはGPL-3.0-or-laterで公開されるオープンソースソフトで、今回のQR画像生成にソフト利用料はかかりません。印刷費や、別の制作環境にかかる費用は含みません。",
+      "conditions": "Windows向けの公式バイナリZIPをダウンロードして展開し、GUIのqtZint.exeを起動します。公式マニュアルではVCRUNTIME140.dllと、GUI用のMSVCP140.dllが必要とされています。新しい配布版でMicrosoft Defender SmartScreenの警告が表示される場合があります。",
+      "license": "GNU General Public License version 3 or later (Zint Barcode Studio GUI and CLI)",
+      "notes": "Zint Barcode Studioはバーコード画像を作るデスクトップソフトで、Agent SkillやMCPサーバーではありません。本文のイベント掲示は想定例で、実機検証はしていません。",
+      "archiveTitle": "Zintでイベント案内URLを印刷用QRコードにできる？",
+      "archiveDescription": "イベント掲示や案内カードにQRを載せたいとき、Zint Barcode Studioで公開URLからコード画像を作る手順を紹介。Windows版の準備と印刷前の読み取り確認をまとめます。",
+      "forWho": "イベントの掲示物や案内カードから、Web上の会場情報へ迷わず案内したい広報・運営担当者向けです。",
+      "cautions": "Zintは入力したデータからQR画像を生成しますが、URLの公開状態や遷移先の正しさは検査しません。配布・印刷前に別端末で読み取り、想定した案内ページが開くことを確かめてください。",
+      "faq": [
+        {
+          "question": "Windowsで画面操作してQRコードを作れますか？",
+          "answer": "はい。公式Windows ZIPを展開すると、GUI版のZint Barcode Studio（qtZint.exe）が含まれます。公式マニュアルには必要なVisual C++ランタイムと、配布版でSmartScreen警告が出る場合があることも記載されています。"
+        },
+        {
+          "question": "QR画像をSVG形式で取り出せますか？",
+          "answer": "はい。Zint Barcode StudioにはSVGをクリップボードへコピーするボタンがあり、メニューからSave Asも選べます。出力後の配置や印刷サイズは別の制作ソフトで調整します。"
+        }
+      ],
+      "officialSources": [
+        {
+          "label": "Zint公式Quick Start（GUIでQR Codeを作成、画像出力、URL向け種別）",
+          "url": "https://zint.org.uk/quick-start/"
+        },
+        {
+          "label": "Zint公式Windowsインストール手順（ZIP、qtZint.exe、必要ランタイム）",
+          "url": "https://zint.org.uk/manual/chapter/2/"
+        },
+        {
+          "label": "Zint Barcode Studio公式マニュアル（Symbology、Data to Encode、プレビュー、保存、SVG）",
+          "url": "https://zint.org.uk/manual/chapter/3/"
+        },
+        {
+          "label": "Zint公式ライセンス・バージョン情報（GUI/CLIはGPL v3以降）",
+          "url": "https://zint.org.uk/manual/chapter/7/"
+        },
+        {
+          "label": "Zint公式GitHub（QR Codeを含む対応規格とソースコード）",
+          "url": "https://github.com/zint/zint"
         }
       ]
     }

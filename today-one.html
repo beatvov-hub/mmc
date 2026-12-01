@@ -81,61 +81,61 @@
       <article class="today-one-entry" aria-labelledby="today-one-entry-name">
         <header class="today-one-entry-header">
           <div class="today-one-entry-meta">
-            <time datetime="2026-11-30">2026.11.30 MON</time>
-            <span>Text Expander / GPL-3.0 OSS</span>
+            <time datetime="2026-12-02">2026.12.02 WED</time>
+            <span>Barcode Generator / Desktop GUI・GPL-3.0-or-later OSS</span>
           </div>
           <p class="today-one-entry-label">今日のひとつ</p>
-          <h2 id="today-one-entry-name">Espanso</h2>
-          <a class="today-one-official-link" href="https://espanso.org/" target="_blank" rel="noopener noreferrer">公式サイトを見る <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a>
+          <h2 id="today-one-entry-name">Zint</h2>
+          <a class="today-one-official-link" href="https://zint.org.uk/" target="_blank" rel="noopener noreferrer">公式サイトを見る <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a>
         </header>
         <div class="today-one-content-grid">
           <section class="today-one-section today-one-audience" aria-labelledby="today-one-audience-title">
             <p class="section-kicker">For Whom</p>
             <h2 id="today-one-audience-title">こんな人向け</h2>
-            <p>記事の修正依頼でURLや該当箇所などを書き漏らし、相手との確認往復が増えがちな編集・広報担当者向けです。</p>
+            <p>イベントの掲示物や案内カードから、Web上の会場情報へ迷わず案内したい広報・運営担当者向けです。</p>
           </section>
           <section class="today-one-section today-one-conclusion" aria-labelledby="today-one-conclusion-title">
             <p class="section-kicker">The Answer</p>
             <h2 id="today-one-conclusion-title">結論</h2>
-            <p>Espansoは、短い合図を入力すると、登録した定型文や複数行のひな形へ置き換えるテキスト展開ツールです。</p>
+            <p>Zint Barcode Studioは、URLなどのデータをQRコード画像にして保存できる無料のオープンソースソフトです。</p>
           </section>
           <section class="today-one-section today-one-method" aria-labelledby="today-one-use-title">
             <p class="section-kicker">How to Use</p>
             <h2 id="today-one-use-title">やり方／確認方法</h2>
-            <p>例えば、編集者が記事の表記修正を依頼する想定例です。Windows用Espansoを入れ、公開記事のURL・該当箇所・修正案を並べた複数行のひな形をmatch/base.ymlへ登録し、固有の合図を決めます。メモ帳で「:proof」と入力して改行と項目の並びを確かめてから、必要に応じてCMS等の入力欄で使います。得られるのは、必要事項から書き始められる依頼文のひな形です。最初は公開情報とダミー文面で、意図しない展開が起きないかも確認します。実機検証は未実施です。</p>
+            <p>例えば、イベント会場の掲示から公開案内ページへ誘導する想定例です。Windows版の公式ZIPを展開し、Zint Barcode Studio（qtZint.exe）でSymbologyをQR Codeにして、Data to Encodeへ公開URLを入力します。プレビュー後にSave...で画像を保存し、まずダミーの案内カード1枚へ配置します。別端末で読み取り、目的のページが開くか確かめてから印刷へ回します。得られるのはQR画像で、案内ページやカードのレイアウトは別に用意します。実機検証は未実施です。</p>
           </section>
           <section class="today-one-section" aria-labelledby="today-one-why-title">
             <p class="section-kicker">Why Today</p>
             <h2 id="today-one-why-title">なぜ今日はこれ？</h2>
-            <p>記事の修正依頼では、URLや該当箇所、直したい内容のどれかが抜けると、確認のやり取りを重ねることがあります。Espansoなら入力した合図を同じ項目のひな形に展開でき、依頼の書き出しをそろえられます。</p>
+            <p>イベント掲示や案内カードでは、長いURLを手入力してもらうと入力間違いやアクセスの手間が起こります。Zint Barcode Studioなら公開URLをQR画像にでき、デザイン作業へ渡す素材をデスクトップ上で用意できます。</p>
           </section>
           <section class="today-one-section today-one-faq" aria-labelledby="today-one-faq-title">
             <p class="section-kicker">Cautions & FAQ</p>
             <h2 id="today-one-faq-title">注意点・FAQ</h2>
-            <p class="today-one-caution">Espansoは登録文を入力する仕組みで、依頼内容の正確さを検査するものではありません。アプリをまたいで短縮合図が展開されることがあるため、固有の合図を選び、機密情報や変わりやすい値は定型文に固定しないでください。</p><div class="today-one-faq-item">
-          <h3>複数行のひな形も登録できますか？</h3>
-          <p>はい。公式ドキュメントでは置換文に改行を含める方法として、改行コードまたはYAMLの複数行文字列を示しています。</p>
+            <p class="today-one-caution">Zintは入力したデータからQR画像を生成しますが、URLの公開状態や遷移先の正しさは検査しません。配布・印刷前に別端末で読み取り、想定した案内ページが開くことを確かめてください。</p><div class="today-one-faq-item">
+          <h3>Windowsで画面操作してQRコードを作れますか？</h3>
+          <p>はい。公式Windows ZIPを展開すると、GUI版のZint Barcode Studio（qtZint.exe）が含まれます。公式マニュアルには必要なVisual C++ランタイムと、配布版でSmartScreen警告が出る場合があることも記載されています。</p>
         </div><div class="today-one-faq-item">
-          <h3>Espansoは修正内容の正しさも確認しますか？</h3>
-          <p>いいえ。登録した合図を置換文へ展開するテキスト入力ツールです。対象箇所や修正案、参照元の確認は利用者が行います。</p>
+          <h3>QR画像をSVG形式で取り出せますか？</h3>
+          <p>はい。Zint Barcode StudioにはSVGをクリップボードへコピーするボタンがあり、メニューからSave Asも選べます。出力後の配置や印刷サイズは別の制作ソフトで調整します。</p>
         </div>
           </section>
           <section class="today-one-section today-one-sources" aria-labelledby="today-one-sources-title">
             <p class="section-kicker">Primary Sources</p>
             <h2 id="today-one-sources-title">公式ソース</h2>
-            <ul><li><a href="https://espanso.org/install/" target="_blank" rel="noopener noreferrer">Espanso公式インストールページ（Windows版） <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://espanso.org/docs/get-started/" target="_blank" rel="noopener noreferrer">Espanso公式Getting Started（matchesの作成手順） <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://espanso.org/docs/matches/basics/" target="_blank" rel="noopener noreferrer">Espanso公式Matches Basics（複数行置換） <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://github.com/espanso/espanso/blob/dev/LICENSE" target="_blank" rel="noopener noreferrer">Espanso公式GitHubライセンス（GPL-3.0） <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li></ul>
+            <ul><li><a href="https://zint.org.uk/quick-start/" target="_blank" rel="noopener noreferrer">Zint公式Quick Start（GUIでQR Codeを作成、画像出力、URL向け種別） <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://zint.org.uk/manual/chapter/2/" target="_blank" rel="noopener noreferrer">Zint公式Windowsインストール手順（ZIP、qtZint.exe、必要ランタイム） <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://zint.org.uk/manual/chapter/3/" target="_blank" rel="noopener noreferrer">Zint Barcode Studio公式マニュアル（Symbology、Data to Encode、プレビュー、保存、SVG） <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://zint.org.uk/manual/chapter/7/" target="_blank" rel="noopener noreferrer">Zint公式ライセンス・バージョン情報（GUI/CLIはGPL v3以降） <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://github.com/zint/zint" target="_blank" rel="noopener noreferrer">Zint公式GitHub（QR Codeを含む対応規格とソースコード） <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li></ul>
           </section>
                   <section class="today-one-section today-one-recommendation" aria-labelledby="today-one-recommendation-title">
           <p class="section-kicker">Recommended For</p>
           <h2 id="today-one-recommendation-title">誰に持たせたい？</h2>
           <div class="today-one-member-card">
-            <img src="image/staff/mmc-011-coworks.webp" alt="コトちゃん" loading="lazy" />
+            <img src="image/staff/mmc-009-coworks.webp" alt="ケイ" loading="lazy" />
             <div>
-              <small>MMC-011</small>
-              <h3>コトちゃん</h3>
-              <p class="today-one-member-role">編集主任 <span>企画営業部</span></p>
-              <p>編集主任のコトちゃんに、修正依頼に必要な対象URL・該当箇所・原文・修正案・確認元を並べるテンプレート文面と短い合図を設計してもらい、編集担当者が使える設定案を受け取る想定です。</p>
-              <a class="today-one-profile-link" href="members/koto">プロフィールを見る</a>
+              <small>MMC-009</small>
+              <h3>ケイ</h3>
+              <p class="today-one-member-role">広報部長 <span>広報部</span></p>
+              <p>広報部長のケイに、まず公開イベント案内URLから掲示用QR画像を作る想定案を任せ、印刷担当へ渡せるSVG素材と遷移先の確認項目を受け取る想定です。</p>
+              <a class="today-one-profile-link" href="members/kei">プロフィールを見る</a>
             </div>
           </div>
         </section>
@@ -148,7 +148,7 @@
                 <img src="image/staff/mmc-009-coworks.webp" alt="ケイ" loading="lazy" />
                 <strong>ケイ｜広報部長</strong>
               </div>
-              <p>依頼の書き出しに必要な項目を決めておけば、編集者と確認者の間で場所や根拠を聞き直す手間を抑えられます。古いURLや会社名を固定文に入れるとそのまま展開されるので、更新頻度の低い項目だけをひな形に含めるのがよさそうです。</p>
+              <p>URLをQR画像にしてデザイン担当へ渡せるので、掲示物の制作に取り込みやすいですね。採用時は、読み取れるかだけでなく、公開後も使えるURLを登録したかを先に確認しましょう。</p>
             </div>
             <figure class="today-one-kei-visual">
               <img src="image/today-one/kei-note.webp" alt="メガホン、ノート、虫眼鏡のコラージュ" loading="lazy" />
@@ -159,7 +159,7 @@
                   <section class="today-one-section today-one-basic" aria-labelledby="today-one-basic-title">
           <p class="section-kicker">Basic Information</p>
           <h2 id="today-one-basic-title">基本情報</h2>
-          <dl><div><dt>種別</dt><dd>Text Expander / GPL-3.0 OSS</dd></div><div><dt>公式サイト</dt><dd><a href="https://espanso.org/" target="_blank" rel="noopener noreferrer">公式サイトを開く（外部サイト）</a></dd></div><div><dt>確認日</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div><div><dt>料金</dt><dd>EspansoはGPL-3.0ライセンスのオープンソースソフトウェアとして無償で利用できます。この例の静的な文章展開に外部APIやホスティングは不要です。</dd></div><div><dt>利用条件</dt><dd>Windows用Espansoの導入と、設定ファイルmatch/base.ymlを編集できる環境が必要です。短縮合図と置換文をYAMLのmatches項目に記述します。共有端末へ導入する場合は社内のソフトウェア利用ルールを確認してください。</dd></div><div><dt>ライセンス</dt><dd>GNU General Public License v3.0 (GPL-3.0)</dd></div><div><dt>補足</dt><dd>Espansoは入力した文字を定型文へ展開するデスクトップソフトウェアで、Agent SkillやMCPサーバーではありません。</dd></div></dl>
+          <dl><div><dt>種別</dt><dd>Barcode Generator / Desktop GUI・GPL-3.0-or-later OSS</dd></div><div><dt>公式サイト</dt><dd><a href="https://zint.org.uk/" target="_blank" rel="noopener noreferrer">公式サイトを開く（外部サイト）</a></dd></div><div><dt>確認日</dt><dd><time datetime="2026-12-02">2026-12-02</time></dd></div><div><dt>料金</dt><dd>Zint Barcode StudioはGPL-3.0-or-laterで公開されるオープンソースソフトで、今回のQR画像生成にソフト利用料はかかりません。印刷費や、別の制作環境にかかる費用は含みません。</dd></div><div><dt>利用条件</dt><dd>Windows向けの公式バイナリZIPをダウンロードして展開し、GUIのqtZint.exeを起動します。公式マニュアルではVCRUNTIME140.dllと、GUI用のMSVCP140.dllが必要とされています。新しい配布版でMicrosoft Defender SmartScreenの警告が表示される場合があります。</dd></div><div><dt>ライセンス</dt><dd>GNU General Public License version 3 or later (Zint Barcode Studio GUI and CLI)</dd></div><div><dt>補足</dt><dd>Zint Barcode Studioはバーコード画像を作るデスクトップソフトで、Agent SkillやMCPサーバーではありません。本文のイベント掲示は想定例で、実機検証はしていません。</dd></div></dl>
         </section>
         </div>
       </article>
@@ -168,9 +168,9 @@
           <p class="section-kicker">Archive</p>
           <h2 id="today-one-archive-promo-title">これまでのひとつ。</h2>
         </div>
-        <a class="today-one-archive-latest" href="today-one/archive/2026-11-29-zulip-keep-project-feedback-by-topic-free-chat">
-          <time datetime="2026-11-29">2026.11.29</time>
-          <strong>Zulipで企画の相談を話題別に追える？無料プランの使い方</strong>
+        <a class="today-one-archive-latest" href="today-one/archive/2026-11-30-espanso-expand-editorial-fix-request-template-free-open-source">
+          <time datetime="2026-11-30">2026.11.30</time>
+          <strong>Espansoで記事の修正依頼ひな形を一発入力できる？</strong>
           <span>この日のひとつを見る →</span>
         </a>
         <a class="today-one-archive-index-link" href="today-one/archive/">アーカイブを見る <span aria-hidden="true">→</span></a>

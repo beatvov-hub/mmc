@@ -92,7 +92,7 @@ class TodayOneTest(unittest.TestCase):
     def test_existing_member_directory_joins_by_employee_id(self) -> None:
         members = today_one.load_members()
         self.assertEqual(members["MMC-008"]["name"], "アキト")
-        self.assertEqual(members["MMC-008"]["role"], "AI開発推進主任")
+        self.assertEqual(members["MMC-008"]["role"], "開発推進部長")
         rendered = today_one.render_entry(
             published_entry("2026-08-28"), members, date(2026, 8, 28)
         )
