@@ -6,12 +6,12 @@
     autumn2026: {
       start: Date.UTC(2026, 9, 30, 15),
       end: Date.UTC(2026, 10, 30, 15),
-      stylesheet: "../styles/seasonal-decorations.css?v=christmas2026-market-v3"
+      stylesheet: "../styles/seasonal-decorations.css?v=christmas2026-market-v4"
     },
     christmas2026: {
       start: Date.UTC(2026, 10, 30, 15),
       end: Date.UTC(2026, 11, 25, 15),
-      stylesheet: "../styles/seasonal-decorations.css?v=christmas2026-market-v3"
+      stylesheet: "../styles/seasonal-decorations.css?v=christmas2026-market-v4"
     }
   };
 
@@ -68,8 +68,18 @@
       .filter((rect) => rect.width > 200 && rect.width < window.innerWidth - 40);
     const left = candidates.length ? Math.min(...candidates.map((rect) => rect.left)) : 0;
     const right = candidates.length ? Math.min(...candidates.map((rect) => window.innerWidth - rect.right)) : 0;
-    root.querySelector(".mmc-seasonal__rail--left").hidden = left < 125;
-    root.querySelector(".mmc-seasonal__rail--right").hidden = right < 125;
+    const leftRail = root.querySelector(".mmc-seasonal__rail--left");
+    const rightRail = root.querySelector(".mmc-seasonal__rail--right");
+    if (event === events.christmas2026) {
+      // Keep both sides visible while adapting their width to the available margins.
+      for (const [rail, margin] of [[leftRail, left], [rightRail, right]]) {
+        rail.hidden = false;
+        rail.style.width = `${Math.max(40, Math.min(142, margin - 4))}px`;
+      }
+    } else {
+      leftRail.hidden = left < 125;
+      rightRail.hidden = right < 125;
+    }
   }
   function show() {
     if (root) return;

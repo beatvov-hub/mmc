@@ -45,7 +45,7 @@
   // Keep seasonal features separate from the navigation and load them once.
   if (!document.querySelector('script[data-mmc-seasonal]')) {
     const seasonal = document.createElement("script");
-    seasonal.src = new URL("seasonal-decorations.js?v=christmas2026-market-v3", document.currentScript.src).href;
+    seasonal.src = new URL("seasonal-decorations.js?v=christmas2026-market-v4", document.currentScript.src).href;
     seasonal.defer = true;
     seasonal.dataset.mmcSeasonal = "";
     document.head.appendChild(seasonal);
