@@ -32,3 +32,13 @@
 .mmc-seasonal--christmas .mmc-seasonal__leaf { color:#a9443c; }
 .mmc-seasonal--christmas .leaf-b,.mmc-seasonal--christmas .leaf-d,.mmc-seasonal--christmas .leaf-g,.mmc-seasonal--christmas .leaf-i { color:#608069; }
 .mmc-seasonal--christmas .leaf-e,.mmc-seasonal--christmas .leaf-j { color:#c99d58; }
+
+/* Hand-crafted holiday figures are confined to the pre-existing side rails. */
+.mmc-christmas__figure { position:absolute; display:block; width:112px; height:150px; background-position:center; background-repeat:no-repeat; background-size:contain; filter:drop-shadow(0 3px 4px #38251840); }
+.mmc-christmas__tree { background-image:url('../image/seasonal/christmas-tree.png'); }
+.mmc-christmas__snowman { background-image:url('../image/seasonal/christmas-snowman.png'); }
+.mmc-christmas__top { top:118px; }
+.mmc-christmas__bottom { bottom:12px; }
+.mmc-seasonal__rail--left .mmc-christmas__figure { left:10px; }
+.mmc-seasonal__rail--right .mmc-christmas__figure { right:10px; }
+@media(max-width:760px) { .mmc-seasonal__garland--christmas::before,.mmc-seasonal__garland--christmas::after { content:""; position:absolute; top:1px; width:25px; height:32px; background-position:center; background-size:contain; background-repeat:no-repeat; } .mmc-seasonal__garland--christmas::before { left:8px; background-image:url('../image/seasonal/christmas-snowman.png'); } .mmc-seasonal__garland--christmas::after { right:8px; background-image:url('../image/seasonal/christmas-tree.png'); } }

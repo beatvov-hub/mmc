@@ -6,12 +6,12 @@
     autumn2026: {
       start: Date.UTC(2026, 9, 30, 15),
       end: Date.UTC(2026, 10, 30, 15),
-      stylesheet: "../styles/seasonal-decorations.css?v=christmas2026"
+      stylesheet: "../styles/seasonal-decorations.css?v=christmas2026-market-v2"
     },
     christmas2026: {
       start: Date.UTC(2026, 10, 30, 15),
       end: Date.UTC(2026, 11, 25, 15),
-      stylesheet: "../styles/seasonal-decorations.css?v=christmas2026"
+      stylesheet: "../styles/seasonal-decorations.css?v=christmas2026-market-v2"
     }
   };
 
@@ -33,7 +33,7 @@
   let root = null, stylesheet = null, endTimer = null, resizeFrame = null;
 
   function leaf(className) {
-    if (event === events.christmas2026) return `<svg class="mmc-seasonal__leaf ${className}" viewBox="0 0 100 110" aria-hidden="true"><path d="M50 7v15" stroke="#bd9860" stroke-width="3"/><rect x="43" y="19" width="14" height="8" rx="2" fill="#caaa70"/><circle cx="50" cy="60" r="33" fill="currentColor" stroke="#a68550" stroke-width="3"/><path d="M30 46c5-9 11-13 18-14" fill="none" stroke="#fff3d0" stroke-opacity=".65" stroke-width="4" stroke-linecap="round"/><path d="m50 43 3 10 10 1-8 6 3 10-8-6-8 6 3-10-8-6 10-1Z" fill="#f9e5af"/></svg>`;
+
     return `<svg class="mmc-seasonal__leaf ${className}" viewBox="0 0 100 110" aria-hidden="true"><path d="M50 91 39 78 23 79 28 65 10 54 26 48 21 30 39 36 50 9 61 36 79 30 74 48 90 54 72 65 77 79 61 78Z" fill="currentColor" stroke="#9e5430" stroke-width="2" stroke-linejoin="round"/><path d="M50 101V38M50 80 31 57M50 80 69 57" fill="none" stroke="#fff1d0" stroke-opacity=".65" stroke-width="2" stroke-linecap="round"/></svg>`;
   }
 
@@ -42,7 +42,11 @@
     layer.id = "mmc-seasonal-decorations";
     layer.className = "mmc-seasonal" + (event === events.christmas2026 ? " mmc-seasonal--christmas" : "");
     layer.setAttribute("aria-hidden", "true");
+    if (event === events.christmas2026) {
+      layer.innerHTML = `<div class="mmc-seasonal__rail mmc-seasonal__rail--left"><span class="mmc-christmas__figure mmc-christmas__tree mmc-christmas__top"></span><span class="mmc-christmas__figure mmc-christmas__snowman mmc-christmas__bottom"></span></div><div class="mmc-seasonal__rail mmc-seasonal__rail--right"><span class="mmc-christmas__figure mmc-christmas__snowman mmc-christmas__top"></span><span class="mmc-christmas__figure mmc-christmas__tree mmc-christmas__bottom"></span></div>`;
+    } else {
     layer.innerHTML = `<div class="mmc-seasonal__rail mmc-seasonal__rail--left"><div class="mmc-seasonal__top">${leaf("leaf-a")}${leaf("leaf-b")}</div><div class="mmc-seasonal__bottom">${leaf("leaf-c")}${leaf("leaf-d")}${leaf("leaf-e")}</div></div><div class="mmc-seasonal__rail mmc-seasonal__rail--right"><div class="mmc-seasonal__top">${leaf("leaf-f")}${leaf("leaf-g")}</div><div class="mmc-seasonal__bottom">${leaf("leaf-h")}${leaf("leaf-i")}${leaf("leaf-j")}</div></div>`;
+    }
     const garland = document.createElement("div");
     garland.className = "mmc-seasonal__garland";
     garland.setAttribute("aria-hidden", "true");
