@@ -213,11 +213,24 @@ def esc(value: object) -> str:
     return html.escape(str(value), quote=True)
 
 
-def apply_speaker_defaults(item: dict) -> None:
+CURRENT_SPEAKER_ROLES = {
+    "ほのちゃん": "総務部／経理部",
+    "マイケル": "海外調査部長",
+    "アキト": "開発推進部",
+    "誠": "AIリテラシー推進部長",
+    "誠さん": "AIリテラシー推進部長",
+    "誠主任": "AIリテラシー推進部長",
+    "コトちゃん": "企画営業部 編集課長",
+}
+
+
+def apply_speaker_defaults(item: dict, date: str = "") -> None:
     speaker = str(item.get("speaker", ""))
     defaults = GROUP_SPEAKER_DEFAULTS if GROUP_SPEAKER_PATTERN.fullmatch(speaker) else SPEAKER_DEFAULTS.get(speaker)
     if not defaults:
         return
+    if date >= "2026-12-01" and speaker in CURRENT_SPEAKER_ROLES:
+        item.setdefault("role", CURRENT_SPEAKER_ROLES[speaker])
     for key, value in defaults.items():
         item.setdefault(key, value)
 
@@ -227,7 +240,7 @@ def normalize_lounge_log(log: dict) -> None:
         if block.get("type") != "talks":
             continue
         for item in block.get("items", []):
-            apply_speaker_defaults(item)
+            apply_speaker_defaults(item, str(log.get("date", "")))
 
 
 def text_with_breaks(value: str) -> str:
@@ -542,7 +555,10 @@ def archive_speakers(logs: list[dict]) -> list[dict]:
                 display = meta.get("display_name", official_name)
                 defaults = SPEAKER_DEFAULTS.get(name, SPEAKER_DEFAULTS.get(display, {}))
                 icon = defaults.get("icon", "")
-                result.append({"name": display, "role": defaults.get("role", ""), "href": f"/members/{slug}", "image": f"/{icon}" if icon and (ROOT / icon).exists() else ""})
+                role = defaults.get("role", "")
+                if str(log.get("date", "")) >= "2026-12-01":
+                    role = CURRENT_SPEAKER_ROLES.get(name, CURRENT_SPEAKER_ROLES.get(display, role))
+                result.append({"name": display, "role": role, "href": f"/members/{slug}", "image": f"/{icon}" if icon and (ROOT / icon).exists() else ""})
     return result
 
 
@@ -1141,7 +1157,7 @@ def render_today_words(log: dict) -> str:
     lines = ['        <div class="today-words-grid">']
     for item in today_words:
         speaker = dict(item)
-        apply_speaker_defaults(speaker)
+        apply_speaker_defaults(speaker, str(log.get("date", "")))
         lines.extend(
             [
                 "          <article>",
