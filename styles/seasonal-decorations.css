@@ -42,3 +42,15 @@
 .mmc-seasonal__rail--left .mmc-christmas__figure { left:10px; }
 .mmc-seasonal__rail--right .mmc-christmas__figure { right:10px; }
 @media(max-width:760px) { .mmc-seasonal__garland--christmas::before,.mmc-seasonal__garland--christmas::after { content:""; position:absolute; top:1px; width:25px; height:32px; background-position:center; background-size:contain; background-repeat:no-repeat; } .mmc-seasonal__garland--christmas::before { left:8px; background-image:url('../image/seasonal/christmas-snowman.png'); } .mmc-seasonal__garland--christmas::after { right:8px; background-image:url('../image/seasonal/christmas-tree.png'); } }
+
+/* A quiet market-window atmosphere, limited to the safe desktop margins. */
+.mmc-christmas__snow, .mmc-christmas__sparkles { position:absolute; inset:0; overflow:hidden; }
+.mmc-christmas__snow { opacity:.72; background-image: radial-gradient(circle, #fff 0 2px, #d7e7e8 2.5px, transparent 4px), radial-gradient(circle, #fff 0 1px, #e1ebed 2px, transparent 3px); background-size:67px 105px, 43px 79px; background-position: 4px 0, 22px 35px; filter:drop-shadow(0 1px 2px #8a9c9b); animation:mmc-snowfall 13s linear infinite; }
+.mmc-christmas__sparkles { background: radial-gradient(circle at 24% 34%, #f4d88d 0 2px, transparent 6px), radial-gradient(circle at 74% 44%, #fff5c9 0 2px, transparent 7px), radial-gradient(circle at 38% 61%, #f2cb75 0 2px, transparent 6px), radial-gradient(circle at 79% 78%, #fff2be 0 2px, transparent 6px), radial-gradient(circle at 23% 86%, #ebc475 0 1px, transparent 5px); filter:drop-shadow(0 0 5px #d6a858); animation:mmc-twinkle 4s ease-in-out infinite alternate; }
+.mmc-christmas__wreath { position:absolute; width:76px; height:84px; top:42%; left:33px; filter:drop-shadow(0 3px 3px #38251845); }
+.mmc-christmas__wreath svg { display:block; width:100%; height:100%; }
+.mmc-seasonal__rail--right .mmc-christmas__wreath { left:auto; right:33px; }
+@keyframes mmc-snowfall { from { background-position:4px -105px, 22px -44px; } to { background-position:4px 0, 22px 35px; } }
+@keyframes mmc-twinkle { from { opacity:.45; } to { opacity:1; } }
+@media (prefers-reduced-motion: reduce) { .mmc-christmas__snow, .mmc-christmas__sparkles { animation:none; } }
+.mmc-seasonal-reduced .mmc-christmas__snow, .mmc-seasonal-reduced .mmc-christmas__sparkles { animation:none; }
