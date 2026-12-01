@@ -1,0 +1,149 @@
+{
+  "id": "case-20261202-01",
+  "publishedAt": "2026-12-02",
+  "title": "Androidで写真の権限を許可していないのに写真が表示される？ 写真選択とアクセス権の違い",
+  "shortTitle": "Androidの写真選択と権限",
+  "category": "security",
+  "difficulty": "beginner",
+  "targetAudience": [
+    "Androidでアプリに写真を添付する人",
+    "写真と動画のアクセス権を確認したい人"
+  ],
+  "summary": "Androidのシステム写真選択画面で一覧が表示されることと、アプリが写真ライブラリ全体にアクセスできることは別です。選択画面の種類とアプリの権限を確認しましょう。",
+  "scenario": {
+    "headline": "写真の権限をオフにしたのに選択画面に写真が出る",
+    "description": "アプリに写真を添付しようとすると一覧が表示され、アプリにすべて見えているのか気になりました。",
+    "whyItMatters": "システムの写真選択とアプリが持つ写真・動画への権限は別に確認する必要があります。"
+  },
+  "question": {
+    "text": "写真が表示されたらどう判断する？",
+    "choices": [
+      {
+        "id": "check",
+        "label": "設定でアプリの権限を確認し、送る写真だけを選ぶ",
+        "description": "表示だけで全写真へのアクセスを断定せず、選択と送信先を確認できます。"
+      },
+      {
+        "id": "wrong",
+        "label": "一覧が出たら必ず全写真がアプリに渡ったと思う",
+        "description": "システムの写真選択画面には選択した項目を渡す仕組みがあります。"
+      },
+      {
+        "id": "wrong2",
+        "label": "権限をオフにすれば送信済みの写真も相手から消えると思う",
+        "description": "権限変更と送信済みデータの削除は別です。"
+      }
+    ],
+    "recommendedAnswers": [
+      "check"
+    ],
+    "explanation": "写真の一覧が出ることだけでアプリが全写真にアクセスできるとは断定せず、権限設定と添付する写真を確認します。"
+  },
+  "inspectionPoints": [
+    {
+      "title": "表示だけで全権限とは限らない",
+      "description": "Androidのシステム写真選択ツールでは、ユーザーが選択した画像や動画をアプリに渡せます。画面の種類やアプリの実装によって動作は異なります。",
+      "priority": "high"
+    },
+    {
+      "title": "Android 14の選択した写真へのアクセス",
+      "description": "GoogleはAndroid 14で、対応する条件のアプリに写真・動画の一部だけへのアクセスを許可できる仕組みを案内しています。対象アプリや端末によって選択肢は異なります。",
+      "priority": "high"
+    },
+    {
+      "title": "アプリの権限を確認",
+      "description": "設定→アプリ→対象アプリ→権限から「写真と動画」などの設定を確認します。項目名や選べる範囲は端末とAndroidの版によって異なります。",
+      "priority": "high"
+    },
+    {
+      "title": "選択と送信は別々に確認",
+      "description": "添付する写真と送信先を確認します。写真を選んだ後の送信やアップロード操作は、アプリの画面で確認してください。",
+      "priority": "medium"
+    },
+    {
+      "title": "送信済みの写真と管理端末",
+      "description": "後から権限を変更しても、すでに送った写真が相手側から自動的に消えるとは限りません。仕事用端末で不明点があれば管理者へ相談します。",
+      "priority": "medium"
+    }
+  ],
+  "verificationLevel": 3,
+  "verificationLabel": "公式資料と確認手順を確認",
+  "verificationMessage": "利用している機能と設定を確認してから、必要な操作を選びましょう。",
+  "verdict": {
+    "label": "写真選択画面とアプリの権限を分け、送る写真を確認する。",
+    "description": "写真の一覧が出ることだけでアプリが全写真にアクセスできるとは断定せず、権限設定と添付する写真を確認します。",
+    "confidence": "high"
+  },
+  "safeActions": [
+    {
+      "action": "設定で対象アプリの写真・動画の権限を確認する",
+      "reason": "許可状態を確認できます。"
+    },
+    {
+      "action": "共有したい写真だけを選び、送信先も確認する",
+      "reason": "意図しない写真の送信を防ぎます。"
+    },
+    {
+      "action": "送信済みデータの扱いはサービス側でも確認する",
+      "reason": "端末の権限変更と相手側のデータ削除は別だからです。"
+    },
+    {
+      "action": "管理対象端末で判断に迷うときは管理者へ相談する",
+      "reason": "組織の設定や方針を確認します。"
+    }
+  ],
+  "avoidActions": [
+    {
+      "action": "一覧が出たというだけで全写真がアプリへ渡ったと断定する",
+      "reason": "システム選択画面とアプリ権限は異なります。"
+    },
+    {
+      "action": "権限をオフにすれば送信済み写真も消えると思う",
+      "reason": "送信済みコピーは別に扱われます。"
+    }
+  ],
+  "positiveUse": {
+    "title": "必要な情報と範囲を確認する",
+    "description": "個人情報や認証情報を入力せず一般的な確認項目の整理にAIを使い、実際の操作は公式案内と組織の方針で確かめます。",
+    "examples": [
+      "設定で対象アプリの写真・動画の権限を確認する",
+      "共有したい写真だけを選び、送信先も確認する",
+      "送信済みデータの扱いはサービス側でも確認する"
+    ]
+  },
+  "makotoComment": "一覧に見える範囲と、アプリに渡す範囲を分けて確かめましょう。",
+  "oneLineLesson": "写真選択画面とアプリの権限を分け、送る写真を確認する。",
+  "tags": [
+    "Android",
+    "写真",
+    "動画",
+    "写真選択",
+    "アプリ権限"
+  ],
+  "sources": [
+    {
+      "title": "写真と動画への部分的なアクセス権を付与する",
+      "publisher": "Android Developers",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://developer.android.com/about/versions/14/changes/partial-photo-video-access"
+    },
+    {
+      "title": "Android スマートフォンでアプリの権限を変更する",
+      "publisher": "Android ヘルプ",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://support.google.com/android/answer/9431959?hl=ja"
+    }
+  ],
+  "visualSuggestion": {
+    "mainVisual": "確認する対象と操作を順番に示す図",
+    "cardIcon": "shield",
+    "accentTone": "calm"
+  },
+  "relatedArticleIds": [
+    "case-20261126-02",
+    "case-20261109-02",
+    "case-20261103-01"
+  ]
+}

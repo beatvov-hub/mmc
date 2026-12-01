@@ -1,0 +1,142 @@
+{
+  "id": "case-20261202-02",
+  "publishedAt": "2026-12-02",
+  "title": "Windowsのスクリーンショットはどこに保存される？ Snipping Toolの自動保存と共有前の確認",
+  "shortTitle": "Windowsのスクショ保存先と共有",
+  "category": "security",
+  "difficulty": "beginner",
+  "targetAudience": [
+    "WindowsでSnipping Toolを使う人",
+    "画面画像の保存先や共有内容を見直したい人"
+  ],
+  "summary": "Snipping Toolで撮影した画像の保存設定と保存先を確認し、共有前に不要な情報が写っていないか見直します。表示や保存方法はWindowsとアプリの版によって異なります。",
+  "scenario": {
+    "headline": "画面を撮った後、どこに画像が残ったか知りたい",
+    "description": "問い合わせ用に画面の一部を撮影しましたが、自動保存やコピーの扱いが気になります。",
+    "whyItMatters": "スクリーンショットの画像ファイルとクリップボードの内容は別々に確認します。"
+  },
+  "question": {
+    "text": "共有前に何をする？",
+    "choices": [
+      {
+        "id": "check",
+        "label": "保存先と画像の内容を確認してから共有する",
+        "description": "不要な情報が写っていないか確かめられます。"
+      },
+      {
+        "id": "wrong",
+        "label": "編集した画像を見直さず送る",
+        "description": "選択範囲や隠したい情報を再確認します。"
+      },
+      {
+        "id": "wrong2",
+        "label": "自分のファイルを削除すれば送信先のコピーも消えると思う",
+        "description": "送信済みのコピーは別です。"
+      }
+    ],
+    "recommendedAnswers": [
+      "check"
+    ],
+    "explanation": "Snipping Toolの設定で保存方法を確かめ、共有前に必要な範囲だけが写っているか確認します。"
+  },
+  "inspectionPoints": [
+    {
+      "title": "自動保存と保存先",
+      "description": "MicrosoftはWindows 11のSnipping Toolでスクリーンショットフォルダーへの自動保存と設定変更を案内しています。アプリの設定で自動保存と保存先を確認します。Windowsやアプリの版により動作は異なります。",
+      "priority": "high"
+    },
+    {
+      "title": "クリップボードも別に確認",
+      "description": "撮影画像はクリップボードにコピーされることがあります。画像ファイルを削除しても、履歴や同期の状態は別に確認します。",
+      "priority": "high"
+    },
+    {
+      "title": "共有前に画像を開く",
+      "description": "氏名、住所、メールや画面の通知など、不要な情報が含まれていないか確認します。必要な範囲にトリミングした後も、送るファイルを開き直して確かめます。",
+      "priority": "high"
+    },
+    {
+      "title": "別名保存とコピー",
+      "description": "編集前の元画像や別名保存したファイルが残る場合があります。保存先を確認し、必要に応じてそれぞれ管理します。",
+      "priority": "medium"
+    },
+    {
+      "title": "送信済み画像",
+      "description": "ローカルの画像を削除しても送信先のコピーが自動的に削除されるとは限りません。業務情報の誤送信は組織の担当者に相談します。",
+      "priority": "medium"
+    }
+  ],
+  "verificationLevel": 3,
+  "verificationLabel": "公式資料と確認手順を確認",
+  "verificationMessage": "利用している機能と設定を確認してから、必要な操作を選びましょう。",
+  "verdict": {
+    "label": "保存先とクリップボードを別に確認し、共有する画像を見直す。",
+    "description": "Snipping Toolの設定で保存方法を確かめ、共有前に必要な範囲だけが写っているか確認します。",
+    "confidence": "high"
+  },
+  "safeActions": [
+    {
+      "action": "Snipping Toolの設定と保存先を確認する",
+      "reason": "自動保存や画像の場所を確認できます。"
+    },
+    {
+      "action": "送る画像を開き、不要な情報が写っていないか確認する",
+      "reason": "送信前に範囲を見直せます。"
+    },
+    {
+      "action": "元画像やクリップボードも必要に応じて確認する",
+      "reason": "別々の場所に内容が残る場合があります。"
+    },
+    {
+      "action": "機密情報を誤送信した場合は担当者に相談する",
+      "reason": "送信先への対応が必要なためです。"
+    }
+  ],
+  "avoidActions": [
+    {
+      "action": "編集後の画像を見ずに送る",
+      "reason": "意図しない情報が残る場合があります。"
+    },
+    {
+      "action": "ローカル削除だけで相手側のコピーも消えたと思う",
+      "reason": "送信先のデータは別です。"
+    }
+  ],
+  "positiveUse": {
+    "title": "必要な情報と範囲を確認する",
+    "description": "個人情報や認証情報を入力せず一般的な確認項目の整理にAIを使い、実際の操作は公式案内と組織の方針で確かめます。",
+    "examples": [
+      "Snipping Toolの設定と保存先を確認する",
+      "送る画像を開き、不要な情報が写っていないか確認する",
+      "元画像やクリップボードも必要に応じて確認する"
+    ]
+  },
+  "makotoComment": "撮った画像と、相手に渡す画像が同じ内容か、送る前に一度開いて確かめましょう。",
+  "oneLineLesson": "保存先とクリップボードを別に確認し、共有する画像を見直す。",
+  "tags": [
+    "Windows 11",
+    "Snipping Tool",
+    "スクリーンショット",
+    "自動保存",
+    "個人情報"
+  ],
+  "sources": [
+    {
+      "title": "Snipping Tool を使ってスクリーン ショットをキャプチャする",
+      "publisher": "Microsoft サポート",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://support.microsoft.com/ja-jp/windows/apps/use-snipping-tool-to-capture-screenshots"
+    }
+  ],
+  "visualSuggestion": {
+    "mainVisual": "確認する対象と操作を順番に示す図",
+    "cardIcon": "shield",
+    "accentTone": "calm"
+  },
+  "relatedArticleIds": [
+    "case-20261122-02",
+    "case-20261103-01",
+    "case-20261112-01"
+  ]
+}

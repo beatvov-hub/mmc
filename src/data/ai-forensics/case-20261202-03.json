@@ -1,0 +1,138 @@
+{
+  "id": "case-20261202-03",
+  "publishedAt": "2026-12-02",
+  "title": "WindowsのMicrosoft 365 Copilotに画面を送る前に：スクリーンショットの選択範囲を確認する",
+  "shortTitle": "Copilotに送る画面の範囲",
+  "category": "work-use",
+  "difficulty": "beginner",
+  "targetAudience": [
+    "WindowsのMicrosoft 365 Copilotで画面について質問する人",
+    "仕事の画面をAIに送る前に範囲を確認したい人"
+  ],
+  "summary": "WindowsのCopilotでは画面の一部をキャプチャして質問できます。送信する範囲と内容を確認し、仕事の情報は組織のルールに従って扱いましょう。",
+  "scenario": {
+    "headline": "画面をCopilotに見せて操作方法を聞きたい",
+    "description": "表示中の画面の説明を受けたい一方、名前や通知などが画像に含まれないか気になります。",
+    "whyItMatters": "キャプチャした範囲に表示された情報が質問とともに共有されます。"
+  },
+  "question": {
+    "text": "送信前に何を確認する？",
+    "choices": [
+      {
+        "id": "check",
+        "label": "必要な部分だけ選び、画像と質問文を確認する",
+        "description": "不要な情報が含まれていないか確かめます。"
+      },
+      {
+        "id": "wrong",
+        "label": "画面内の情報は画像には含まれないと考える",
+        "description": "選択範囲に表示された情報は画像に写り得ます。"
+      },
+      {
+        "id": "wrong2",
+        "label": "社内資料なら利用方針を確認せず送る",
+        "description": "組織のルールや権限を確認します。"
+      }
+    ],
+    "recommendedAnswers": [
+      "check"
+    ],
+    "explanation": "WindowsのCopilotでスクリーンショットを使う前に、写る情報と組織の利用方針を確認します。"
+  },
+  "inspectionPoints": [
+    {
+      "title": "画面の一部を選択",
+      "description": "MicrosoftはCopilot Composerの「＋」→「スクリーンショットを撮る」を選び、アップロードする画面の範囲を指定して質問を送信する手順を案内しています。",
+      "priority": "high"
+    },
+    {
+      "title": "範囲と内容を確認",
+      "description": "画面上の氏名、顧客情報、通知、認証情報などが写り込まないよう、送信前に範囲と画像を確認します。",
+      "priority": "high"
+    },
+    {
+      "title": "業務データの取り扱い",
+      "description": "仕事や学校のアカウントでは、画面に含まれる資料の機密区分と組織の利用方針を確認します。許可が不明な場合は送らず管理者に相談します。",
+      "priority": "high"
+    },
+    {
+      "title": "Webページの文脈は別",
+      "description": "Microsoftは会話の横に開いたWebコンテンツの文脈利用について、ユーザーの許可があればその会話で使用できると説明しています。スクリーンショットの送信とは別に確認します。",
+      "priority": "medium"
+    },
+    {
+      "title": "利用環境の違い",
+      "description": "Copilotのアプリ表示や利用できる機能は、アカウント、組織の設定、更新状況によって異なる場合があります。画面が異なるときは最新の公式案内を確認します。",
+      "priority": "medium"
+    }
+  ],
+  "verificationLevel": 3,
+  "verificationLabel": "公式資料と確認手順を確認",
+  "verificationMessage": "利用している機能と設定を確認してから、必要な操作を選びましょう。",
+  "verdict": {
+    "label": "必要な範囲を選び、送信する画像と質問文を確認する。",
+    "description": "WindowsのCopilotでスクリーンショットを使う前に、写る情報と組織の利用方針を確認します。",
+    "confidence": "high"
+  },
+  "safeActions": [
+    {
+      "action": "画面から不要な通知や機密情報を外す",
+      "reason": "キャプチャへの写り込みを減らします。"
+    },
+    {
+      "action": "必要な範囲だけを選び、画像と質問文を確認する",
+      "reason": "送信する内容を把握できます。"
+    },
+    {
+      "action": "業務情報の扱いが不明なら管理者へ相談する",
+      "reason": "組織の方針と対象情報を確認します。"
+    }
+  ],
+  "avoidActions": [
+    {
+      "action": "選択範囲に機密情報があっても送られないと思う",
+      "reason": "選んだ画像に写る場合があります。"
+    },
+    {
+      "action": "社内資料を確認せず外部に送る",
+      "reason": "組織のルールや対象情報の確認が必要です。"
+    }
+  ],
+  "positiveUse": {
+    "title": "必要な情報と範囲を確認する",
+    "description": "個人情報や認証情報を入力せず一般的な確認項目の整理にAIを使い、実際の操作は公式案内と組織の方針で確かめます。",
+    "examples": [
+      "画面から不要な通知や機密情報を外す",
+      "必要な範囲だけを選び、画像と質問文を確認する",
+      "業務情報の扱いが不明なら管理者へ相談する"
+    ]
+  },
+  "makotoComment": "便利な画面質問も、相手に見せる資料を選ぶのと同じように範囲から確認しましょう。",
+  "oneLineLesson": "必要な範囲を選び、送信する画像と質問文を確認する。",
+  "tags": [
+    "Microsoft 365 Copilot",
+    "Windows",
+    "スクリーンショット",
+    "情報管理",
+    "画面共有"
+  ],
+  "sources": [
+    {
+      "title": "Windows で Microsoft Copilot にアクセスする",
+      "publisher": "Microsoft サポート",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://support.microsoft.com/ja-jp/microsoft-365-copilot/access-microsoft-365-copilot-on-windows"
+    }
+  ],
+  "visualSuggestion": {
+    "mainVisual": "確認する対象と操作を順番に示す図",
+    "cardIcon": "shield",
+    "accentTone": "calm"
+  },
+  "relatedArticleIds": [
+    "case-20260911-01",
+    "case-20261026-02",
+    "case-20260914-04"
+  ]
+}
