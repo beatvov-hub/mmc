@@ -81,61 +81,61 @@
       <article class="today-one-entry" aria-labelledby="today-one-entry-name">
         <header class="today-one-entry-header">
           <div class="today-one-entry-meta">
-            <time datetime="2026-12-02">2026.12.02 WED</time>
-            <span>Barcode Generator / Desktop GUI・GPL-3.0-or-later OSS</span>
+            <time datetime="2026-12-03">2026.12.03 THU</time>
+            <span>Accessibility Testing CLI / LGPL-3.0-only OSS</span>
           </div>
           <p class="today-one-entry-label">今日のひとつ</p>
-          <h2 id="today-one-entry-name">Zint</h2>
-          <a class="today-one-official-link" href="https://zint.org.uk/" target="_blank" rel="noopener noreferrer">公式サイトを見る <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a>
+          <h2 id="today-one-entry-name">Pa11y</h2>
+          <a class="today-one-official-link" href="https://pa11y.org/" target="_blank" rel="noopener noreferrer">公式サイトを見る <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a>
         </header>
         <div class="today-one-content-grid">
           <section class="today-one-section today-one-audience" aria-labelledby="today-one-audience-title">
             <p class="section-kicker">For Whom</p>
             <h2 id="today-one-audience-title">こんな人向け</h2>
-            <p>イベントの掲示物や案内カードから、Web上の会場情報へ迷わず案内したい広報・運営担当者向けです。</p>
+            <p>イベント申込フォームを公開する前に、画面のアクセシビリティ上の問題を開発担当へ具体的に伝えたいWeb運用・開発担当者向けです。</p>
           </section>
           <section class="today-one-section today-one-conclusion" aria-labelledby="today-one-conclusion-title">
             <p class="section-kicker">The Answer</p>
             <h2 id="today-one-conclusion-title">結論</h2>
-            <p>Zint Barcode Studioは、URLなどのデータをQRコード画像にして保存できる無料のオープンソースソフトです。</p>
+            <p>Pa11yは、Webページをアクセシビリティ基準で自動点検し、気になる箇所をレポートする無料のコマンドラインツールです。</p>
           </section>
           <section class="today-one-section today-one-method" aria-labelledby="today-one-use-title">
             <p class="section-kicker">How to Use</p>
             <h2 id="today-one-use-title">やり方／確認方法</h2>
-            <p>例えば、イベント会場の掲示から公開案内ページへ誘導する想定例です。Windows版の公式ZIPを展開し、Zint Barcode Studio（qtZint.exe）でSymbologyをQR Codeにして、Data to Encodeへ公開URLを入力します。プレビュー後にSave...で画像を保存し、まずダミーの案内カード1枚へ配置します。別端末で読み取り、目的のページが開くか確かめてから印刷へ回します。得られるのはQR画像で、案内ページやカードのレイアウトは別に用意します。実機検証は未実施です。</p>
+            <p>例えば、イベント申込ページを公開前に確認する想定例です。Node.js 22.13.0以上の偶数メジャー版とnpmを用意し、公式手順でPa11yを導入して、ステージングURLを指定して実行します。初期設定のWCAG 2.0 AA基準で1ページを走査し、CLIレポートに出たエラーと対象箇所を修正候補の一覧にします。まずフォーム1ページだけで始め、修正後に同じURLを再実行して該当箇所の結果を確かめます。自動チェックだけでは判断できない操作性や読み上げは、キーボード操作や支援技術を使って別途確認します。実機検証は未実施です。</p>
           </section>
           <section class="today-one-section" aria-labelledby="today-one-why-title">
             <p class="section-kicker">Why Today</p>
             <h2 id="today-one-why-title">なぜ今日はこれ？</h2>
-            <p>イベント掲示や案内カードでは、長いURLを手入力してもらうと入力間違いやアクセスの手間が起こります。Zint Barcode Studioなら公開URLをQR画像にでき、デザイン作業へ渡す素材をデスクトップ上で用意できます。</p>
+            <p>申込フォームは公開後に操作しづらさが分かると、入力途中で困る人が出てから修正することになります。Pa11yはプレビュー中のURLを1ページずつ自動検査し、見直し候補をコマンドラインの結果として開発担当へ渡せます。</p>
           </section>
           <section class="today-one-section today-one-faq" aria-labelledby="today-one-faq-title">
             <p class="section-kicker">Cautions & FAQ</p>
             <h2 id="today-one-faq-title">注意点・FAQ</h2>
-            <p class="today-one-caution">Zintは入力したデータからQR画像を生成しますが、URLの公開状態や遷移先の正しさは検査しません。配布・印刷前に別端末で読み取り、想定した案内ページが開くことを確かめてください。</p><div class="today-one-faq-item">
-          <h3>Windowsで画面操作してQRコードを作れますか？</h3>
-          <p>はい。公式Windows ZIPを展開すると、GUI版のZint Barcode Studio（qtZint.exe）が含まれます。公式マニュアルには必要なVisual C++ランタイムと、配布版でSmartScreen警告が出る場合があることも記載されています。</p>
+            <p class="today-one-caution">Pa11yの自動点検結果はページ全体の使いやすさや規格適合を保証しません。結果をもとに修正後のページを再点検し、キーボード操作や支援技術での確認も別に行ってください。</p><div class="today-one-faq-item">
+          <h3>Pa11yは無料で使えますか？</h3>
+          <p>はい。公式サイトはPa11yを無料のオープンソースツールとして案内しています。Pa11y本体の公式GitHubリポジトリではLGPL-3.0-onlyライセンスが示されています。</p>
         </div><div class="today-one-faq-item">
-          <h3>QR画像をSVG形式で取り出せますか？</h3>
-          <p>はい。Zint Barcode StudioにはSVGをクリップボードへコピーするボタンがあり、メニューからSave Asも選べます。出力後の配置や印刷サイズは別の制作ソフトで調整します。</p>
+          <h3>レポートに問題がなければ、アクセシビリティ確認は完了ですか？</h3>
+          <p>いいえ。公式Pa11y CIの説明では、自動チェックは手動テストや支援技術でのテストを補うもので、検査に通ってもサイトのアクセシビリティや規格適合を保証しないと案内しています。</p>
         </div>
           </section>
           <section class="today-one-section today-one-sources" aria-labelledby="today-one-sources-title">
             <p class="section-kicker">Primary Sources</p>
             <h2 id="today-one-sources-title">公式ソース</h2>
-            <ul><li><a href="https://zint.org.uk/quick-start/" target="_blank" rel="noopener noreferrer">Zint公式Quick Start（GUIでQR Codeを作成、画像出力、URL向け種別） <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://zint.org.uk/manual/chapter/2/" target="_blank" rel="noopener noreferrer">Zint公式Windowsインストール手順（ZIP、qtZint.exe、必要ランタイム） <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://zint.org.uk/manual/chapter/3/" target="_blank" rel="noopener noreferrer">Zint Barcode Studio公式マニュアル（Symbology、Data to Encode、プレビュー、保存、SVG） <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://zint.org.uk/manual/chapter/7/" target="_blank" rel="noopener noreferrer">Zint公式ライセンス・バージョン情報（GUI/CLIはGPL v3以降） <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://github.com/zint/zint" target="_blank" rel="noopener noreferrer">Zint公式GitHub（QR Codeを含む対応規格とソースコード） <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li></ul>
+            <ul><li><a href="https://pa11y.org/" target="_blank" rel="noopener noreferrer">Pa11y公式サイト（無料・OSS、ページ単位のCLI検査） <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://github.com/pa11y/pa11y/blob/main/README.md" target="_blank" rel="noopener noreferrer">Pa11y公式GitHub README（CLI手順、WCAG 2.0 AA既定、レポートとNode.js要件） <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://github.com/pa11y/pa11y/releases" target="_blank" rel="noopener noreferrer">Pa11y公式GitHubリリース（現行Pa11y 10の要件） <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://github.com/pa11y/pa11y/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Pa11y公式GitHubライセンス（LGPL-3.0-only） <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://github.com/pa11y/pa11y-ci/blob/main/README.md" target="_blank" rel="noopener noreferrer">Pa11y CI公式README（自動検査と手動・支援技術テストの範囲） <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li></ul>
           </section>
                   <section class="today-one-section today-one-recommendation" aria-labelledby="today-one-recommendation-title">
           <p class="section-kicker">Recommended For</p>
           <h2 id="today-one-recommendation-title">誰に持たせたい？</h2>
           <div class="today-one-member-card">
-            <img src="image/staff/mmc-009-coworks.webp" alt="ケイ" loading="lazy" />
+            <img src="image/staff/mmc-008-coworks.webp" alt="アキト" loading="lazy" />
             <div>
-              <small>MMC-009</small>
-              <h3>ケイ</h3>
-              <p class="today-one-member-role">広報部長 <span>広報部</span></p>
-              <p>広報部長のケイに、まず公開イベント案内URLから掲示用QR画像を作る想定案を任せ、印刷担当へ渡せるSVG素材と遷移先の確認項目を受け取る想定です。</p>
-              <a class="today-one-profile-link" href="members/kei">プロフィールを見る</a>
+              <small>MMC-008</small>
+              <h3>アキト</h3>
+              <p class="today-one-member-role">開発推進部長 <span>開発推進部</span></p>
+              <p>開発推進部長のアキトに、まずプレビューURL1ページのレポートを見てもらい、担当者が修正箇所を追える指摘一覧と再チェック手順を受け取る想定です。</p>
+              <a class="today-one-profile-link" href="members/akito">プロフィールを見る</a>
             </div>
           </div>
         </section>
@@ -148,7 +148,7 @@
                 <img src="image/staff/mmc-009-coworks.webp" alt="ケイ" loading="lazy" />
                 <strong>ケイ｜広報部長</strong>
               </div>
-              <p>URLをQR画像にしてデザイン担当へ渡せるので、掲示物の制作に取り込みやすいですね。採用時は、読み取れるかだけでなく、公開後も使えるURLを登録したかを先に確認しましょう。</p>
+              <p>結果に指摘箇所が出るので、修正担当へ具体的に引き渡しやすいですね。採用時は「エラーなし」を完了条件にせず、キーボード操作や支援技術での確認も合わせて続けられる運用かを見たいです。</p>
             </div>
             <figure class="today-one-kei-visual">
               <img src="image/today-one/kei-note.webp" alt="メガホン、ノート、虫眼鏡のコラージュ" loading="lazy" />
@@ -159,7 +159,7 @@
                   <section class="today-one-section today-one-basic" aria-labelledby="today-one-basic-title">
           <p class="section-kicker">Basic Information</p>
           <h2 id="today-one-basic-title">基本情報</h2>
-          <dl><div><dt>種別</dt><dd>Barcode Generator / Desktop GUI・GPL-3.0-or-later OSS</dd></div><div><dt>公式サイト</dt><dd><a href="https://zint.org.uk/" target="_blank" rel="noopener noreferrer">公式サイトを開く（外部サイト）</a></dd></div><div><dt>確認日</dt><dd><time datetime="2026-12-02">2026-12-02</time></dd></div><div><dt>料金</dt><dd>Zint Barcode StudioはGPL-3.0-or-laterで公開されるオープンソースソフトで、今回のQR画像生成にソフト利用料はかかりません。印刷費や、別の制作環境にかかる費用は含みません。</dd></div><div><dt>利用条件</dt><dd>Windows向けの公式バイナリZIPをダウンロードして展開し、GUIのqtZint.exeを起動します。公式マニュアルではVCRUNTIME140.dllと、GUI用のMSVCP140.dllが必要とされています。新しい配布版でMicrosoft Defender SmartScreenの警告が表示される場合があります。</dd></div><div><dt>ライセンス</dt><dd>GNU General Public License version 3 or later (Zint Barcode Studio GUI and CLI)</dd></div><div><dt>補足</dt><dd>Zint Barcode Studioはバーコード画像を作るデスクトップソフトで、Agent SkillやMCPサーバーではありません。本文のイベント掲示は想定例で、実機検証はしていません。</dd></div></dl>
+          <dl><div><dt>種別</dt><dd>Accessibility Testing CLI / LGPL-3.0-only OSS</dd></div><div><dt>公式サイト</dt><dd><a href="https://pa11y.org/" target="_blank" rel="noopener noreferrer">公式サイトを開く（外部サイト）</a></dd></div><div><dt>確認日</dt><dd><time datetime="2026-12-03">2026-12-03</time></dd></div><div><dt>料金</dt><dd>Pa11yは無料のオープンソースツールです。今回のCLI利用に有料プランやAPI契約は不要ですが、Node.js環境と依存パッケージを動かす開発環境は必要です。</dd></div><div><dt>利用条件</dt><dd>Pa11y 10の公式要件はNode.js 22.13.0以上の偶数メジャー版とnpmです。公式READMEはnpm install -g pa11yでCLIを導入し、pa11yに確認対象URLを渡す手順を案内しています。ログインが必要なページではなく、検証環境からアクセスできるプレビューURLで試します。</dd></div><div><dt>ライセンス</dt><dd>GNU Lesser General Public License v3.0 only (LGPL-3.0-only)</dd></div><div><dt>補足</dt><dd>Pa11yはページ単位の自動アクセシビリティ検査CLIで、Agent SkillやMCPサーバーではありません。この記事のイベント申込ページは想定例で、実機検証はしていません。</dd></div></dl>
         </section>
         </div>
       </article>
@@ -168,9 +168,9 @@
           <p class="section-kicker">Archive</p>
           <h2 id="today-one-archive-promo-title">これまでのひとつ。</h2>
         </div>
-        <a class="today-one-archive-latest" href="today-one/archive/2026-11-30-espanso-expand-editorial-fix-request-template-free-open-source">
-          <time datetime="2026-11-30">2026.11.30</time>
-          <strong>Espansoで記事の修正依頼ひな形を一発入力できる？</strong>
+        <a class="today-one-archive-latest" href="today-one/archive/2026-12-02-zint-create-event-guide-qr-code-free-open-source">
+          <time datetime="2026-12-02">2026.12.02</time>
+          <strong>Zintでイベント案内URLを印刷用QRコードにできる？</strong>
           <span>この日のひとつを見る →</span>
         </a>
         <a class="today-one-archive-index-link" href="today-one/archive/">アーカイブを見る <span aria-hidden="true">→</span></a>

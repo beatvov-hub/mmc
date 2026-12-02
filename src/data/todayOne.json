@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "entries": [
     {
       "date": "2026-08-28",
@@ -4526,6 +4526,64 @@
         {
           "label": "Zint公式GitHub（QR Codeを含む対応規格とソースコード）",
           "url": "https://github.com/zint/zint"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "slug": "pa11y-check-event-signup-accessibility-before-publishing",
+      "useCategory": "開発・テスト",
+      "name": "Pa11y",
+      "category": "Accessibility Testing CLI / LGPL-3.0-only OSS",
+      "officialUrl": "https://pa11y.org/",
+      "summary": "Pa11yは、Webページをアクセシビリティ基準で自動点検し、気になる箇所をレポートする無料のコマンドラインツールです。",
+      "whyToday": "申込フォームは公開後に操作しづらさが分かると、入力途中で困る人が出てから修正することになります。Pa11yはプレビュー中のURLを1ページずつ自動検査し、見直し候補をコマンドラインの結果として開発担当へ渡せます。",
+      "useFor": "例えば、イベント申込ページを公開前に確認する想定例です。Node.js 22.13.0以上の偶数メジャー版とnpmを用意し、公式手順でPa11yを導入して、ステージングURLを指定して実行します。初期設定のWCAG 2.0 AA基準で1ページを走査し、CLIレポートに出たエラーと対象箇所を修正候補の一覧にします。まずフォーム1ページだけで始め、修正後に同じURLを再実行して該当箇所の結果を確かめます。自動チェックだけでは判断できない操作性や読み上げは、キーボード操作や支援技術を使って別途確認します。実機検証は未実施です。",
+      "recommendedFor": {
+        "employeeId": "MMC-008",
+        "reason": "開発推進部長のアキトに、まずプレビューURL1ページのレポートを見てもらい、担当者が修正箇所を追える指摘一覧と再チェック手順を受け取る想定です。"
+      },
+      "keiComment": "結果に指摘箇所が出るので、修正担当へ具体的に引き渡しやすいですね。採用時は「エラーなし」を完了条件にせず、キーボード操作や支援技術での確認も合わせて続けられる運用かを見たいです。",
+      "verifiedAt": "2026-12-03",
+      "status": "published",
+      "pricing": "Pa11yは無料のオープンソースツールです。今回のCLI利用に有料プランやAPI契約は不要ですが、Node.js環境と依存パッケージを動かす開発環境は必要です。",
+      "conditions": "Pa11y 10の公式要件はNode.js 22.13.0以上の偶数メジャー版とnpmです。公式READMEはnpm install -g pa11yでCLIを導入し、pa11yに確認対象URLを渡す手順を案内しています。ログインが必要なページではなく、検証環境からアクセスできるプレビューURLで試します。",
+      "license": "GNU Lesser General Public License v3.0 only (LGPL-3.0-only)",
+      "notes": "Pa11yはページ単位の自動アクセシビリティ検査CLIで、Agent SkillやMCPサーバーではありません。この記事のイベント申込ページは想定例で、実機検証はしていません。",
+      "archiveTitle": "Pa11yでイベント申込ページのアクセシビリティを事前チェックできる？",
+      "archiveDescription": "イベント申込ページを公開前に確かめたい担当者向けに、Pa11yでプレビューURLを自動点検し、指摘箇所をレポートにする手順と手動確認の範囲を紹介します。",
+      "forWho": "イベント申込フォームを公開する前に、画面のアクセシビリティ上の問題を開発担当へ具体的に伝えたいWeb運用・開発担当者向けです。",
+      "cautions": "Pa11yの自動点検結果はページ全体の使いやすさや規格適合を保証しません。結果をもとに修正後のページを再点検し、キーボード操作や支援技術での確認も別に行ってください。",
+      "faq": [
+        {
+          "question": "Pa11yは無料で使えますか？",
+          "answer": "はい。公式サイトはPa11yを無料のオープンソースツールとして案内しています。Pa11y本体の公式GitHubリポジトリではLGPL-3.0-onlyライセンスが示されています。"
+        },
+        {
+          "question": "レポートに問題がなければ、アクセシビリティ確認は完了ですか？",
+          "answer": "いいえ。公式Pa11y CIの説明では、自動チェックは手動テストや支援技術でのテストを補うもので、検査に通ってもサイトのアクセシビリティや規格適合を保証しないと案内しています。"
+        }
+      ],
+      "officialSources": [
+        {
+          "label": "Pa11y公式サイト（無料・OSS、ページ単位のCLI検査）",
+          "url": "https://pa11y.org/"
+        },
+        {
+          "label": "Pa11y公式GitHub README（CLI手順、WCAG 2.0 AA既定、レポートとNode.js要件）",
+          "url": "https://github.com/pa11y/pa11y/blob/main/README.md"
+        },
+        {
+          "label": "Pa11y公式GitHubリリース（現行Pa11y 10の要件）",
+          "url": "https://github.com/pa11y/pa11y/releases"
+        },
+        {
+          "label": "Pa11y公式GitHubライセンス（LGPL-3.0-only）",
+          "url": "https://github.com/pa11y/pa11y/blob/main/LICENSE"
+        },
+        {
+          "label": "Pa11y CI公式README（自動検査と手動・支援技術テストの範囲）",
+          "url": "https://github.com/pa11y/pa11y-ci/blob/main/README.md"
         }
       ]
     }
