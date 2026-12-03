@@ -844,7 +844,7 @@ def render_article_page(article: dict[str, Any], articles: list[dict[str, Any]])
             '        <section class="makoto-comment-section">',
             render_makoto_avatar("../"),
             "          <div>",
-            "            <h2>誠主任からひとこと</h2>",
+            "            <h2>誠からひとこと</h2>",
             f"            <blockquote>{esc(article['makotoComment'])}</blockquote>",
             "          </div>",
             "        </section>",
