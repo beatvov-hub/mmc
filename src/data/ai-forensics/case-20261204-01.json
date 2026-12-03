@@ -1,0 +1,149 @@
+{
+  "id": "case-20261204-01",
+  "publishedAt": "2026-12-04",
+  "title": "Googleドライブの共有ファイルをゴミ箱に入れたら相手も見られなくなる？ 削除と復元の確認",
+  "shortTitle": "Googleドライブのゴミ箱と共有",
+  "category": "security",
+  "difficulty": "beginner",
+  "targetAudience": [
+    "Googleドライブでファイルを共有している人",
+    "誤って削除したファイルを復元したい人"
+  ],
+  "summary": "Googleは、自分がオーナーの共有ファイルをゴミ箱に移した場合、完全に削除するまでは共有相手が閲覧できると説明しています。アクセス権と復元を別々に確認しましょう。",
+  "scenario": {
+    "headline": "共有したファイルをゴミ箱に入れた",
+    "description": "相手からのアクセスを止めたいものの、ゴミ箱に移すだけで閲覧できなくなるのか気になります。",
+    "whyItMatters": "ゴミ箱への移動、共有の停止、完全削除は別の操作です。"
+  },
+  "question": {
+    "text": "まず何を確認する？",
+    "choices": [
+      {
+        "id": "check",
+        "label": "オーナーと共有設定を確認し、必要ならアクセスを見直す",
+        "description": "完全削除を急ぐ前に相手と権限を確認できます。"
+      },
+      {
+        "id": "wrong",
+        "label": "ゴミ箱に入れれば共有相手は必ず見られないと思う",
+        "description": "Googleはオーナーのファイルでは完全削除まで共有相手が閲覧できると説明しています。"
+      },
+      {
+        "id": "wrong2",
+        "label": "アクセスを止めるため確認せずゴミ箱を空にする",
+        "description": "必要なファイルも完全削除するおそれがあります。"
+      }
+    ],
+    "recommendedAnswers": [
+      "check"
+    ],
+    "explanation": "ゴミ箱に移しただけで相手の閲覧が止まると考えず、ファイルの所有者と共有設定を確認します。"
+  },
+  "inspectionPoints": [
+    {
+      "title": "自分がオーナーのファイル",
+      "description": "Googleは、自分がオーナーのファイルをゴミ箱に移した場合、完全に削除するまで共有相手はファイルを閲覧できると説明しています。",
+      "priority": "high"
+    },
+    {
+      "title": "オーナーでないファイル",
+      "description": "自分がオーナーでない場合、自分のゴミ箱を空にしても、他のユーザーは引き続きファイルにアクセスできます。対象の所有者を確認します。",
+      "priority": "high"
+    },
+    {
+      "title": "ゴミ箱の保存期間",
+      "description": "Googleは、ゴミ箱に移動したファイルやフォルダは30日間残り、その後完全に削除されると説明しています。手動で空にすると期限前に完全削除されます。",
+      "priority": "high"
+    },
+    {
+      "title": "誤って削除した場合",
+      "description": "パソコン版Googleドライブの「ゴミ箱」を開き、該当ファイルを右クリックして「復元」を選びます。完全削除後は復元できる場合もありますが、保証されません。",
+      "priority": "medium"
+    },
+    {
+      "title": "共有停止と組織の管理",
+      "description": "相手へのアクセスを変更したい場合は、共有設定と親フォルダの権限を確認します。職場・学校の共有ドライブや保持ルールが関わる場合は管理者に相談します。",
+      "priority": "medium"
+    }
+  ],
+  "verificationLevel": 3,
+  "verificationLabel": "公式資料と確認手順を確認",
+  "verificationMessage": "利用している機能と設定を確認してから、必要な操作を選びましょう。",
+  "verdict": {
+    "label": "ゴミ箱への移動と共有停止を分け、オーナーとアクセス権を確認する。",
+    "description": "ゴミ箱に移しただけで相手の閲覧が止まると考えず、ファイルの所有者と共有設定を確認します。",
+    "confidence": "high"
+  },
+  "safeActions": [
+    {
+      "action": "対象ファイルのオーナーと共有相手を確認する",
+      "reason": "誰がアクセスできるかを把握できます。"
+    },
+    {
+      "action": "必要に応じて共有設定と親フォルダの権限を確認する",
+      "reason": "アクセスの停止は削除と別に管理します。"
+    },
+    {
+      "action": "誤って移動したファイルはゴミ箱から復元する",
+      "reason": "完全削除される前なら戻せます。"
+    },
+    {
+      "action": "組織の共有ドライブや保持ルールは管理者に相談する",
+      "reason": "個人用と取り扱いが異なる場合があります。"
+    }
+  ],
+  "avoidActions": [
+    {
+      "action": "共有停止を目的に、内容を確認せずゴミ箱を空にする",
+      "reason": "必要なファイルまで完全削除するおそれがあります。"
+    },
+    {
+      "action": "自分がオーナーでないファイルを消せば他の人のコピーも消えると思う",
+      "reason": "ほかのユーザーのアクセスは残る場合があります。"
+    }
+  ],
+  "positiveUse": {
+    "title": "確認する情報を整理する",
+    "description": "個人情報や認証情報をAIに入力せず、一般的な確認項目の整理に使います。実際の操作は公式案内で確認します。",
+    "examples": [
+      "対象ファイルのオーナーと共有相手を確認する",
+      "必要に応じて共有設定と親フォルダの権限を確認する",
+      "誤って移動したファイルはゴミ箱から復元する"
+    ]
+  },
+  "makotoComment": "共有の見直しと削除は別の操作です。誰がオーナーかを確認してから、必要な対応を選びましょう。",
+  "oneLineLesson": "ゴミ箱への移動と共有停止を分け、オーナーとアクセス権を確認する。",
+  "tags": [
+    "Google ドライブ",
+    "ゴミ箱",
+    "共有",
+    "復元",
+    "アクセス権"
+  ],
+  "sources": [
+    {
+      "title": "Google ドライブでファイルを削除した場合の影響",
+      "publisher": "Google ドライブ ヘルプ",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://support.google.com/drive/answer/14933051?hl=ja"
+    },
+    {
+      "title": "Google ドライブで削除したファイルを復元する",
+      "publisher": "Google ドライブ ヘルプ",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://support.google.com/drive/answer/1716222?co=GENIE.Platform%3DDesktop&hl=ja"
+    }
+  ],
+  "visualSuggestion": {
+    "mainVisual": "確認する対象と操作を順番に示す図",
+    "cardIcon": "shield",
+    "accentTone": "calm"
+  },
+  "relatedArticleIds": [
+    "case-20261109-01",
+    "case-20261118-03",
+    "case-20261119-02"
+  ]
+}

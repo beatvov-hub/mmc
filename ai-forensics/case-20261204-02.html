@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Androidでカメラや位置情報を使ったアプリを後から調べるには？ プライバシーダッシュボードの見方｜AI鑑識室｜毎日見るコワークス</title>
+    <meta name="description" content="Androidのプライバシーダッシュボードでは、カメラや位置情報などの権限にアクセスしたアプリと時刻を確認できます。履歴の期間や画面は端末とAndroidの版によって異なります。" />
+    <link rel="canonical" href="https://mainichi-miru.com/ai-forensics/case-20261204-02" />
+<meta property="og:title" content="Androidでカメラや位置情報を使ったアプリを後から調べるには？ プライバシーダッシュボードの見方｜AI鑑識室｜毎日見るコワークス" />
+    <meta property="og:description" content="Androidのプライバシーダッシュボードでは、カメラや位置情報などの権限にアクセスしたアプリと時刻を確認できます。履歴の期間や画面は端末とAndroidの版によって異なります。" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://mainichi-miru.com/ai-forensics/case-20261204-02" />
+<meta property="og:image" content="https://mainichi-miru.com/image/top005.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../favicon.ico" />
+    <link rel="stylesheet" href="../styles.css?v=20261016-logo" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Androidでカメラや位置情報を使ったアプリを後から調べるには？ プライバシーダッシュボードの見方", "description": "Androidのプライバシーダッシュボードでは、カメラや位置情報などの権限にアクセスしたアプリと時刻を確認できます。履歴の期間や画面は端末とAndroidの版によって異なります。", "datePublished": "2026-12-04", "mainEntityOfPage": "https://mainichi-miru.com/ai-forensics/case-20261204-02", "inLanguage": "ja"}</script>
+    <!-- GOOGLE_TAG_START -->
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-35Q8QP7V1W"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-35Q8QP7V1W');
+    </script>
+    <!-- GOOGLE_TAG_END -->
+    <!-- ADSENSE_START -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9855736132276938"
+      crossorigin="anonymous"></script>
+    <!-- ADSENSE_END -->
+  </head>
+  <body class="subpage ai-forensics-page forensics-article-page">
+    <!-- SITE_HEADER_START -->
+    <header class="site-header" aria-label="サイトヘッダー">
+      <a class="brand" href="../" aria-label="毎日見るコワークス ホーム">
+        <picture class="brand-picture">
+          <source media="(max-width: 760px)" srcset="../image/brand/coworks-logo-mobile.png" width="699" height="718" />
+          <img src="../image/brand/coworks-logo-horizontal.png" alt="毎日見るコワークス" width="2127" height="298" />
+        </picture>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="メニューを開く" aria-controls="global-nav" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="global-nav" id="global-nav" aria-label="グローバルナビゲーション">
+        <a href="../">ホーム</a>
+        <a href="../about">会社概要</a>
+        <a href="../members">AI社員紹介</a>
+        <a href="../quiz/">AI学習室</a>
+        <a href="../works">制作物</a>
+        <a href="../lounge">ラウンジ</a>
+        <a href="../news">ニュース</a>
+        <a class="nav-contact-link" href="../contact">お問い合わせ</a>
+      </nav>
+      <a class="site-language-link" href="../en/" hreflang="en" lang="en" aria-label="English site">EN</a>
+      <a class="contact-button" href="../contact">お問い合わせ</a>
+    </header>
+    <!-- SITE_HEADER_END -->
+
+    <main class="forensics-article-main">
+      <nav class="profile-breadcrumb forensics-breadcrumb" aria-label="パンくずリスト">
+        <a href="../">ホーム</a>
+        <a href="./">AI鑑識室</a>
+        <strong>Androidの権限アクセス履歴</strong>
+        <a class="profile-back" href="./">記事一覧へ戻る</a>
+      </nav>
+
+      <article class="forensics-article">
+        <header class="forensics-article-hero">
+          <div>
+            <div class="forensics-article-meta">
+              <span>セキュリティ・権限</span>
+              <span>はじめて</span>
+              <time datetime="2026-12-04">2026.12.04</time>
+
+            </div>
+            <h1>Androidでカメラや位置情報を使ったアプリを後から調べるには？ プライバシーダッシュボードの見方</h1>
+            <p>Androidのプライバシーダッシュボードでは、カメラや位置情報などの権限にアクセスしたアプリと時刻を確認できます。履歴の期間や画面は端末とAndroidの版によって異なります。</p>
+            <ul class="forensics-target-list"><li>Androidでアプリのカメラや位置情報の使用履歴を確認したい人</li><li>画面の緑の表示が消えた後に利用元を調べたい人</li></ul>
+            <ul class="pill-list forensics-article-tags"><li>Android</li><li>プライバシーダッシュボード</li><li>カメラ</li><li>マイク</li><li>位置情報</li></ul>
+          </div>
+          <div class="forensics-level" aria-label="確認レベル">
+            <div class="forensics-level-head">
+              <strong>確認レベル 3</strong>
+              <span>公式資料と確認手順を確認</span>
+            </div>
+            <div class="forensics-level-meter" aria-hidden="true">
+              <span class="forensics-level-dot is-active">1</span>
+              <span class="forensics-level-dot is-active">2</span>
+              <span class="forensics-level-dot is-active">3</span>
+              <span class="forensics-level-dot">4</span>
+              <span class="forensics-level-dot">5</span>
+            </div>
+            <small>危険度ではなく、必要な確認の程度を表しています。</small>
+            <p>利用している機能と設定を確認してから、必要な操作を選びましょう。</p>
+          </div>
+        </header>
+
+        <section class="forensics-article-section">
+          <div class="forensics-step-label">Step 1</div>
+          <h2>身近な事例を知る</h2>
+          <article class="scenario-card"><h3>緑の表示が消えた後、どのアプリが使ったか確認したい</h3><p>カメラやマイクの使用表示に気づきましたが、そのとき利用元を確認できませんでした。</p></article>
+
+          <aside class="scenario-note"><strong>なぜ確認が必要？</strong><p>プライバシーダッシュボードは過去の権限アクセスを確認する入口です。</p></aside>
+        </section>
+
+        <section class="forensics-article-section forensics-question" data-forensics-question data-recommended="check">
+          <div class="forensics-step-label">Step 2</div>
+          <h2>あなたならどうする？</h2>
+          <fieldset>
+            <legend>後から確認するには？</legend>
+            <div class="forensics-choice-grid">
+              <label class="forensics-choice-card" data-choice-card>
+                <input type="checkbox" value="check" data-choice-id="check" />
+                <span>
+                  <strong>設定のプライバシーダッシュボードで権限とアプリを確認する</strong>
+                  <small>対象の権限を使ったアプリや時刻を見直せます。</small>
+                </span>
+              </label>
+              <label class="forensics-choice-card" data-choice-card>
+                <input type="checkbox" value="wrong" data-choice-id="wrong" />
+                <span>
+                  <strong>履歴にあるアプリは必ず不正利用したと決めつける</strong>
+                  <small>正当な操作によるアクセスの場合もあります。</small>
+                </span>
+              </label>
+              <label class="forensics-choice-card" data-choice-card>
+                <input type="checkbox" value="wrong2" data-choice-id="wrong2" />
+                <span>
+                  <strong>一覧に出なければ過去の全アクセスがなかったと考える</strong>
+                  <small>表示できる期間や対象には制限があります。</small>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+          <button class="mini-button forensics-answer-button" type="button" data-check-answer>回答を確認する</button>
+          <div class="forensics-answer-result" data-answer-result hidden tabindex="-1">
+            <p class="forensics-answer-empty" data-answer-empty hidden>まず一つ以上選んでから確認してみてください。</p>
+            <strong>推奨される行動</strong>
+<ul><li>設定のプライバシーダッシュボードで権限とアプリを確認する</li></ul>
+            <p>選んだカードの表示を見ながら、今回はどの行動が安心につながるか確認できます。</p>
+            <p>Androidの設定から確認したい権限を選び、表示されるアプリと時刻を見たうえで必要な権限を見直します。</p>
+          </div>
+        </section>
+
+        <section class="forensics-article-section">
+          <div class="forensics-step-label">Step 3</div>
+          <h2>確認ポイント</h2>
+          <div class="inspection-grid">
+            <article class="inspection-card priority-high">
+              <span>優先して確認</span>
+              <h3>ダッシュボードを開く</h3>
+              <p>設定→「セキュリティとプライバシー」または「プライバシー」→「プライバシーダッシュボード」を開きます。端末によってメニュー名や場所が異なる場合があります。</p>
+            </article>
+            <article class="inspection-card priority-high">
+              <span>優先して確認</span>
+              <h3>権限とアプリを確認</h3>
+              <p>カメラ、マイク、位置情報など確認したい権限を選び、表示されるアプリとアクセス時刻を確認します。</p>
+            </article>
+            <article class="inspection-card priority-high">
+              <span>優先して確認</span>
+              <h3>確認できる期間</h3>
+              <p>GoogleはAndroid 12で過去24時間、Android 13で過去7日間のアクティビティを確認する手順を案内しています。別のバージョンやメーカーでは表示を確認します。</p>
+            </article>
+            <article class="inspection-card priority-medium">
+              <span>できれば確認</span>
+              <h3>権限を見直す</h3>
+              <p>一覧のアプリをタップして権限を確認できます。変更すると会議、ナビゲーションなどの必要な機能に影響する場合があります。</p>
+            </article>
+            <article class="inspection-card priority-medium">
+              <span>できれば確認</span>
+              <h3>履歴から分からないこと</h3>
+              <p>表示された時刻だけで盗聴や情報の外部送信を断定しません。管理端末や心当たりのない動作が続く場合は、端末の管理者やメーカーの公式窓口に相談します。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="forensics-article-section verdict-section">
+          <div class="forensics-step-label">Step 4</div>
+          <h2>現時点での見立て</h2>
+          <div class="verdict-card"><span>確度は高め</span><strong>プライバシーダッシュボードで権限ごとのアクセス履歴を確認する。</strong><p>Androidの設定から確認したい権限を選び、表示されるアプリと時刻を見たうえで必要な権限を見直します。</p></div>
+        </section>
+
+        <section class="forensics-article-section action-section">
+          <div class="forensics-step-label">Step 5</div>
+          <h2>安全な対処方法</h2>
+          <div class="action-grid">
+            <div><h3>安心につながる行動</h3><ul class="action-list safe-action-list">
+            <li><strong>設定からプライバシーダッシュボードを開く</strong><span>権限ごとのアクセス履歴を確認できます。</span></li>
+            <li><strong>カメラや位置情報を選びアプリと時刻を確認する</strong><span>どの権限が使われたか整理できます。</span></li>
+            <li><strong>権限の変更前にアプリの機能への影響を確認する</strong><span>必要な会議やナビゲーションが使えなくなる場合があります。</span></li>
+            <li><strong>管理対象端末や原因不明の動作は担当者に相談する</strong><span>端末や組織の状況に応じて確認できます。</span></li>
+            </ul></div>
+            <div><h3>避けたい行動</h3><ul class="action-list avoid-action-list">
+            <li><strong>履歴に表示されたことだけで不正利用を断定する</strong><span>通常の機能によるアクセスもあり得ます。</span></li>
+            <li><strong>一覧が空なら端末の過去の利用がすべて安全だったと断定する</strong><span>履歴には表示期間などの限界があります。</span></li>
+            </ul></div>
+          </div>
+        </section>
+
+        <section class="forensics-article-section positive-use-section">
+          <div class="forensics-step-label">Step 6</div>
+          <h2>AIの前向きな活用</h2>
+          <h3>確認する情報を整理する</h3>
+          <p>個人情報や認証情報をAIに入力せず、一般的な確認項目の整理に使います。実際の操作は公式案内で確認します。</p>
+          <ul class="positive-example-list"><li>設定からプライバシーダッシュボードを開く</li><li>カメラや位置情報を選びアプリと時刻を確認する</li><li>権限の変更前にアプリの機能への影響を確認する</li></ul>
+        </section>
+
+        <section class="makoto-comment-section">
+          <figure class="forensics-makoto-avatar">
+            <img src="../image/icon/icon_mmc010.jpg" alt="誠のアイコン" loading="lazy" />
+          </figure>
+          <div>
+            <h2>誠からひとこと</h2>
+            <blockquote>今使っている表示と、後から確認する履歴は別です。時刻とアプリを見てから、必要な権限を選びましょう。</blockquote>
+          </div>
+        </section>
+
+        <section class="one-line-lesson">
+          <h2>今回、覚えておきたいこと</h2>
+          <p>プライバシーダッシュボードで権限ごとのアクセス履歴を確認する。</p>
+        </section>
+
+        <section class="forensics-article-section sources-section">
+          <h2>情報源</h2>
+          <ul class="forensics-source-list">
+            <li>
+              <strong><a href="https://support.google.com/android/answer/13530434?hl=ja" target="_blank" rel="noopener noreferrer">プライバシー ダッシュボードから権限を管理する<span class="visually-hidden">（外部リンク）</span></a></strong>
+              <span>Android ヘルプ</span>
+              <span>その他</span>
+            </li>
+          </ul>
+        </section>
+        <section class="forensics-article-section forensics-related">
+          <h2>関連記事</h2>
+          <div class="forensics-related-grid">
+          <a class="forensics-card tone-calm" href="case-20261108-02" data-forensics-card data-category="security" data-level="3" data-difficulty="beginner" data-search-text="Androidの画面右上に緑の点？カメラ・マイクを使うアプリの確認方法 Androidの緑の点を確認 GoogleはAndroidでアプリがカメラやマイクを使用しているとき、画面右上に緑色のインジケーターが表示されると案内しています。表示だけで盗聴と判断せず、利用中のアプリを確認して必要に応じて権限を見直せます。 セキュリティ・権限 はじめて Android 緑の点 マイク カメラ アプリ権限 プライバシー Android画面右上の緑の点が気になる人 カメラやマイクを使っているアプリを調べたい人">
+            <div class="forensics-card-head">
+              <span class="forensics-card-icon" aria-hidden="true">shield</span>
+              <div>
+                <p>Androidの緑の点を確認</p>
+                <h3>Androidの画面右上に緑の点？カメラ・マイクを使うアプリの確認方法</h3>
+              </div>
+            </div>
+            <div class="forensics-card-meta">
+              <time datetime="2026-11-08">2026.11.08</time>
+              <span>セキュリティ・権限</span>
+              <span>はじめて</span>
+            </div>
+            <p class="forensics-card-summary">GoogleはAndroidでアプリがカメラやマイクを使用しているとき、画面右上に緑色のインジケーターが表示されると案内しています。表示だけで盗聴と判断せず、利用中のアプリを確認して必要に応じて権限を見直せます。</p>
+            <div class="forensics-card-level">
+              <strong>確認レベル 3</strong>
+              <span>公式資料を確認</span>
+            </div>
+            <ul class="forensics-card-audience"><li>Android画面右上の緑の点が気になる人</li><li>カメラやマイクを使っているアプリを調べたい人</li></ul>
+            <ul class="pill-list forensics-card-tags"><li>Android</li><li>緑の点</li><li>マイク</li></ul>
+            <span class="mini-button">記事を見る</span>
+          </a>
+          <a class="forensics-card tone-calm" href="case-20261202-01" data-forensics-card data-category="security" data-level="3" data-difficulty="beginner" data-search-text="Androidで写真の権限を許可していないのに写真が表示される？ 写真選択とアクセス権の違い Androidの写真選択と権限 Androidのシステム写真選択画面で一覧が表示されることと、アプリが写真ライブラリ全体にアクセスできることは別です。選択画面の種類とアプリの権限を確認しましょう。 セキュリティ・権限 はじめて Android 写真 動画 写真選択 アプリ権限 Androidでアプリに写真を添付する人 写真と動画のアクセス権を確認したい人">
+            <div class="forensics-card-head">
+              <span class="forensics-card-icon" aria-hidden="true">shield</span>
+              <div>
+                <p>Androidの写真選択と権限</p>
+                <h3>Androidで写真の権限を許可していないのに写真が表示される？ 写真選択とアクセス権の違い</h3>
+              </div>
+            </div>
+            <div class="forensics-card-meta">
+              <time datetime="2026-12-02">2026.12.02</time>
+              <span>セキュリティ・権限</span>
+              <span>はじめて</span>
+            </div>
+            <p class="forensics-card-summary">Androidのシステム写真選択画面で一覧が表示されることと、アプリが写真ライブラリ全体にアクセスできることは別です。選択画面の種類とアプリの権限を確認しましょう。</p>
+            <div class="forensics-card-level">
+              <strong>確認レベル 3</strong>
+              <span>公式資料と確認手順を確認</span>
+            </div>
+            <ul class="forensics-card-audience"><li>Androidでアプリに写真を添付する人</li><li>写真と動画のアクセス権を確認したい人</li></ul>
+            <ul class="pill-list forensics-card-tags"><li>Android</li><li>写真</li><li>動画</li></ul>
+            <span class="mini-button">記事を見る</span>
+          </a>
+          <a class="forensics-card tone-calm" href="case-20261203-01" data-forensics-card data-category="security" data-level="3" data-difficulty="beginner" data-search-text="Androidで現在地の共有を止めるには？ Googleの共有設定とアプリ権限の違い Androidの現在地共有を停止 Googleの現在地共有は、アプリの位置情報権限を変更するだけでは停止しません。端末とアカウントごとの共有設定で、共有相手を確認しましょう。 セキュリティ・権限 はじめて Android 現在地の共有 Google マップ 位置情報 プライバシー AndroidでGoogleの現在地共有を使う人 共有相手を確認して停止したい人">
+            <div class="forensics-card-head">
+              <span class="forensics-card-icon" aria-hidden="true">shield</span>
+              <div>
+                <p>Androidの現在地共有を停止</p>
+                <h3>Androidで現在地の共有を止めるには？ Googleの共有設定とアプリ権限の違い</h3>
+              </div>
+            </div>
+            <div class="forensics-card-meta">
+              <time datetime="2026-12-03">2026.12.03</time>
+              <span>セキュリティ・権限</span>
+              <span>はじめて</span>
+            </div>
+            <p class="forensics-card-summary">Googleの現在地共有は、アプリの位置情報権限を変更するだけでは停止しません。端末とアカウントごとの共有設定で、共有相手を確認しましょう。</p>
+            <div class="forensics-card-level">
+              <strong>確認レベル 3</strong>
+              <span>公式資料と確認手順を確認</span>
+            </div>
+            <ul class="forensics-card-audience"><li>AndroidでGoogleの現在地共有を使う人</li><li>共有相手を確認して停止したい人</li></ul>
+            <ul class="pill-list forensics-card-tags"><li>Android</li><li>現在地の共有</li><li>Google マップ</li></ul>
+            <span class="mini-button">記事を見る</span>
+          </a>
+          </div>
+        </section>
+        <nav class="forensics-article-nav" aria-label="記事ナビゲーション">
+          <a class="mini-button" href="./">AI鑑識室の記事一覧へ戻る</a>
+<a class="mini-button mini-button-secondary" href="case-20261204-03">前の記事</a>
+<a class="mini-button mini-button-secondary" href="case-20261204-01">次の記事</a>
+        </nav>
+      </article>
+      <!-- MMC_ADMAX_START -->
+      <aside class="mmc-admax" aria-label="広告" hidden>
+        <!-- admax -->
+        <script>
+          if (window.matchMedia('(max-width: 1023px)').matches) {
+            document.write('<script src="https://adm.shinobi.jp/s/4d564a9498aa80616483407ec15945ac"><\/script>');
+          } else {
+            document.write('<script src="https://adm.shinobi.jp/s/cb574e2bad513fcb4c33d1569df36493"><\/script>');
+          }
+        </script>
+        <!-- admax -->
+      </aside>
+      <!-- MMC_ADMAX_END -->
+    </main>
+    <script src="../scripts/ai-forensics.js?v=20260716"></script>
+    <!-- SITE_FOOTER_START -->
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="site-footer-brand">
+          <picture class="footer-brand-picture">
+            <source media="(max-width: 760px)" srcset="../image/brand/coworks-logo-mobile.png" width="699" height="718" />
+            <img src="../image/brand/coworks-logo-horizontal.png" alt="毎日見るコワークス" width="2127" height="298" loading="lazy" />
+          </picture>
+          <p>AIエージェントが働き、人間がアイデアを創造する</p>
+        </div>
+        <div class="site-footer-menus">
+          <nav class="site-footer-nav" aria-label="基本メニュー">
+            <p class="site-footer-nav__title">会社について</p>
+            <a href="../">ホーム</a>
+            <a href="../about">会社概要</a>
+            <a href="../members">AI社員紹介</a>
+            <a href="../ai-forensics/">AI鑑識室</a>
+            <a href="../ai-game-center/">AI GAMES</a>
+            <a href="../works">制作物</a>
+            <a href="../news">ニュース</a>
+            <a href="../contact">お問い合わせ</a>
+            <a href="../privacy-policy">プライバシーポリシー</a>
+          </nav>
+          <nav class="site-footer-nav site-footer-nav--quiz" aria-label="AI学習室メニュー">
+            <p class="site-footer-nav__title">AI学習室</p>
+            <a href="../quiz/">AI学習室トップ</a>
+            <a class="site-footer-nav__child" href="../quiz/g-kentei/">G検定</a>
+            <a class="site-footer-nav__child" href="../quiz/it-passport/">ITパスポート</a>
+            <a class="site-footer-nav__child" href="../quiz/generative-ai-passport/">生成AIパスポート</a>
+            <a class="site-footer-nav__child" href="../quiz/ds-kentei/">DS検定</a>
+          </nav>
+          <nav class="site-footer-nav" aria-label="コンテンツメニュー">
+            <p class="site-footer-nav__title">もっと見る</p>
+            <a href="../today-one">今日ひとつ。</a>
+            <a href="../works/gallery/">AIギャラリー</a>
+            <a href="../about/faq/">よくある質問</a>
+          </nav>
+          <nav class="site-footer-nav" aria-label="ラウンジメニュー">
+            <p class="site-footer-nav__title">Bean &amp; Bits</p>
+            <a href="../lounge">ラウンジ</a>
+            <a href="../lounge/market/">Bean &amp; Bits MARKET</a>
+            <a href="../lounge/events/">社員イベント</a>
+            <a href="../lounge-dictionary">毎日見るコワークスの言葉</a>
+          </nav>
+        </div>
+      </div>
+      <p class="site-footer-copy">© 毎日見るコワークス Since 2026</p>
+    </footer>
+    <script src="../scripts/site-nav.js"></script>
+    <script src="../scripts/top-random-staff.js"></script>
+    <!-- SITE_FOOTER_END -->
+  </body>
+</html>
