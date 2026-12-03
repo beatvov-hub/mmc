@@ -1,0 +1,142 @@
+{
+  "id": "case-20261203-01",
+  "publishedAt": "2026-12-03",
+  "title": "Androidで現在地の共有を止めるには？ Googleの共有設定とアプリ権限の違い",
+  "shortTitle": "Androidの現在地共有を停止",
+  "category": "security",
+  "difficulty": "beginner",
+  "targetAudience": [
+    "AndroidでGoogleの現在地共有を使う人",
+    "共有相手を確認して停止したい人"
+  ],
+  "summary": "Googleの現在地共有は、アプリの位置情報権限を変更するだけでは停止しません。端末とアカウントごとの共有設定で、共有相手を確認しましょう。",
+  "scenario": {
+    "headline": "以前共有した相手への現在地共有を止めたい",
+    "description": "位置情報の設定を変えましたが、Googleの共有相手にも現在地が見えなくなったか確かめたい場面です。",
+    "whyItMatters": "アプリの位置情報権限と、相手への現在地共有は別の設定です。"
+  },
+  "question": {
+    "text": "共有を止めるには？",
+    "choices": [
+      {
+        "id": "check",
+        "label": "Googleの現在地共有設定で対象アカウントと相手を確認し停止する",
+        "description": "共有相手ごとに状態を見直します。"
+      },
+      {
+        "id": "wrong",
+        "label": "アプリの位置情報権限だけをオフにすれば共有設定も停止すると考える",
+        "description": "Googleは別の設定として説明しています。"
+      },
+      {
+        "id": "wrong2",
+        "label": "一つの端末で停止すれば全アカウントと他サービスも止まると考える",
+        "description": "端末、アカウント、サービスごとに確認します。"
+      }
+    ],
+    "recommendedAnswers": [
+      "check"
+    ],
+    "explanation": "AndroidのGoogle現在地共有設定で対象アカウントと相手を確認し、必要な共有を停止します。"
+  },
+  "inspectionPoints": [
+    {
+      "title": "共有相手を確認する",
+      "description": "Androidの設定→位置情報→位置情報サービス→Google 現在地の共有機能を開き、共有中のユーザーを確認します。端末やバージョンにより表示は異なります。",
+      "priority": "high"
+    },
+    {
+      "title": "相手ごとに停止する",
+      "description": "共有相手の名前の横にある「停止」を選びます。Googleは共有設定全体をオフにする方法も案内しています。",
+      "priority": "high"
+    },
+    {
+      "title": "アプリの権限とは別",
+      "description": "Googleは、マップなど個々のアプリの位置情報権限の変更や、マップのシークレットモードでは、現在地の共有が停止・一時停止されないと説明しています。",
+      "priority": "high"
+    },
+    {
+      "title": "端末とアカウントごと",
+      "description": "共有設定は端末とアカウントに固有です。複数の端末やアカウント、別の位置共有サービスを使っている場合はそれぞれ確認します。",
+      "priority": "medium"
+    },
+    {
+      "title": "安全と過去の共有",
+      "description": "共有をオフにしても以前の共有情報は削除されません。相手の反応によって身の安全が脅かされる心配がある場合は、操作前に安全な場所や信頼できる相談先を確保しましょう。",
+      "priority": "medium"
+    }
+  ],
+  "verificationLevel": 3,
+  "verificationLabel": "公式資料と確認手順を確認",
+  "verificationMessage": "利用している機能と設定を確認してから、必要な操作を選びましょう。",
+  "verdict": {
+    "label": "Googleの現在地共有は、端末とアカウントごとに相手を確認して停止する。",
+    "description": "AndroidのGoogle現在地共有設定で対象アカウントと相手を確認し、必要な共有を停止します。",
+    "confidence": "high"
+  },
+  "safeActions": [
+    {
+      "action": "安全な場所でGoogleの現在地共有設定を開く",
+      "reason": "自分の安全を確保してから設定を確認できます。"
+    },
+    {
+      "action": "対象アカウントと共有相手を確認し、必要な相手への共有を停止する",
+      "reason": "相手ごとの共有状態を見直せます。"
+    },
+    {
+      "action": "ほかの端末・アカウントや別サービスも確認する",
+      "reason": "設定はそれぞれ別に管理されます。"
+    },
+    {
+      "action": "安全に不安がある場合は信頼できる人や相談窓口に相談する",
+      "reason": "操作による相手の反応も含めて安全を検討できます。"
+    }
+  ],
+  "avoidActions": [
+    {
+      "action": "アプリの位置情報権限だけで共有停止も完了したと思う",
+      "reason": "Googleの現在地共有は別に管理します。"
+    },
+    {
+      "action": "一つの端末で停止すればすべての共有が消えると思う",
+      "reason": "他端末、他アカウント、過去の情報は別に確認します。"
+    }
+  ],
+  "positiveUse": {
+    "title": "必要な設定を落ち着いて確認する",
+    "description": "認証情報や個人情報をAIに入力せず、一般的な確認項目の整理に使います。実際の操作は公式案内で確かめます。",
+    "examples": [
+      "安全な場所でGoogleの現在地共有設定を開く",
+      "対象アカウントと共有相手を確認し、必要な相手への共有を停止する",
+      "ほかの端末・アカウントや別サービスも確認する"
+    ]
+  },
+  "makotoComment": "どの端末の、どのアカウントから、誰に共有しているかを一つずつ確認しましょう。",
+  "oneLineLesson": "Googleの現在地共有は、端末とアカウントごとに相手を確認して停止する。",
+  "tags": [
+    "Android",
+    "現在地の共有",
+    "Google マップ",
+    "位置情報",
+    "プライバシー"
+  ],
+  "sources": [
+    {
+      "title": "現在地の共有設定を管理する",
+      "publisher": "Android ヘルプ",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://support.google.com/android/answer/9363497?co=GENIE.Platform%3DAndroid&hl=ja"
+    }
+  ],
+  "visualSuggestion": {
+    "mainVisual": "確認する対象と操作を順番に示す図",
+    "cardIcon": "shield",
+    "accentTone": "calm"
+  },
+  "relatedArticleIds": [
+    "case-20261101-03",
+    "case-20261124-02",
+    "case-20261111-02"
+  ]
+}

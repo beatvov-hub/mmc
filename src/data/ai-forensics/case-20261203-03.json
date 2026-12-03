@@ -1,0 +1,142 @@
+{
+  "id": "case-20261203-03",
+  "publishedAt": "2026-12-03",
+  "title": "Windows 11でマイクを使えるアプリを確認するには？ ストアアプリとデスクトップアプリの違い",
+  "shortTitle": "Windows 11のマイク権限",
+  "category": "security",
+  "difficulty": "beginner",
+  "targetAudience": [
+    "Windows 11で会議アプリを使う人",
+    "マイクへのアクセス設定を確認したい人"
+  ],
+  "summary": "Windows 11のマイク設定では、アプリのアクセスを確認できます。デスクトップアプリは個別に切り替えられない場合があり、一覧や設定にも限界があります。",
+  "scenario": {
+    "headline": "Web会議の後でマイクを使えるアプリを見直したい",
+    "description": "Windowsの設定に複数のアプリが表示され、何を切ればよいか確認したい場面です。",
+    "whyItMatters": "ストアアプリとデスクトップアプリでは、マイクアクセスの制御方法が異なります。"
+  },
+  "question": {
+    "text": "マイクの設定をどう確認する？",
+    "choices": [
+      {
+        "id": "check",
+        "label": "Windowsのマイク設定でアプリとデスクトップアプリの項目を確認する",
+        "description": "使用状況と設定の違いを見直せます。"
+      },
+      {
+        "id": "wrong",
+        "label": "一覧にないアプリは絶対にマイクを使えないと思う",
+        "description": "Microsoftは一覧に表示されない場合もあると説明しています。"
+      },
+      {
+        "id": "wrong2",
+        "label": "一括設定を影響を見ずに切り替える",
+        "description": "会議や音声入力などに影響する場合があります。"
+      }
+    ],
+    "recommendedAnswers": [
+      "check"
+    ],
+    "explanation": "Windows 11のマイク設定を開き、各アプリとデスクトップアプリの項目を確認して、必要な機能への影響を見てから変更します。"
+  },
+  "inspectionPoints": [
+    {
+      "title": "Windows 11の設定を開く",
+      "description": "スタート→設定→プライバシーとセキュリティ→マイクを開き、「マイクへのアクセス」やアプリのアクセス設定を確認します。",
+      "priority": "high"
+    },
+    {
+      "title": "ストアアプリの設定",
+      "description": "Microsoftは、対象のMicrosoft Storeアプリについて個別の切り替えを確認する方法を案内しています。必要な会議アプリへの影響も確認します。",
+      "priority": "high"
+    },
+    {
+      "title": "デスクトップアプリの扱い",
+      "description": "デスクトップアプリは個別に切り替えられず、「デスクトップアプリがマイクにアクセスできるようにする」の設定がまとめて適用されます。",
+      "priority": "high"
+    },
+    {
+      "title": "一覧と設定の限界",
+      "description": "Microsoftは、デスクトップアプリが一覧に表示されない場合や、設定がオフでもアクセスできる場合があると説明しています。一覧だけで使用の有無を断定しません。",
+      "priority": "medium"
+    },
+    {
+      "title": "ブラウザと管理端末",
+      "description": "Web会議のサイト権限はブラウザ側でも確認します。仕事や学校の管理対象PCでは、変更できない場合や不明点を管理者に相談します。",
+      "priority": "medium"
+    }
+  ],
+  "verificationLevel": 3,
+  "verificationLabel": "公式資料と確認手順を確認",
+  "verificationMessage": "利用している機能と設定を確認してから、必要な操作を選びましょう。",
+  "verdict": {
+    "label": "Windowsとブラウザの権限を分け、デスクトップアプリの制御の限界も確認する。",
+    "description": "Windows 11のマイク設定を開き、各アプリとデスクトップアプリの項目を確認して、必要な機能への影響を見てから変更します。",
+    "confidence": "high"
+  },
+  "safeActions": [
+    {
+      "action": "Windows 11の設定からマイクのアクセス項目を開く",
+      "reason": "アプリの設定を確認できます。"
+    },
+    {
+      "action": "ストアアプリとデスクトップアプリの項目を見比べる",
+      "reason": "個別設定と一括設定の違いを把握できます。"
+    },
+    {
+      "action": "Web会議ではブラウザのサイト権限も確認する",
+      "reason": "Windowsとブラウザの設定は別だからです。"
+    },
+    {
+      "action": "管理対象PCは不明な設定を管理者に相談する",
+      "reason": "組織の管理方針を確認できます。"
+    }
+  ],
+  "avoidActions": [
+    {
+      "action": "一覧にないアプリは必ずマイクを使えないと思う",
+      "reason": "一覧には制限があります。"
+    },
+    {
+      "action": "影響を確認せずデスクトップアプリ全体の設定を変更する",
+      "reason": "会議や音声入力に影響する場合があります。"
+    }
+  ],
+  "positiveUse": {
+    "title": "必要な設定を落ち着いて確認する",
+    "description": "認証情報や個人情報をAIに入力せず、一般的な確認項目の整理に使います。実際の操作は公式案内で確かめます。",
+    "examples": [
+      "Windows 11の設定からマイクのアクセス項目を開く",
+      "ストアアプリとデスクトップアプリの項目を見比べる",
+      "Web会議ではブラウザのサイト権限も確認する"
+    ]
+  },
+  "makotoComment": "設定に表示されるものと、実際に使われる経路の両方を確認して、必要な会議機能も残しましょう。",
+  "oneLineLesson": "Windowsとブラウザの権限を分け、デスクトップアプリの制御の限界も確認する。",
+  "tags": [
+    "Windows 11",
+    "マイク",
+    "アプリ権限",
+    "Web会議",
+    "プライバシー"
+  ],
+  "sources": [
+    {
+      "title": "Windows カメラ、マイク、プライバシー",
+      "publisher": "Microsoft サポート",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://support.microsoft.com/ja-jp/windows/privacy/windows-camera-microphone-and-privacy"
+    }
+  ],
+  "visualSuggestion": {
+    "mainVisual": "確認する対象と操作を順番に示す図",
+    "cardIcon": "shield",
+    "accentTone": "calm"
+  },
+  "relatedArticleIds": [
+    "case-20261129-01",
+    "case-20261129-02",
+    "case-20261108-02"
+  ]
+}

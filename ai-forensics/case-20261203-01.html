@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Androidで現在地の共有を止めるには？ Googleの共有設定とアプリ権限の違い｜AI鑑識室｜毎日見るコワークス</title>
+    <meta name="description" content="Googleの現在地共有は、アプリの位置情報権限を変更するだけでは停止しません。端末とアカウントごとの共有設定で、共有相手を確認しましょう。" />
+    <link rel="canonical" href="https://mainichi-miru.com/ai-forensics/case-20261203-01" />
+<meta property="og:title" content="Androidで現在地の共有を止めるには？ Googleの共有設定とアプリ権限の違い｜AI鑑識室｜毎日見るコワークス" />
+    <meta property="og:description" content="Googleの現在地共有は、アプリの位置情報権限を変更するだけでは停止しません。端末とアカウントごとの共有設定で、共有相手を確認しましょう。" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://mainichi-miru.com/ai-forensics/case-20261203-01" />
+<meta property="og:image" content="https://mainichi-miru.com/image/top005.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../favicon.ico" />
+    <link rel="stylesheet" href="../styles.css?v=20261016-logo" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Androidで現在地の共有を止めるには？ Googleの共有設定とアプリ権限の違い", "description": "Googleの現在地共有は、アプリの位置情報権限を変更するだけでは停止しません。端末とアカウントごとの共有設定で、共有相手を確認しましょう。", "datePublished": "2026-12-03", "mainEntityOfPage": "https://mainichi-miru.com/ai-forensics/case-20261203-01", "inLanguage": "ja"}</script>
+    <!-- GOOGLE_TAG_START -->
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-35Q8QP7V1W"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-35Q8QP7V1W');
+    </script>
+    <!-- GOOGLE_TAG_END -->
+    <!-- ADSENSE_START -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9855736132276938"
+      crossorigin="anonymous"></script>
+    <!-- ADSENSE_END -->
+  </head>
+  <body class="subpage ai-forensics-page forensics-article-page">
+    <!-- SITE_HEADER_START -->
+    <header class="site-header" aria-label="サイトヘッダー">
+      <a class="brand" href="../" aria-label="毎日見るコワークス ホーム">
+        <picture class="brand-picture">
+          <source media="(max-width: 760px)" srcset="../image/brand/coworks-logo-mobile.png" width="699" height="718" />
+          <img src="../image/brand/coworks-logo-horizontal.png" alt="毎日見るコワークス" width="2127" height="298" />
+        </picture>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="メニューを開く" aria-controls="global-nav" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="global-nav" id="global-nav" aria-label="グローバルナビゲーション">
+        <a href="../">ホーム</a>
+        <a href="../about">会社概要</a>
+        <a href="../members">AI社員紹介</a>
+        <a href="../quiz/">AI学習室</a>
+        <a href="../works">制作物</a>
+        <a href="../lounge">ラウンジ</a>
+        <a href="../news">ニュース</a>
+        <a class="nav-contact-link" href="../contact">お問い合わせ</a>
+      </nav>
+      <a class="site-language-link" href="../en/" hreflang="en" lang="en" aria-label="English site">EN</a>
+      <a class="contact-button" href="../contact">お問い合わせ</a>
+    </header>
+    <!-- SITE_HEADER_END -->
+
+    <main class="forensics-article-main">
+      <nav class="profile-breadcrumb forensics-breadcrumb" aria-label="パンくずリスト">
+        <a href="../">ホーム</a>
+        <a href="./">AI鑑識室</a>
+        <strong>Androidの現在地共有を停止</strong>
+        <a class="profile-back" href="./">記事一覧へ戻る</a>
+      </nav>
+
+      <article class="forensics-article">
+        <header class="forensics-article-hero">
+          <div>
+            <div class="forensics-article-meta">
+              <span>セキュリティ・権限</span>
+              <span>はじめて</span>
+              <time datetime="2026-12-03">2026.12.03</time>
+
+            </div>
+            <h1>Androidで現在地の共有を止めるには？ Googleの共有設定とアプリ権限の違い</h1>
+            <p>Googleの現在地共有は、アプリの位置情報権限を変更するだけでは停止しません。端末とアカウントごとの共有設定で、共有相手を確認しましょう。</p>
+            <ul class="forensics-target-list"><li>AndroidでGoogleの現在地共有を使う人</li><li>共有相手を確認して停止したい人</li></ul>
+            <ul class="pill-list forensics-article-tags"><li>Android</li><li>現在地の共有</li><li>Google マップ</li><li>位置情報</li><li>プライバシー</li></ul>
+          </div>
+          <div class="forensics-level" aria-label="確認レベル">
+            <div class="forensics-level-head">
+              <strong>確認レベル 3</strong>
+              <span>公式資料と確認手順を確認</span>
+            </div>
+            <div class="forensics-level-meter" aria-hidden="true">
+              <span class="forensics-level-dot is-active">1</span>
+              <span class="forensics-level-dot is-active">2</span>
+              <span class="forensics-level-dot is-active">3</span>
+              <span class="forensics-level-dot">4</span>
+              <span class="forensics-level-dot">5</span>
+            </div>
+            <small>危険度ではなく、必要な確認の程度を表しています。</small>
+            <p>利用している機能と設定を確認してから、必要な操作を選びましょう。</p>
+          </div>
+        </header>
+
+        <section class="forensics-article-section">
+          <div class="forensics-step-label">Step 1</div>
+          <h2>身近な事例を知る</h2>
+          <article class="scenario-card"><h3>以前共有した相手への現在地共有を止めたい</h3><p>位置情報の設定を変えましたが、Googleの共有相手にも現在地が見えなくなったか確かめたい場面です。</p></article>
+
+          <aside class="scenario-note"><strong>なぜ確認が必要？</strong><p>アプリの位置情報権限と、相手への現在地共有は別の設定です。</p></aside>
+        </section>
+
+        <section class="forensics-article-section forensics-question" data-forensics-question data-recommended="check">
+          <div class="forensics-step-label">Step 2</div>
+          <h2>あなたならどうする？</h2>
+          <fieldset>
+            <legend>共有を止めるには？</legend>
+            <div class="forensics-choice-grid">
+              <label class="forensics-choice-card" data-choice-card>
+                <input type="checkbox" value="check" data-choice-id="check" />
+                <span>
+                  <strong>Googleの現在地共有設定で対象アカウントと相手を確認し停止する</strong>
+                  <small>共有相手ごとに状態を見直します。</small>
+                </span>
+              </label>
+              <label class="forensics-choice-card" data-choice-card>
+                <input type="checkbox" value="wrong" data-choice-id="wrong" />
+                <span>
+                  <strong>アプリの位置情報権限だけをオフにすれば共有設定も停止すると考える</strong>
+                  <small>Googleは別の設定として説明しています。</small>
+                </span>
+              </label>
+              <label class="forensics-choice-card" data-choice-card>
+                <input type="checkbox" value="wrong2" data-choice-id="wrong2" />
+                <span>
+                  <strong>一つの端末で停止すれば全アカウントと他サービスも止まると考える</strong>
+                  <small>端末、アカウント、サービスごとに確認します。</small>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+          <button class="mini-button forensics-answer-button" type="button" data-check-answer>回答を確認する</button>
+          <div class="forensics-answer-result" data-answer-result hidden tabindex="-1">
+            <p class="forensics-answer-empty" data-answer-empty hidden>まず一つ以上選んでから確認してみてください。</p>
+            <strong>推奨される行動</strong>
+<ul><li>Googleの現在地共有設定で対象アカウントと相手を確認し停止する</li></ul>
+            <p>選んだカードの表示を見ながら、今回はどの行動が安心につながるか確認できます。</p>
+            <p>AndroidのGoogle現在地共有設定で対象アカウントと相手を確認し、必要な共有を停止します。</p>
+          </div>
+        </section>
+
+        <section class="forensics-article-section">
+          <div class="forensics-step-label">Step 3</div>
+          <h2>確認ポイント</h2>
+          <div class="inspection-grid">
+            <article class="inspection-card priority-high">
+              <span>優先して確認</span>
+              <h3>共有相手を確認する</h3>
+              <p>Androidの設定→位置情報→位置情報サービス→Google 現在地の共有機能を開き、共有中のユーザーを確認します。端末やバージョンにより表示は異なります。</p>
+            </article>
+            <article class="inspection-card priority-high">
+              <span>優先して確認</span>
+              <h3>相手ごとに停止する</h3>
+              <p>共有相手の名前の横にある「停止」を選びます。Googleは共有設定全体をオフにする方法も案内しています。</p>
+            </article>
+            <article class="inspection-card priority-high">
+              <span>優先して確認</span>
+              <h3>アプリの権限とは別</h3>
+              <p>Googleは、マップなど個々のアプリの位置情報権限の変更や、マップのシークレットモードでは、現在地の共有が停止・一時停止されないと説明しています。</p>
+            </article>
+            <article class="inspection-card priority-medium">
+              <span>できれば確認</span>
+              <h3>端末とアカウントごと</h3>
+              <p>共有設定は端末とアカウントに固有です。複数の端末やアカウント、別の位置共有サービスを使っている場合はそれぞれ確認します。</p>
+            </article>
+            <article class="inspection-card priority-medium">
+              <span>できれば確認</span>
+              <h3>安全と過去の共有</h3>
+              <p>共有をオフにしても以前の共有情報は削除されません。相手の反応によって身の安全が脅かされる心配がある場合は、操作前に安全な場所や信頼できる相談先を確保しましょう。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="forensics-article-section verdict-section">
+          <div class="forensics-step-label">Step 4</div>
+          <h2>現時点での見立て</h2>
+          <div class="verdict-card"><span>確度は高め</span><strong>Googleの現在地共有は、端末とアカウントごとに相手を確認して停止する。</strong><p>AndroidのGoogle現在地共有設定で対象アカウントと相手を確認し、必要な共有を停止します。</p></div>
+        </section>
+
+        <section class="forensics-article-section action-section">
+          <div class="forensics-step-label">Step 5</div>
+          <h2>安全な対処方法</h2>
+          <div class="action-grid">
+            <div><h3>安心につながる行動</h3><ul class="action-list safe-action-list">
+            <li><strong>安全な場所でGoogleの現在地共有設定を開く</strong><span>自分の安全を確保してから設定を確認できます。</span></li>
+            <li><strong>対象アカウントと共有相手を確認し、必要な相手への共有を停止する</strong><span>相手ごとの共有状態を見直せます。</span></li>
+            <li><strong>ほかの端末・アカウントや別サービスも確認する</strong><span>設定はそれぞれ別に管理されます。</span></li>
+            <li><strong>安全に不安がある場合は信頼できる人や相談窓口に相談する</strong><span>操作による相手の反応も含めて安全を検討できます。</span></li>
+            </ul></div>
+            <div><h3>避けたい行動</h3><ul class="action-list avoid-action-list">
+            <li><strong>アプリの位置情報権限だけで共有停止も完了したと思う</strong><span>Googleの現在地共有は別に管理します。</span></li>
+            <li><strong>一つの端末で停止すればすべての共有が消えると思う</strong><span>他端末、他アカウント、過去の情報は別に確認します。</span></li>
+            </ul></div>
+          </div>
+        </section>
+
+        <section class="forensics-article-section positive-use-section">
+          <div class="forensics-step-label">Step 6</div>
+          <h2>AIの前向きな活用</h2>
+          <h3>必要な設定を落ち着いて確認する</h3>
+          <p>認証情報や個人情報をAIに入力せず、一般的な確認項目の整理に使います。実際の操作は公式案内で確かめます。</p>
+          <ul class="positive-example-list"><li>安全な場所でGoogleの現在地共有設定を開く</li><li>対象アカウントと共有相手を確認し、必要な相手への共有を停止する</li><li>ほかの端末・アカウントや別サービスも確認する</li></ul>
+        </section>
+
+        <section class="makoto-comment-section">
+          <figure class="forensics-makoto-avatar">
+            <img src="../image/icon/icon_mmc010.jpg" alt="誠のアイコン" loading="lazy" />
+          </figure>
+          <div>
+            <h2>誠主任からひとこと</h2>
+            <blockquote>どの端末の、どのアカウントから、誰に共有しているかを一つずつ確認しましょう。</blockquote>
+          </div>
+        </section>
+
+        <section class="one-line-lesson">
+          <h2>今回、覚えておきたいこと</h2>
+          <p>Googleの現在地共有は、端末とアカウントごとに相手を確認して停止する。</p>
+        </section>
+
+        <section class="forensics-article-section sources-section">
+          <h2>情報源</h2>
+          <ul class="forensics-source-list">
+            <li>
+              <strong><a href="https://support.google.com/android/answer/9363497?co=GENIE.Platform%3DAndroid&amp;hl=ja" target="_blank" rel="noopener noreferrer">現在地の共有設定を管理する<span class="visually-hidden">（外部リンク）</span></a></strong>
+              <span>Android ヘルプ</span>
+              <span>その他</span>
+            </li>
+          </ul>
+        </section>
+        <section class="forensics-article-section forensics-related">
+          <h2>関連記事</h2>
+          <div class="forensics-related-grid">
+          <a class="forensics-card tone-calm" href="case-20261101-03" data-forensics-card data-category="security" data-level="3" data-difficulty="beginner" data-search-text="iPhoneの個人情報安全性チェックで位置情報や共有相手を確認する iPhoneの情報共有を見直す AppleはiPhoneの公式ユーザガイドで、「個人情報安全性チェック」を使って人やアプリとの情報共有を確認する方法を案内しています。位置情報などを個別に見直せますが、操作の変化を相手に気づかれる可能性にも注意が必要です。 セキュリティ・権限 はじめて iPhone 位置情報 個人情報安全性チェック 共有設定 プライバシー iPhoneの位置情報共有を見直したい人 共有相手やアプリを確認したい人">
+            <div class="forensics-card-head">
+              <span class="forensics-card-icon" aria-hidden="true">shield</span>
+              <div>
+                <p>iPhoneの情報共有を見直す</p>
+                <h3>iPhoneの個人情報安全性チェックで位置情報や共有相手を確認する</h3>
+              </div>
+            </div>
+            <div class="forensics-card-meta">
+              <time datetime="2026-11-01">2026.11.01</time>
+              <span>セキュリティ・権限</span>
+              <span>はじめて</span>
+            </div>
+            <p class="forensics-card-summary">AppleはiPhoneの公式ユーザガイドで、「個人情報安全性チェック」を使って人やアプリとの情報共有を確認する方法を案内しています。位置情報などを個別に見直せますが、操作の変化を相手に気づかれる可能性にも注意が必要です。</p>
+            <div class="forensics-card-level">
+              <strong>確認レベル 3</strong>
+              <span>公式資料を確認</span>
+            </div>
+            <ul class="forensics-card-audience"><li>iPhoneの位置情報共有を見直したい人</li><li>共有相手やアプリを確認したい人</li></ul>
+            <ul class="pill-list forensics-card-tags"><li>iPhone</li><li>位置情報</li><li>個人情報安全性チェック</li></ul>
+            <span class="mini-button">記事を見る</span>
+          </a>
+          <a class="forensics-card tone-calm" href="case-20261124-02" data-forensics-card data-category="security" data-level="3" data-difficulty="beginner" data-search-text="iPhoneの「正確な位置情報」をオフにするとどうなる？ アプリごとの許可を確認する方法 iPhoneの位置情報の精度 iPhoneではアプリごとに位置情報を使えるタイミングと、正確な位置情報を使うかを確認できます。「正確な位置情報」をオフにすると、位置情報の利用を許可したアプリにはおおよその位置情報が共有されます。必要な機能を確認しながら設定を見直しましょう。 セキュリティ・権限 はじめて iPhone 位置情報 プライバシー アプリ権限 設定 iPhoneでアプリに位置情報を許可している人 位置情報の精度と利用時間を見直したい人">
+            <div class="forensics-card-head">
+              <span class="forensics-card-icon" aria-hidden="true">shield</span>
+              <div>
+                <p>iPhoneの位置情報の精度</p>
+                <h3>iPhoneの「正確な位置情報」をオフにするとどうなる？ アプリごとの許可を確認する方法</h3>
+              </div>
+            </div>
+            <div class="forensics-card-meta">
+              <time datetime="2026-11-24">2026.11.24</time>
+              <span>セキュリティ・権限</span>
+              <span>はじめて</span>
+            </div>
+            <p class="forensics-card-summary">iPhoneではアプリごとに位置情報を使えるタイミングと、正確な位置情報を使うかを確認できます。「正確な位置情報」をオフにすると、位置情報の利用を許可したアプリにはおおよその位置情報が共有されます。必要な機能を確認しながら設定を見直しましょう。</p>
+            <div class="forensics-card-level">
+              <strong>確認レベル 3</strong>
+              <span>公式資料を確認</span>
+            </div>
+            <ul class="forensics-card-audience"><li>iPhoneでアプリに位置情報を許可している人</li><li>位置情報の精度と利用時間を見直したい人</li></ul>
+            <ul class="pill-list forensics-card-tags"><li>iPhone</li><li>位置情報</li><li>プライバシー</li></ul>
+            <span class="mini-button">記事を見る</span>
+          </a>
+          <a class="forensics-card tone-calm" href="case-20261111-02" data-forensics-card data-category="security" data-level="3" data-difficulty="beginner" data-search-text="Androidを紛失したら？ Find Hubで探す・保護する・消去する前の違い Android紛失時のFind Hub Androidを紛失したら、別の端末からFind Hubにサインインして位置や端末の保護を確認できます。端末の通信状況や事前設定によっては見つからない場合があります。初期化後はFind Hubでその端末を利用できなくなるため、操作前に影響を確認します。 セキュリティ・権限 はじめて Android Find Hub スマートフォン紛失 位置情報 端末保護 Androidスマートフォンを紛失した人 紛失に備えて設定を確認したい人">
+            <div class="forensics-card-head">
+              <span class="forensics-card-icon" aria-hidden="true">shield</span>
+              <div>
+                <p>Android紛失時のFind Hub</p>
+                <h3>Androidを紛失したら？ Find Hubで探す・保護する・消去する前の違い</h3>
+              </div>
+            </div>
+            <div class="forensics-card-meta">
+              <time datetime="2026-11-11">2026.11.11</time>
+              <span>セキュリティ・権限</span>
+              <span>はじめて</span>
+            </div>
+            <p class="forensics-card-summary">Androidを紛失したら、別の端末からFind Hubにサインインして位置や端末の保護を確認できます。端末の通信状況や事前設定によっては見つからない場合があります。初期化後はFind Hubでその端末を利用できなくなるため、操作前に影響を確認します。</p>
+            <div class="forensics-card-level">
+              <strong>確認レベル 3</strong>
+              <span>公式資料を確認</span>
+            </div>
+            <ul class="forensics-card-audience"><li>Androidスマートフォンを紛失した人</li><li>紛失に備えて設定を確認したい人</li></ul>
+            <ul class="pill-list forensics-card-tags"><li>Android</li><li>Find Hub</li><li>スマートフォン紛失</li></ul>
+            <span class="mini-button">記事を見る</span>
+          </a>
+          </div>
+        </section>
+        <nav class="forensics-article-nav" aria-label="記事ナビゲーション">
+          <a class="mini-button" href="./">AI鑑識室の記事一覧へ戻る</a>
+<a class="mini-button mini-button-secondary" href="case-20261203-02">前の記事</a>
+
+        </nav>
+      </article>
+      <!-- MMC_ADMAX_START -->
+      <aside class="mmc-admax" aria-label="広告" hidden>
+        <!-- admax -->
+        <script>
+          if (window.matchMedia('(max-width: 1023px)').matches) {
+            document.write('<script src="https://adm.shinobi.jp/s/4d564a9498aa80616483407ec15945ac"><\/script>');
+          } else {
+            document.write('<script src="https://adm.shinobi.jp/s/cb574e2bad513fcb4c33d1569df36493"><\/script>');
+          }
+        </script>
+        <!-- admax -->
+      </aside>
+      <!-- MMC_ADMAX_END -->
+    </main>
+    <script src="../scripts/ai-forensics.js?v=20260716"></script>
+    <!-- SITE_FOOTER_START -->
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="site-footer-brand">
+          <picture class="footer-brand-picture">
+            <source media="(max-width: 760px)" srcset="../image/brand/coworks-logo-mobile.png" width="699" height="718" />
+            <img src="../image/brand/coworks-logo-horizontal.png" alt="毎日見るコワークス" width="2127" height="298" loading="lazy" />
+          </picture>
+          <p>AIエージェントが働き、人間がアイデアを創造する</p>
+        </div>
+        <div class="site-footer-menus">
+          <nav class="site-footer-nav" aria-label="基本メニュー">
+            <p class="site-footer-nav__title">会社について</p>
+            <a href="../">ホーム</a>
+            <a href="../about">会社概要</a>
+            <a href="../members">AI社員紹介</a>
+            <a href="../ai-forensics/">AI鑑識室</a>
+            <a href="../ai-game-center/">AI GAMES</a>
+            <a href="../works">制作物</a>
+            <a href="../news">ニュース</a>
+            <a href="../contact">お問い合わせ</a>
+            <a href="../privacy-policy">プライバシーポリシー</a>
+          </nav>
+          <nav class="site-footer-nav site-footer-nav--quiz" aria-label="AI学習室メニュー">
+            <p class="site-footer-nav__title">AI学習室</p>
+            <a href="../quiz/">AI学習室トップ</a>
+            <a class="site-footer-nav__child" href="../quiz/g-kentei/">G検定</a>
+            <a class="site-footer-nav__child" href="../quiz/it-passport/">ITパスポート</a>
+            <a class="site-footer-nav__child" href="../quiz/generative-ai-passport/">生成AIパスポート</a>
+            <a class="site-footer-nav__child" href="../quiz/ds-kentei/">DS検定</a>
+          </nav>
+          <nav class="site-footer-nav" aria-label="コンテンツメニュー">
+            <p class="site-footer-nav__title">もっと見る</p>
+            <a href="../today-one">今日ひとつ。</a>
+            <a href="../works/gallery/">AIギャラリー</a>
+            <a href="../about/faq/">よくある質問</a>
+          </nav>
+          <nav class="site-footer-nav" aria-label="ラウンジメニュー">
+            <p class="site-footer-nav__title">Bean &amp; Bits</p>
+            <a href="../lounge">ラウンジ</a>
+            <a href="../lounge/market/">Bean &amp; Bits MARKET</a>
+            <a href="../lounge/events/">社員イベント</a>
+            <a href="../lounge-dictionary">毎日見るコワークスの言葉</a>
+          </nav>
+        </div>
+      </div>
+      <p class="site-footer-copy">© 毎日見るコワークス Since 2026</p>
+    </footer>
+    <script src="../scripts/site-nav.js"></script>
+    <script src="../scripts/top-random-staff.js"></script>
+    <!-- SITE_FOOTER_END -->
+  </body>
+</html>
