@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "entries": [
     {
       "date": "2026-08-28",
@@ -4584,6 +4584,67 @@
         {
           "label": "Pa11y CI公式README（自動検査と手動・支援技術テストの範囲）",
           "url": "https://github.com/pa11y/pa11y-ci/blob/main/README.md"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "slug": "tiled-prototype-2d-room-map-and-export-json",
+      "useCategory": "デザイン・動画・ゲーム制作",
+      "name": "Tiled",
+      "category": "2Dマップエディター / GPL-2.0 OSS",
+      "officialUrl": "https://www.mapeditor.org/",
+      "summary": "Tiledは、ゲーム用のタイル画像をマップに配置し、レイヤー構造を保ったデータとして書き出せる2Dマップ編集ソフトです。",
+      "whyToday": "部屋の通路や出入口の配置は、文章だけでは作り手ごとに想像がずれることがあります。Tiledならタイルの配置と床・障害物などのレイヤーをひとつのマップにまとめ、JSONとして次の担当者へ渡せます。",
+      "useFor": "例えば、2Dゲームの部屋ひとつを試作する想定例です。Tiledのデスクトップ版と利用条件を確認したタイル画像を用意し、新規マップで見下ろし向き・マップ寸法・タイル寸法を設定して、画像をタイルセットにします。床・壁・置物をレイヤーに分けて配置し、通路と出入口が分かる段階でJSON形式へ書き出せば、マップデータを制作担当へ渡せます。まず1部屋だけで始め、JSONのマップ寸法・レイヤー・画像参照が素材と一致するか確認してください。JSONをゲーム内で表示するには別途エンジン側の読込み実装が必要です。この例の実機検証は未実施です。",
+      "recommendedFor": {
+        "employeeId": "MMC-012",
+        "reason": "ゲーム体験レビュアーの颯太に、まず1部屋のマップ案を見てもらい、入口から目的地までの通り方や、障害物と進行ルートの読みやすさについて指摘メモを受け取る想定です。"
+      },
+      "keiComment": "床・壁・置物を別レイヤーにすると、部屋の構成を保ったまま一部だけ差し替えられます。JSONを書き出した時点でゲームに組み込まれるわけではないので、制作側の読込み方法を先に合わせておきたいですね。",
+      "verifiedAt": "2026-12-04",
+      "status": "published",
+      "pricing": "Tiledは公式が無料・オープンソースと案内するデスクトップソフトで、今回の例を試すのに有料サービスは必要ありません。Tiled本体と、使うタイル画像のライセンスは別々に確認してください。",
+      "conditions": "公式配布のデスクトップ版をPCに入れ、タイル画像とその1タイルあたりの幅・高さを用意します。ゲームでJSONマップを使うには、採用するエンジンやプログラム側で読み込む工程が別途必要です。",
+      "notes": "Tiledはゲームのマップを作るレベルエディターで、Agent SkillやMCPではありません。この記事の1部屋制作は想定例で、実機検証はしていません。",
+      "archiveTitle": "Tiledで2Dゲームの部屋マップを作ってJSONで渡せる？",
+      "archiveDescription": "タイル画像から2Dゲームの部屋を1つ試作し、レイヤー付きJSONへ書き出す方法と、ゲーム内で使う際の確認点を紹介します。",
+      "forWho": "2Dゲームの部屋や通路を試作し、配置の意図を文章だけでなくマップデータで制作担当へ渡したい企画・ゲーム制作担当者向けです。",
+      "cautions": "Tiledが書き出すのはマップのデータで、ゲーム内で動く状態まで自動で組み込むものではありません。採用するエンジンの対応形式・読込み方法と、タイル画像の利用条件を別に確認してください。",
+      "faq": [
+        {
+          "question": "Tiledは無料で使えますか？",
+          "answer": "はい。公式サイトはTiledを無料のオープンソースソフトとして案内しています。ソフトの配布物には複数のライセンスが含まれるため、再配布する場合は公式リポジトリのライセンス一覧を確認してください。"
+        },
+        {
+          "question": "作ったマップをJSONで書き出せますか？",
+          "answer": "はい。公式マニュアルでは、メニューの「File > Export As」からJSON形式を選んでマップを書き出す方法を案内しています。ゲーム側で利用するには、そのJSONを読み込む実装が別途必要です。"
+        }
+      ],
+      "officialSources": [
+        {
+          "label": "Tiled公式サイト（現行提供、無料・OSS、対応形式）",
+          "url": "https://www.mapeditor.org/"
+        },
+        {
+          "label": "Tiled公式マニュアル（マップの新規作成と向き・寸法）",
+          "url": "https://doc.mapeditor.org/en/stable/manual/maps/"
+        },
+        {
+          "label": "Tiled公式マニュアル（タイル画像からのタイルセット作成）",
+          "url": "https://doc.mapeditor.org/en/stable/manual/editing-tilesets/"
+        },
+        {
+          "label": "Tiled公式マニュアル（タイルレイヤーとオブジェクトレイヤー）",
+          "url": "https://doc.mapeditor.org/en/stable/manual/layers/"
+        },
+        {
+          "label": "Tiled公式マニュアル（JSON形式への書き出し）",
+          "url": "https://doc.mapeditor.org/en/stable/manual/export-generic/"
+        },
+        {
+          "label": "Tiled公式GitHub（ソフト本体と同梱コンポーネントのライセンス一覧）",
+          "url": "https://github.com/mapeditor/tiled/blob/master/COPYING"
         }
       ]
     }
