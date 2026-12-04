@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-05",
   "entries": [
     {
       "date": "2026-08-28",
@@ -4645,6 +4645,59 @@
         {
           "label": "Tiled公式GitHub（ソフト本体と同梱コンポーネントのライセンス一覧）",
           "url": "https://github.com/mapeditor/tiled/blob/master/COPYING"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "slug": "nocodb-track-limited-products-and-news-links",
+      "useCategory": "文書・データ整理",
+      "name": "NocoDB",
+      "category": "Cloud database",
+      "officialUrl": "https://nocodb.com/",
+      "summary": "NocoDB Cloudは、CSVの一覧を表形式のデータベースに取り込み、状態や担当別のビューで共有できるサービスです。",
+      "whyToday": "期間限定商品は、販売中の商品一覧と開始時のお知らせが別々の場所に残り、終了後のリンクを取り違えやすくなります。販売状態と2種類のURLを同じ行に置き、状態別ビューで見分ける台帳を作るのに向いています。",
+      "useFor": "例えば、期間限定商品の販売状況と記事リンクをまとめる想定例です。NocoDB Cloudの無料アカウントを作り、商品名・販売状態・マーケットURL・開始時ニュースURLの4列を用意したCSVをプロジェクトへ読み込みます。販売状態を「販売中」「終了」にそろえ、それぞれの状態で絞り込むビューを作ります。まず3商品だけ登録し、マーケットURLとニュースURLが別の列に入り、終了商品も台帳に残ることを確認します。実機検証は未実施です。",
+      "recommendedFor": {
+        "employeeId": "MMC-011",
+        "reason": "コトちゃんに、記事リンクとマーケット掲載先を取り違えないための列名と「販売中／終了」の記録ルールを整理してもらい、3件分のサンプルCSVとビュー案を受け取る想定です。"
+      },
+      "keiComment": "販売状況と告知記事のURLを同じ行で見比べられると、終了後の案内先も探しやすくなります。サイト側の掲載終了やリンク変更は別作業なので、台帳の状態更新と公開ページの修正担当を分けて決めたいですね。",
+      "verifiedAt": "2026-12-05",
+      "status": "published",
+      "pricing": "NocoDB CloudにFreeプランがあります。月額0ドルで、最大3人の編集者・10人のコメント参加者、1,000レコード、1GBストレージが含まれ、クレジットカードは不要です。3件の想定例はレコード上限内です。",
+      "conditions": "Googleアカウントまたはメールアドレスで登録し、メール確認後に使います。CSV取込では列名が項目名になり、初期設定では各項目が1行テキストになります。Cloud上にデータを置くため、社内ルールを確認して公開情報やダミーのリンクから試してください。",
+      "notes": "NocoDB CloudはAgent SkillやMCPではなく、表形式で情報を管理するクラウドサービスです。活用例は公式手順に沿った想定で、記事作成時点で実機検証はしていません。",
+      "archiveTitle": "NocoDBで期間限定商品の販売状況とニュースURLを整理できる？",
+      "archiveDescription": "期間限定商品の販売状態とマーケット・開始時ニュースのリンクを、NocoDB Cloudの表で一緒に管理する想定例です。無料枠、CSV取込、状態別ビューの始め方を紹介します。",
+      "forWho": "期間限定商品の告知後、販売中か終了済みかと、マーケット・ニュースのリンクを別々に管理している編集・広報担当向けです。",
+      "cautions": "台帳の行やビューを更新しても、公開サイトの掲載状態やリンク先は変わりません。Freeプランにはレコード数・参加者数の上限があります。未公開情報を登録する前に、クラウドサービスへの保存が社内ルールに合うか確認してください。",
+      "faq": [
+        {
+          "question": "NocoDB Cloudは無料で継続利用できますか？",
+          "answer": "公式PricingにFreeプラン（月額0ドル）が掲載され、最大3人の編集者、10人のコメント参加者、1,000レコード、1GBストレージなどの上限があります。無料体験の案内ではなくFreeプランですが、利用条件と上限は登録時にも確認してください。"
+        },
+        {
+          "question": "台帳の販売状態を変えると、Webサイトの商品リンクも変わりますか？",
+          "answer": "変わりません。NocoDBの表とビューは情報を記録・表示するものです。公開ページの掲載終了やリンク変更は、サイトを管理する側で別途行います。"
+        }
+      ],
+      "officialSources": [
+        {
+          "label": "NocoDB公式：Getting Started（Cloud登録・表・ビュー）",
+          "url": "https://nocodb.com/docs/product/getting-started"
+        },
+        {
+          "label": "NocoDB公式：CSVからテーブルを作成",
+          "url": "https://nocodb.com/docs/product/tables/table-operations/create-table-via-import"
+        },
+        {
+          "label": "NocoDB公式：Cloud料金プラン",
+          "url": "https://nocodb.com/pricing"
+        },
+        {
+          "label": "NocoDB公式：Terms of Service",
+          "url": "https://nocodb.com/docs/legal/terms-of-service"
         }
       ]
     }
