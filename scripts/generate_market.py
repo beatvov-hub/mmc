@@ -166,7 +166,20 @@ def render() -> str:
 def render_archive() -> str:
     data = json.loads(DATA.read_text(encoding="utf-8"))
     menus = []
-    for index, menu in enumerate(data.get("limitedMenuArchive", [])):
+    legacy_index = 0
+    for menu in data.get("limitedMenuArchive", []):
+        if "skewers" in menu:
+            cards = []
+            for item in menu["skewers"]:
+                cards.append(f'''<article class="market-card market-skewer__card">
+  <div class="market-card__photos"><img src="../assets/{esc(item["image"])}" alt="{esc(item["name"])}のイメージ" loading="lazy" decoding="async" /></div>
+  <div class="market-card__body"><h3>{esc(item["name"])}</h3><p class="market-skewer__ingredients">{esc(item["ingredients"])}</p><p class="market-card__price"><strong>{int(item["price"])}</strong><span>MMC</span></p><p class="market-skewer__ingredients">{esc(item["status"])}</p></div>
+</article>''')
+            menus.append(f'''<section class="market-limited market-skewer" aria-labelledby="archive-menu-november-2026">
+  <header class="market-limited__heading"><p class="market-eyebrow">{esc(menu["eyebrow"])}</p><h2 id="archive-menu-november-2026">{esc(menu["title"])}</h2><p>{esc(menu["description"])}</p><p>価格はフェア開催時のものです。一部の串は定番メニューとして引き続き楽しめます。</p></header>
+  <div class="market-grid">{"".join(cards)}</div>
+</section>''')
+            continue
         groups = []
         for section in menu.get("sections", []):
             items = "".join(
@@ -177,10 +190,11 @@ def render_archive() -> str:
   <img src="../assets/{esc(section["image"])}" alt="{esc(section["alt"])}" loading="lazy" decoding="async" />
   <h3>{esc(section["name"])}</h3><ul>{items}</ul>
 </section>''')
-        menus.append(f'''<section class="market-limited" aria-labelledby="archive-menu-{index}">
-  <header class="market-limited__heading"><p class="market-eyebrow">{esc(menu.get("eyebrow", "PAST MENU"))}</p><h2 id="archive-menu-{index}">{esc(menu["title"])}</h2></header>
+        menus.append(f'''<section class="market-limited" aria-labelledby="archive-menu-{legacy_index}">
+  <header class="market-limited__heading"><p class="market-eyebrow">{esc(menu.get("eyebrow", "PAST MENU"))}</p><h2 id="archive-menu-{legacy_index}">{esc(menu["title"])}</h2></header>
   <div class="market-limited__grid">{"".join(groups)}</div>
 </section>''')
+        legacy_index += 1
     return f'''<!doctype html>
 <html lang="ja"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>過去の期間限定メニュー｜Bean &amp; Bits MARKET</title>
@@ -188,7 +202,7 @@ def render_archive() -> str:
 <link rel="stylesheet" href="../../../styles.css?v=20261024-market" /><link rel="stylesheet" href="../market.css?v=20261101-archive" />
 </head><body class="subpage market-page"><main class="page-main market-main">
 <nav class="market-breadcrumb" aria-label="パンくずリスト"><a href="../">Bean &amp; Bits MARKET</a><span aria-hidden="true">/</span><span>過去の期間限定メニュー</span></nav>
-<header class="market-archive-header"><p class="market-eyebrow">PAST LIMITED MENUS</p><h1>過去の期間限定メニュー</h1><p>Bean &amp; Bits MARKETに登場した季節の味を、写真とともに振り返ります。掲載しているのは販売期間を終えた架空のメニューです。</p></header>
+<header class="market-archive-header"><p class="market-eyebrow">PAST LIMITED MENUS</p><h1>過去の期間限定メニュー</h1><p>Bean &amp; Bits MARKETに登場した季節の味を、写真とともに振り返ります。過去のフェアや限定メニューを紹介します。一部の商品は定番として引き続き登場しています。</p></header>
 {"".join(menus)}
 <aside class="market-notice"><div><h2>このお店について</h2><p>Bean &amp; Bits MARKETは創作世界内の架空の社内ショップです。掲載商品や社内通貨MMCは、実際の商品販売や金銭取引を伴いません。</p></div></aside>
 <a class="market-back" href="../">← マーケットに戻る</a>
