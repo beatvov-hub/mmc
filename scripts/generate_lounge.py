@@ -192,6 +192,12 @@ SPEAKER_DEFAULTS = {
         "alt": "Pecoのアイコン",
         "role": "",
     },
+    "ぺこ": {
+        "speakerClass": "speaker-peco",
+        "icon": "image/icon/icon_peco01.webp",
+        "alt": "ぺこのアイコン",
+        "role": "社内共用ロボット",
+    },
     "所長": {
         "speakerClass": "speaker-director",
         "icon": "",
