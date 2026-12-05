@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-06",
   "entries": [
     {
       "date": "2026-08-28",
@@ -4698,6 +4698,64 @@
         {
           "label": "NocoDB公式：Terms of Service",
           "url": "https://nocodb.com/docs/legal/terms-of-service"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "slug": "screentogif-record-short-procedure-as-gif",
+      "useCategory": "デザイン・動画・ゲーム制作",
+      "name": "ScreenToGif",
+      "category": "Desktop software / MS-PL",
+      "officialUrl": "https://github.com/NickeManarin/ScreenToGif",
+      "summary": "ScreenToGifは、画面の選んだ範囲を録画し、不要なコマを編集してGIFなどの動画素材に保存できるWindowsソフトです。",
+      "whyToday": "操作手順を静止画だけで伝えると、クリック順や画面の変化を読み手が補って理解することがあります。ScreenToGifは範囲を絞った録画をフレーム単位で編集できるため、短い案内に必要な動きだけを残す用途に合います。",
+      "useFor": "例えば、ダミーの記事一覧から過去記事を開く流れをGIFで案内する想定例です。Windows 10/11と.NET 9 Desktop Runtime以上を用意し、公式GitHub ReleasesからScreenToGifを取得します。画面の録画範囲を操作箇所に合わせ、記録を停止して編集画面へ送り、余分なフレームを削ってGIFとして保存します。最初は公開ページかダミー画面の一操作だけを撮り、再生してリンク先の切り替わりと文字の読みやすさを確認します。GIFの保存とWebサイトへの掲載は別作業です。実機検証は未実施です。",
+      "recommendedFor": {
+        "employeeId": "MMC-011",
+        "reason": "編集課長のコトちゃんに、ダミーの記事一覧から過去記事を開く操作を短いGIFにする構成を任せ、読み手が迷わない1点のGIFと添える説明文を受け取る想定です。"
+      },
+      "keiComment": "操作の順番を短い動きで見せられると、説明文を長くせずに済みそうです。GIFは最大256色なので、文字の読みやすさを見てから掲載するのがよさそうですね。",
+      "verifiedAt": "2026-12-06",
+      "status": "published",
+      "pricing": "公式GitHub Releasesから無償で取得できるソフトウェアです。ライセンスはMicrosoft Public License（MS-PL）で、改変・再配布を行う場合は配布条件を確認してください。",
+      "conditions": "Windows 10/11と.NET 9 Desktop Runtime以上が必要です。公式GitHub Releasesから配布物を取得し、録画する画面範囲を操作箇所に合わせて使います。",
+      "license": "Microsoft Public License (Ms-PL)",
+      "notes": "ScreenToGifはAgent SkillやMCPではなく、Windows上で画面を録画・編集する周辺ツールです。操作例は公開ページまたはダミー画面を使う想定で、記事作成時に実機検証はしていません。",
+      "archiveTitle": "ScreenToGifで操作手順を短いGIFにできる？",
+      "archiveDescription": "画面の一部を録画し、余分なフレームを削って操作手順のGIFにする方法です。Windowsで使う条件、GIFの色数、録画前後の注意点を紹介します。",
+      "forWho": "クリック順や画面の切り替わりを文章だけで説明しにくい、社内手順や記事の編集・広報担当向けです。",
+      "cautions": "録画範囲に通知や個人情報、非公開画面が入らないようにしてください。GIFは1フレームあたり最大256色の形式なので、書き出した後に文字や色の見え方を確認してください。GIFを作ってもWebページへの掲載は自動では行われません。",
+      "faq": [
+        {
+          "question": "ScreenToGifはGIF形式だけに保存するソフトですか？",
+          "answer": "いいえ。公式READMEではGIFのほか、APNG、動画、PSD、PNG画像への保存を案内しています。この記事の例では手順を短く見せるGIFに絞っています。"
+        },
+        {
+          "question": "GIFに書き出すと画面の色はそのまま残りますか？",
+          "answer": "GIFは1フレーム最大256色の形式です。画面の色を完全に維持する用途とは異なるため、書き出したGIFを再生して文字や色の見え方を確認してください。"
+        }
+      ],
+      "officialSources": [
+        {
+          "label": "ScreenToGif公式GitHub：概要・出力形式・動作条件",
+          "url": "https://github.com/NickeManarin/ScreenToGif"
+        },
+        {
+          "label": "ScreenToGif公式GitHub：最新リリース",
+          "url": "https://github.com/NickeManarin/ScreenToGif/releases"
+        },
+        {
+          "label": "ScreenToGif公式Wiki：画面録画の範囲と停止後の編集",
+          "url": "https://github.com/NickeManarin/ScreenToGif/wiki/Help-%E2%96%AA-Recording-%F0%9F%93%B9"
+        },
+        {
+          "label": "ScreenToGif公式Wiki：GIFを含む書き出し方法と色数",
+          "url": "https://github.com/NickeManarin/ScreenToGif/wiki/Help-%E2%96%AA-Editor-%E2%9C%8F%EF%B8%8F-%E2%96%AA-Exporting-your-project-%F0%9F%92%BE"
+        },
+        {
+          "label": "ScreenToGif公式GitHub：MS-PLライセンス",
+          "url": "https://github.com/NickeManarin/ScreenToGif/blob/master/LICENSE.txt"
         }
       ]
     }
