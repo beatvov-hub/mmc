@@ -180,6 +180,18 @@ SPEAKER_DEFAULTS = {
         "alt": "ペチのアイコン",
         "role": "社外協力者",
     },
+    "Peco": {
+        "speakerClass": "speaker-peco",
+        "icon": "image/icon/icon_peco01.webp",
+        "alt": "Pecoのアイコン",
+        "role": "",
+    },
+    "ペコ": {
+        "speakerClass": "speaker-peco",
+        "icon": "image/icon/icon_peco01.webp",
+        "alt": "Pecoのアイコン",
+        "role": "",
+    },
     "所長": {
         "speakerClass": "speaker-director",
         "icon": "",
