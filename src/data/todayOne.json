@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-07",
   "entries": [
     {
       "date": "2026-08-28",
@@ -4756,6 +4756,68 @@
         {
           "label": "ScreenToGif公式GitHub：MS-PLライセンス",
           "url": "https://github.com/NickeManarin/ScreenToGif/blob/master/LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "slug": "jasp-count-event-survey-choices-locally",
+      "useCategory": "調査・情報収集",
+      "name": "JASP",
+      "category": "Statistical software / AGPLv3 OSS",
+      "officialUrl": "https://jasp-stats.org/",
+      "summary": "JASPは、アンケートなどの表データから回答数や分布をまとめる統計ソフトです。",
+      "whyToday": "イベント後のアンケートは、回答を読んで次の企画を考える前に、選択肢ごとの件数を把握したい場面があります。JASPの記述統計と度数表なら、回答データを外部サービスへ送らず、まず手元で分布を確認できます。",
+      "useFor": "例えば、イベント後アンケートの「次に聞きたいテーマ」1問をまとめる想定例です。回答を1行ずつ並べ、列名を付けたCSVを用意し、氏名・メール・自由記述は除いてJASPで開きます。Descriptivesで回答列を指定して度数表を表示し、選択肢ごとの件数と割合を確認します。最初はダミー回答を数件だけ入れ、選択肢名、空欄の扱い、集計数が元の行数と合うかを確かめます。得られるのは選択肢別の表で、次回企画の判断は担当者が行います。実機検証は未実施です。",
+      "recommendedFor": {
+        "employeeId": "MMC-010",
+        "reason": "誠に、個人情報を除いたアンケートCSVの列と欠損値を確認してもらい、選択肢別の件数表と集計上の注意点を受け取る想定です。AIリテラシー推進部の立場から、分析前に外へ出さないデータの範囲も整理できます。"
+      },
+      "keiComment": "選択肢ごとの件数を、次回の企画を考える材料へつなげられます。回答数が少ないと全体の希望を代表しないので、表を共有するときは回答件数も一緒に伝えたいですね。",
+      "verifiedAt": "2026-12-07",
+      "status": "published",
+      "pricing": "JASP 0.99.0は公式サイトから無料でダウンロードでき、AGPL v3で公開されています。今回の記述統計には外部APIの費用は不要です。JASP AIを外部のOpenAI互換APIへ接続する場合は、提供元側の費用や利用条件が別途関係します。",
+      "conditions": "PCへJASPをインストールし、列名のあるCSVを用意します。基本の集計はローカルで実行でき、インターネット接続は不要です。例ではJASP AIを使用せず、氏名・メール・自由記述を含まないダミーデータから始めます。",
+      "license": "GNU Affero General Public License v3 (JASP Desktop)",
+      "notes": "JASPはAgent SkillやMCPではなく、統計解析用のデスクトップソフトです。活用例は公式手順に沿った想定で、実機検証はしていません。",
+      "archiveTitle": "JASPでイベント後アンケートの回答数をまとめられる？",
+      "archiveDescription": "イベント後アンケートの選択式1問をJASPで件数・割合の表にする想定例です。匿名CSVの準備、Descriptivesでの集計、ローカル処理とAI機能の区別を紹介します。",
+      "forWho": "イベントや研修の担当者で、自由記述を読む前に選択式回答の分布を把握したい人向けです。",
+      "cautions": "度数表は回答の件数や分布を示しますが、その理由や回答者全体の傾向までは証明しません。CSVから個人を識別できる列を除き、JASP AIを利用する場合は接続先APIへ送るデータと契約条件を別に確認してください。",
+      "faq": [
+        {
+          "question": "JASPの基本集計でデータはクラウドへ送られますか？",
+          "answer": "JASPはPCへインストールしてローカルでデータを処理し、基本の実行にインターネット接続は不要と公式が説明しています。JASP AIは別機能で外部のOpenAI互換APIと通信するため、この記事の例では使いません。"
+        },
+        {
+          "question": "JASP本体は無料で使えますか？",
+          "answer": "はい。公式配布ページはJASP 0.99.0を無料で案内し、GNU AGPL v3ライセンスを記載しています。JASP AIを外部APIへ接続する場合の料金や利用条件は、接続先によって別途確認してください。"
+        }
+      ],
+      "officialSources": [
+        {
+          "label": "JASP公式ダウンロード：現行版・無料配布・ライセンス・動作条件",
+          "url": "https://jasp-stats.org/download/"
+        },
+        {
+          "label": "JASP公式Getting Started：CSVの列名、欠損値、変数の種類",
+          "url": "https://jasp-stats.org/getting-started/"
+        },
+        {
+          "label": "JASP公式Features：Descriptivesと提供中の分析機能",
+          "url": "https://jasp-stats.org/features/"
+        },
+        {
+          "label": "JASP公式Release Notes：JASP AIと外部OpenAI互換APIの説明",
+          "url": "https://jasp-stats.org/release-notes/"
+        },
+        {
+          "label": "JASP公式Security：ローカル処理とデータ保存の説明",
+          "url": "https://jasp-stats.org/security/"
+        },
+        {
+          "label": "JASP公式ガイド：Descriptivesでの記述統計と度数表",
+          "url": "https://jasp-stats.org/wp-content/uploads/2025/07/Statistical-Analysis-in-JASP-A-guide-for-students-2025.pdf"
         }
       ]
     }
