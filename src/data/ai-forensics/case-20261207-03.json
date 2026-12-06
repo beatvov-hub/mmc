@@ -1,0 +1,133 @@
+{
+  "id": "case-20261207-03",
+  "publishedAt": "2026-12-07",
+  "title": "iPhoneがWi-Fiにつながらないとき、リセット前に何を確認する？",
+  "shortTitle": "iPhoneのWi-Fiを確認する順番",
+  "category": "security",
+  "difficulty": "beginner",
+  "targetAudience": [
+    "iPhoneがWi-Fiにつながらず困っている人",
+    "ネットワーク設定をリセットする前に影響を知りたい人"
+  ],
+  "summary": "まずiPhoneのWi-Fi設定と接続先を確認し、他の端末や別のネットワークで問題の範囲を切り分けます。リセットは保存済み設定への影響を確認してから検討します。",
+  "scenario": {
+    "headline": "Wi-Fiに接続できず、設定のリセットを勧められた",
+    "description": "まずiPhoneのWi-Fi設定と接続先を確認し、他の端末や別のネットワークで問題の範囲を切り分けます。リセットは保存済み設定への影響を確認してから検討します。",
+    "whyItMatters": "設定と対象範囲を確認してから操作することで、意図しない情報の共有や設定の消失を避けやすくなります。"
+  },
+  "question": {
+    "text": "リセット前に確認することは？",
+    "choices": [
+      {
+        "id": "check",
+        "label": "「設定」→「Wi-Fi」で接続先と状態を確認する",
+        "description": "ネットワークの選択や接続状態を把握できます。"
+      },
+      {
+        "id": "wrong",
+        "label": "青いチェックがあればインターネットも必ず利用できると思う",
+        "description": "Wi-Fiへの接続とインターネットへの接続は別に確認します。"
+      },
+      {
+        "id": "wrong2",
+        "label": "影響を確認せず、最初にネットワーク設定をリセットする",
+        "description": "保存されたWi-FiやVPNなどの設定がリセットされます。"
+      }
+    ],
+    "recommendedAnswers": [
+      "check"
+    ],
+    "explanation": "まずiPhoneのWi-Fi設定と接続先を確認し、他の端末や別のネットワークで問題の範囲を切り分けます。リセットは保存済み設定への影響を確認してから検討します。"
+  },
+  "inspectionPoints": [
+    {
+      "title": "iPhoneの接続状態を確認",
+      "description": "「設定」→「Wi-Fi」でWi-Fiがオンか確認し、利用するネットワーク名を確認します。青いチェックマークはWi-Fiへの接続を示しますが、インターネットを利用できることまでは保証しません。",
+      "priority": "high"
+    },
+    {
+      "title": "問題が起きる範囲を切り分ける",
+      "description": "同じWi-Fiに別の端末が接続できるか、iPhoneが別の場所のWi-Fiに接続できるか確認します。接続先だけで起きるのか、端末側でも起きるのかの判断材料になります。",
+      "priority": "high"
+    },
+    {
+      "title": "ルーターや回線を確認",
+      "description": "自宅のネットワークではルーターの電源や距離を確認し、必要に応じて提供事業者や機器メーカーに相談します。職場・学校の設備は管理者に相談します。",
+      "priority": "high"
+    },
+    {
+      "title": "ネットワーク設定のリセットの影響",
+      "description": "Appleは、リセットにより保存されたWi-Fiネットワークとパスワード、モバイルデータ通信、VPN、APNの設定がリセットされると説明しています。ほかの方法で解決しない場合に検討し、接続に必要な情報を確認します。",
+      "priority": "medium"
+    },
+    {
+      "title": "管理端末やVPNは担当者に相談",
+      "description": "仕事や学校の端末、VPNなどの管理設定がある場合は、リセットやアプリの削除を独断で行わず管理者に相談します。別端末でも使えない場合は回線事業者に確認します。",
+      "priority": "medium"
+    }
+  ],
+  "verificationLevel": 3,
+  "verificationLabel": "公式資料と確認手順を確認",
+  "verificationMessage": "利用している機能と設定を確認してから、必要な操作を選びましょう。",
+  "verdict": {
+    "label": "「設定」→「Wi-Fi」でWi-Fiがオンか確認し、利用するネットワーク名を確認します。青いチェックマークはWi-Fiへの接続を示しますが、インターネットを利用できることまでは保証しません。",
+    "description": "まずiPhoneのWi-Fi設定と接続先を確認し、他の端末や別のネットワークで問題の範囲を切り分けます。リセットは保存済み設定への影響を確認してから検討します。",
+    "confidence": "high"
+  },
+  "safeActions": [
+    {
+      "action": "「設定」→「Wi-Fi」で接続先と状態を確認する",
+      "reason": "ネットワークの選択や接続状態を把握できます。"
+    },
+    {
+      "action": "別端末や別のWi-Fiで問題の範囲を切り分ける",
+      "reason": "端末とネットワークのどちらで起きているか判断する材料になります。"
+    },
+    {
+      "action": "リセットの対象を確認し、管理端末は担当者に相談する",
+      "reason": "必要なネットワーク設定を失う前に確認できます。"
+    }
+  ],
+  "avoidActions": [
+    {
+      "action": "青いチェックがあればインターネットも必ず利用できると思う",
+      "reason": "Wi-Fiへの接続とインターネットへの接続は別に確認します。"
+    },
+    {
+      "action": "影響を確認せず、最初にネットワーク設定をリセットする",
+      "reason": "保存されたWi-FiやVPNなどの設定がリセットされます。"
+    }
+  ],
+  "positiveUse": {
+    "title": "確認してから次の操作を選ぶ",
+    "description": "手元の状態と公式案内を照らし合わせ、仕事や学校で管理されている場合は担当者に相談しましょう。",
+    "examples": [
+      "「設定」→「Wi-Fi」で接続先と状態を確認する",
+      "別端末や別のWi-Fiで問題の範囲を切り分ける",
+      "リセットの対象を確認し、管理端末は担当者に相談する"
+    ]
+  },
+  "makotoComment": "つながらないときほど、すぐにリセットせず、どの端末・どのWi-Fiで起きるかから確かめましょう。",
+  "oneLineLesson": "「設定」→「Wi-Fi」でWi-Fiがオンか確認し、利用するネットワーク名を確認します。青いチェックマークはWi-Fiへの接続を示しますが、インターネットを利用できることまでは保証しません。",
+  "tags": [
+    "iPhone",
+    "Wi-Fi",
+    "ネットワーク",
+    "接続トラブル"
+  ],
+  "sources": [
+    {
+      "title": "iPhoneやiPadでWi-Fiに接続できない場合",
+      "publisher": "Apple サポート",
+      "sourceType": "official-product-documentation",
+      "publishedAt": "2026-10-05",
+      "url": "https://support.apple.com/ja-jp/111786"
+    }
+  ],
+  "visualSuggestion": {
+    "mainVisual": "確認する対象と操作を順番に示す図",
+    "cardIcon": "shield",
+    "accentTone": "calm"
+  },
+  "relatedArticleIds": []
+}
