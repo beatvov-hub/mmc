@@ -368,9 +368,9 @@ def load_ai_forensics_lastmods() -> dict[str, str]:
         if not isinstance(article, dict):
             continue
         article_id = article.get("id")
-        published_at = article.get("publishedAt")
-        if isinstance(article_id, str) and isinstance(published_at, str):
-            lastmods[f"ai-forensics/{article_id}"] = published_at
+        lastmod = article.get("updatedAt") or article.get("publishedAt")
+        if isinstance(article_id, str) and isinstance(lastmod, str):
+            lastmods[f"ai-forensics/{article_id}"] = lastmod
     return lastmods
 
 

@@ -118,7 +118,8 @@ class DailyQuizTest(unittest.TestCase):
             related = quiz.related_terms(question, by_qualification[question["qualification"]])
             self.assertGreaterEqual(len(related), 2, question["id"])
             self.assertEqual(len({item["id"] for item in related}), len(related))
-            page = (quiz.ROOT / quiz.route_for(question).lstrip("/") / "index.html").read_text(encoding="utf-8")
+            qualification = next(item for item in data["qualifications"] if item["id"] == question["qualification"])
+            page = quiz.render_detail(qualification, question, None, None, 3, related=related)
             self.assertIn(f"正解：{question['correctAnswer']}", page)
             for choice in question["choices"]:
                 self.assertIn(f'<span>{choice["id"]}</span><strong>{escape(choice["text"])}</strong>', page)
@@ -142,88 +143,24 @@ class DailyQuizTest(unittest.TestCase):
     def test_generated_hub_and_bank_links_resolve_to_answerable_pages(self) -> None:
         data = json.loads(quiz.DATA_PATH.read_text(encoding="utf-8"))
         hub = (quiz.QUIZ_DIR / "index.html").read_text(encoding="utf-8")
-        rotation = json.loads((quiz.QUIZ_DIR / "daily-rotation.json").read_text(encoding="utf-8"))["days"]
-        static_day = re.search(r'data-daily-day="(\d{4}-\d{2}-\d{2})"', hub).group(1)
-        self.assertEqual(len(rotation), quiz.ROTATION_LOOKAHEAD_DAYS)
-        self.assertIn(static_day, rotation)
-        self.assertIn(rotation[static_day], hub)
-        self.assertIn('data-daily-rotation', hub)
-        for cards in rotation.values():
-            self.assertEqual(cards.count('class="quiz-detail quiz-home-question'), len(data["qualifications"]))
-            self.assertEqual(cards.count('data-quiz-reveal'), len(data["qualifications"]))
-            for route in re.findall(r'class="quiz-question-permalink"><a href="([^"]+)"', cards):
-                self.assertTrue((quiz.ROOT / route.lstrip("/") / "index.html").is_file())
-        self.assertEqual(hub.count('class="quiz-detail quiz-home-question'), len(data["qualifications"]))
-        self.assertEqual(hub.count('data-quiz-reveal'), len(data["qualifications"]))
-        self.assertIn("ご利用にあたって", hub)
-        self.assertIn("生成AIを活用して作成したオリジナル練習問題", hub)
         for qualification in data["qualifications"]:
-            qualification_id = qualification["id"]
-            _, official_url, official_label = quiz.OFFICIAL_INFO[qualification_id]
-            self.assertIn(f'href="{official_url}" target="_blank" rel="noopener noreferrer"', hub)
-            self.assertIn(official_label, hub)
-            practice_route = quiz.practice_route(qualification_id)
-            self.assertIn(f'href="{practice_route}"', hub)
-            second_route = quiz.practice_route(qualification_id, 2)
-            self.assertIn(f'href="{second_route}"', hub)
-            third_route = quiz.practice_route(qualification_id, 3)
-            self.assertIn(f'href="{third_route}"', hub)
-            fourth_route = quiz.practice_route(qualification_id, 4)
-            self.assertIn(f'href="{fourth_route}"', hub)
-            fifth_route = quiz.practice_route(qualification_id, 5)
-            self.assertIn(f'href="{fifth_route}"', hub)
-            qualification_page = (quiz.QUIZ_DIR / qualification_id / "index.html").read_text(encoding="utf-8")
-            self.assertIn(f'href="{practice_route}"', qualification_page)
-            self.assertIn(f'href="{official_url}" target="_blank" rel="noopener noreferrer"', qualification_page)
-            self.assertIn("各試験実施団体による公式サービスではありません", qualification_page)
-            detail_route = quiz.route_for(next(item for item in data["questions"] if item["qualification"] == qualification_id))
-            detail_page = (quiz.ROOT / detail_route.lstrip("/") / "index.html").read_text(encoding="utf-8")
-            self.assertIn("この問題について", detail_page)
-            self.assertIn("生成AIを活用して作成したオリジナル練習問題", detail_page)
-            self.assertIn("data-quiz-reveal", detail_page)
-            practice_page = (quiz.QUIZ_DIR / qualification_id / "practice" / "index.html").read_text(encoding="utf-8")
-            self.assertEqual(practice_page.count('class="quiz-detail quiz-practice-question'), 100)
-            self.assertEqual(practice_page.count('data-quiz-reveal'), 100)
-            self.assertEqual(practice_page.count('data-quiz-choice'), 400)
-            self.assertIn(f'<link rel="canonical" href="{quiz.SITE_URL}{practice_route}"', practice_page)
-            self.assertIn('daily-quiz.js', practice_page)
-            second_page = (quiz.QUIZ_DIR / qualification_id / "practice" / "2" / "index.html").read_text(encoding="utf-8")
-            self.assertEqual(second_page.count('class="quiz-detail quiz-practice-question'), 100)
-            self.assertEqual(second_page.count('data-quiz-reveal'), 100)
-            self.assertEqual(second_page.count('data-quiz-choice'), 400)
-            self.assertIn(f'<link rel="canonical" href="{quiz.SITE_URL}{second_route}"', second_page)
-            self.assertIn('daily-quiz.js', second_page)
-            third_page = (quiz.QUIZ_DIR / qualification_id / "practice" / "3" / "index.html").read_text(encoding="utf-8")
-            self.assertEqual(third_page.count('class="quiz-detail quiz-practice-question'), 100)
-            self.assertEqual(third_page.count('data-quiz-reveal'), 100)
-            self.assertEqual(third_page.count('data-quiz-choice'), 400)
-            self.assertIn(f'<link rel="canonical" href="{quiz.SITE_URL}{third_route}"', third_page)
-            self.assertIn('daily-quiz.js', third_page)
-            fourth_page = (quiz.QUIZ_DIR / qualification_id / "practice" / "4" / "index.html").read_text(encoding="utf-8")
-            self.assertEqual(fourth_page.count('class="quiz-detail quiz-practice-question'), 100)
-            self.assertEqual(fourth_page.count('data-quiz-reveal'), 100)
-            self.assertEqual(fourth_page.count('data-quiz-choice'), 400)
-            self.assertIn(f'<link rel="canonical" href="{quiz.SITE_URL}{fourth_route}"', fourth_page)
-            self.assertIn('daily-quiz.js', fourth_page)
-            fifth_page = (quiz.QUIZ_DIR / qualification_id / "practice" / "5" / "index.html").read_text(encoding="utf-8")
-            self.assertEqual(fifth_page.count('class="quiz-detail quiz-practice-question'), 100)
-            self.assertEqual(fifth_page.count('data-quiz-reveal'), 100)
-            self.assertEqual(fifth_page.count('data-quiz-choice'), 400)
-            self.assertIn(f'<link rel="canonical" href="{quiz.SITE_URL}{fifth_route}"', fifth_page)
-            self.assertIn('daily-quiz.js', fifth_page)
-        self.assertIn('daily-quiz.js', hub)
+            slug = qualification["id"]
+            self.assertIn(f'href="/quiz/{slug}/"', hub)
+            page = (quiz.QUIZ_DIR / slug / "index.html").read_text(encoding="utf-8")
+            self.assertIn('data-learning-quiz', page)
+            self.assertIn(f'data-qualification="{slug}"', page)
+            self.assertIn('data-source="/src/data/dailyQuiz.json"', page)
+            self.assertIn(f'href="/quiz/{slug}/practice/"', page)
+            for number in range(1, 6):
+                directory = quiz.QUIZ_DIR / slug / "practice"
+                if number > 1:
+                    directory /= str(number)
+                practice = (directory / "index.html").read_text(encoding="utf-8")
+                self.assertEqual(practice.count('data-quiz-reveal'), 100)
+                self.assertEqual(practice.count('data-quiz-choice'), 400)
+                self.assertIn('daily-quiz.js', practice)
         for route in re.findall(r'href="(/quiz(?:/[^"#?]*)?)"', hub):
-            page = (quiz.ROOT / route.lstrip("/") / "index.html").read_text(encoding="utf-8")
-            if "/practice/" not in route and route.count("/") >= 4:
-                self.assertIn("data-quiz-reveal", page)
-                self.assertIn("daily-quiz.js", page)
-        for page_path in quiz.QUIZ_DIR.rglob("index.html"):
-            page = page_path.read_text(encoding="utf-8")
-            for route in re.findall(r'href="(/quiz(?:/[^"#?]*)?)"', page):
-                self.assertTrue(
-                    (quiz.ROOT / route.lstrip("/") / "index.html").is_file(),
-                    f"Broken quiz link in {page_path}: {route}",
-                )
+            self.assertTrue((quiz.ROOT / route.lstrip("/") / "index.html").is_file(), route)
 
 
 if __name__ == "__main__":

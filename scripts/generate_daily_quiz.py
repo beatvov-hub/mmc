@@ -535,12 +535,14 @@ def update_sitemap(routes: list[str], changed_routes: set[str]) -> None:
         for url, lastmod in quiz_url.findall(text)
     }
     text = quiz_url.sub("", text)
+    existing_urls = set(re.findall(r"<loc>([^<]+)</loc>", text))
     today = datetime.now(TOKYO).date().isoformat()
     for route in routes:
         loc = f"{SITE_URL}{route}"
-        if loc not in text:
+        if loc not in existing_urls:
             lastmod = today if route in changed_routes else previous_dates.get(loc, today)
             text = text.replace("</urlset>", f"  <url><loc>{loc}</loc><lastmod>{lastmod}</lastmod></url>\n</urlset>")
+            existing_urls.add(loc)
     path.write_text(text, encoding="utf-8")
 
 

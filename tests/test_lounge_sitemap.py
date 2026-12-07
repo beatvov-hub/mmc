@@ -41,6 +41,19 @@ class HeadMetadata(HTMLParser):
 
 
 class LoungeSitemapTests(unittest.TestCase):
+    def test_forensics_lastmod_uses_substantive_update_date(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            data = root / 'src/data/ai-forensics'
+            data.mkdir(parents=True)
+            (data / 'case.json').write_text(json.dumps({
+                'id': 'case-example', 'publishedAt': '2026-01-01', 'updatedAt': '2026-02-02',
+            }), encoding='utf-8')
+            with patch.object(lounge, 'ROOT', root):
+                self.assertEqual(lounge.load_ai_forensics_lastmods(), {
+                    'ai-forensics/case-example': '2026-02-02',
+                })
+
     def test_all_sitemap_pages_have_matching_canonical_and_are_indexable(self):
         problems = []
         for url, _ in entries(ROOT / "sitemap.xml"):
@@ -135,6 +148,24 @@ class LoungeSitemapTests(unittest.TestCase):
             regenerated = entries(target)
         self.assertEqual(len(regenerated), len({url for url, _ in regenerated}))
         self.assertEqual(dict(original), dict(regenerated))
+
+    def test_quiz_route_is_not_confused_with_a_longer_existing_url(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            target = root / 'sitemap.xml'
+            target.write_text(
+                '<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                '  <url><loc>https://mainichi-miru.com/quiz/example/other/</loc></url>\n'
+                '  <url><loc>https://mainichi-miru.com/quiz/</loc><lastmod>2026-10-02</lastmod></url>\n'
+                '</urlset>', encoding='utf-8'
+            )
+            with patch.object(quiz, 'ROOT', root):
+                quiz.update_sitemap(['/quiz/', '/quiz/'], set())
+            self.assertEqual(dict(entries(target)), {
+                'https://mainichi-miru.com/quiz/example/other/': None,
+                'https://mainichi-miru.com/quiz/': '2026-10-02',
+            })
+            self.assertEqual(len(entries(target)), 2)
 
     def test_malformed_sitemap_is_not_replaced(self):
         with tempfile.TemporaryDirectory() as directory:
