@@ -1105,7 +1105,7 @@ def render_calendar(logs: list[dict]) -> str:
 
 def update_lounge_html(logs: list[dict]) -> None:
     html_text = LOUNGE_HTML_PATH.read_text(encoding="utf-8")
-    style = '<link rel="stylesheet" href="/styles/lounge-intro.css?v=20261109b" />'
+    style = '<link rel="stylesheet" href="/styles/lounge-intro.css?v=20261207a" />'
     if style not in html_text:
         html_text = html_text.replace('</head>', f'    {style}\n  </head>', 1)
     latest_start = html_text.index('      <section class="lounge-today lounge-log"')
