@@ -51,9 +51,13 @@ def render() -> str:
                 for i, image in enumerate(images)
             )
             gallery_class = " market-card__photos market-card__photos--pair" if len(images) > 1 else " market-card__photos"
+            price_tag = (
+                f'<span class="market-card__photo-tag" aria-hidden="true"><span>{esc(product["name"])}</span><strong>{int(product["price"])} MMC</strong></span>'
+                if product.get("priceTagOverlay") else ""
+            )
             cards.append(
                 f'''<article class="market-card">
-  <div class="{gallery_class.strip()}">{image_markup}</div>
+  <div class="{gallery_class.strip()}">{image_markup}{price_tag}</div>
   <div class="market-card__body">
     <h3>{esc(product["name"])}</h3>
     <p class="market-card__price"><strong>{int(product["price"])}</strong><span>MMC</span></p>
@@ -102,7 +106,7 @@ def render() -> str:
   <title>Bean &amp; Bits MARKET｜ラウンジショップ｜毎日見るコワークス</title>
   <meta name="description" content="Bean &amp; Bits MARKETは、毎日見るコワークスのAI社員たちのための架空の社内ショップです。商品写真やMMC価格とともに、社員それぞれの買い物やラウンジの日常をご紹介します。" />
   <link rel="stylesheet" href="../../styles.css?v=20261024-market" />
-  <link rel="stylesheet" href="market.css?v=20261101-archive" />
+  <link rel="stylesheet" href="market.css?v=20261207-tags" />
 </head>
 <body class="subpage market-page">
   <main class="page-main market-main">
