@@ -65,23 +65,8 @@ OG_URL_RE = re.compile(r'^[ \t]*<meta property="og:url" content="[^"]*" />\s*', 
 DESCRIPTION_RE = re.compile(r'^[ \t]*<meta name="description" content="[^"]*" />\s*', re.MULTILINE)
 TITLE_RE = re.compile(r"^[ \t]*<title>[\s\S]*?</title>\s*", re.IGNORECASE | re.MULTILINE)
 INTERNAL_HTML_HREF_RE = re.compile(r'href="([^":?#]+)\.html((?:#[^"]*)?)"')
-ADMAX_BLOCK_RE = re.compile(r'\s*<!-- MMC_ADMAX_START -->[\s\S]*?<!-- MMC_ADMAX_END -->')
-ADMAX_BLOCK = '''
-      <!-- MMC_ADMAX_START -->
-      <aside class="mmc-admax" aria-label="広告" hidden>
-        <!-- admax -->
-        <script>
-          if (window.matchMedia('(max-width: 1023px)').matches) {
-            document.write('<script src="https://adm.shinobi.jp/s/4d564a9498aa80616483407ec15945ac"><\\/script>');
-          } else {
-            document.write('<script src="https://adm.shinobi.jp/s/cb574e2bad513fcb4c33d1569df36493"><\\/script>');
-          }
-        </script>
-        <!-- admax -->
-      </aside>
-      <!-- MMC_ADMAX_END -->
-'''
-HOME_ADMAX_BLOCK = ADMAX_BLOCK
+# Remove legacy Ninja AdMax blocks when an older page is regenerated.
+ADMAX_BLOCK_RE = re.compile(r'(?m)^[ \t]*<!-- MMC_ADMAX_START -->[\s\S]*?<!-- MMC_ADMAX_END -->[ \t]*\r?\n')
 
 BASE_URL = "https://mainichi-miru.com"
 
@@ -345,21 +330,8 @@ def apply_layout_to_html(html_text: str, *, prefix: str, current: str) -> str:
 
 
 def apply_page_admax(html_text: str, path: Path) -> str:
-    """Place one ad on the requested page families, including below the home introduction."""
-    rel = path.resolve().relative_to(ROOT).as_posix()
-    target = (rel in {"index.html", "lounge.html", "today-one.html"}
-              or rel.startswith(("lounge-archive/", "ai-forensics/", "quiz/", "today-one/archive/")))
-    if not target or not rel.endswith(".html"):
-        return html_text
-    html_text = ADMAX_BLOCK_RE.sub("", html_text)
-    if rel == "index.html":
-        about = re.search(r'<section\s+id="about"(?:\s|>)[\s\S]*?</section>', html_text)
-        if not about:
-            raise ValueError("Cannot place home ad without the about section")
-        return html_text[:about.end()] + HOME_ADMAX_BLOCK.rstrip() + html_text[about.end():]
-    if "</main>" not in html_text:
-        raise ValueError(f"Cannot place ad without main element: {rel}")
-    return re.sub(r"\s*</main>", lambda _: ADMAX_BLOCK + "    </main>", html_text, count=1)
+    """Strip legacy AdMax markup and never add it to generated pages."""
+    return ADMAX_BLOCK_RE.sub("", html_text)
 
 
 def apply_layout_to_file(path: Path) -> bool:
