@@ -14,7 +14,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="../favicon.ico" />
     <link rel="stylesheet" href="../styles.css?v=20261016-logo" />
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Chromeで「危険なダウンロードがブロックされました」と出たら？ 警告別の確認方法", "description": "Chromeがダウンロードを警告したら、警告文と提供元を確かめ、確認できるまでファイルを開かないでください。警告の種類や確認方法は設定によって異なります。", "datePublished": "2026-12-08", "mainEntityOfPage": "https://mainichi-miru.com/ai-forensics/case-20261208-01", "inLanguage": "ja"}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Chromeで「危険なダウンロードがブロックされました」と出たら？ 警告別の確認方法", "description": "Chromeがダウンロードを警告したら、警告文と提供元を確かめ、確認できるまでファイルを開かないでください。警告の種類や確認方法は設定によって異なります。", "datePublished": "2026-12-08", "mainEntityOfPage": "https://mainichi-miru.com/ai-forensics/case-20261208-01", "inLanguage": "ja", "dateModified": "2026-12-08"}</script>
     <!-- GOOGLE_TAG_START -->
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-35Q8QP7V1W"></script>
@@ -75,7 +75,7 @@
               <span>セキュリティ・権限</span>
               <span>はじめて</span>
               <time datetime="2026-12-08">2026.12.08</time>
-
+              <span>更新 <time datetime="2026-12-08">2026.12.08</time></span>
             </div>
             <h1>Chromeで「危険なダウンロードがブロックされました」と出たら？ 警告別の確認方法</h1>
             <p>Chromeがダウンロードを警告したら、警告文と提供元を確かめ、確認できるまでファイルを開かないでください。警告の種類や確認方法は設定によって異なります。</p>
@@ -102,9 +102,9 @@
         <section class="forensics-article-section">
           <div class="forensics-step-label">Step 1</div>
           <h2>身近な事例を知る</h2>
-          <article class="scenario-card"><h3>必要なファイルを保存しようとしたら警告が出た</h3><p>Chromeがダウンロードを警告したら、警告文と提供元を確かめ、確認できるまでファイルを開かないでください。警告の種類や確認方法は設定によって異なります。</p></article>
+          <article class="scenario-card"><h3>必要なファイルを保存しようとしたら警告が出た</h3><p>例えば、仕事で必要と言われたZIPファイルを開こうとしたとき、Chromeにダウンロード警告が表示された場面です。警告の画面にある連絡先だけを頼らず、提供元と警告の種類を確かめます。</p></article>
 
-          <aside class="scenario-note"><strong>なぜ確認が必要？</strong><p>操作する前に対象や条件を確認することで、意図しない共有や危険な操作を避けやすくなります。</p></aside>
+          <aside class="scenario-note"><strong>なぜ確認が必要？</strong><p>警告はマルウェアの検出だけでなく、見慣れないファイルや安全でない通信などでも表示されます。何が警告されたかで確認すべき条件が変わります。</p></aside>
         </section>
 
         <section class="forensics-article-section forensics-question" data-forensics-question data-recommended="check">
@@ -142,7 +142,7 @@
             <strong>推奨される行動</strong>
 <ul><li>警告文を確認し、確認が終わるまでファイルを開かない</li></ul>
             <p>選んだカードの表示を見ながら、今回はどの行動が安心につながるか確認できます。</p>
-            <p>Chromeがダウンロードを警告したら、警告文と提供元を確かめ、確認できるまでファイルを開かないでください。警告の種類や確認方法は設定によって異なります。</p>
+            <p>まず警告を無視してファイルを開かず、表示された種類と提供元を確認します。仕事のファイルなら管理者にも相談し、追加スキャンを行う場合は送信対象を先に確認します。</p>
           </div>
         </section>
 
@@ -159,6 +159,11 @@
               <span>優先して確認</span>
               <h3>危険・要注意・未確認は異なる</h3>
               <p>Googleはマルウェアなどによる「危険」、見慣れないファイルなどの「要注意」、セーフ ブラウジングがオフの際の「未確認」などを区別しています。警告だけで原因を断定しません。</p>
+            </article>
+            <article class="inspection-card priority-high">
+              <span>優先して確認</span>
+              <h3>「安全でない」通信の場合</h3>
+              <p>ダウンロード元のページがHTTPSでも、ファイル自体の配信が安全でない場合があります。公式サイトからの配布か確かめ、不明なリンクを使わず管理者に相談します。</p>
             </article>
             <article class="inspection-card priority-high">
               <span>優先して確認</span>
@@ -181,7 +186,7 @@
         <section class="forensics-article-section verdict-section">
           <div class="forensics-step-label">Step 4</div>
           <h2>現時点での見立て</h2>
-          <div class="verdict-card"><span>確度は高め</span><strong>Chromeがダウンロードをブロックした場合、警告を無視して保存・実行せず、表示内容とファイルの提供元を確認します。</strong><p>Chromeがダウンロードを警告したら、警告文と提供元を確かめ、確認できるまでファイルを開かないでください。警告の種類や確認方法は設定によって異なります。</p></div>
+          <div class="verdict-card"><span>確度は高め</span><strong>警告の種類と提供元を確認し、判断できるまで開かない</strong><p>「危険」「要注意」「未確認」「安全でない」は同じ意味ではありません。検出なしも安全の保証ではなく、追加スキャンでは送信される情報にも注意します。</p></div>
         </section>
 
         <section class="forensics-article-section action-section">
@@ -203,9 +208,9 @@
         <section class="forensics-article-section positive-use-section">
           <div class="forensics-step-label">Step 6</div>
           <h2>AIの前向きな活用</h2>
-          <h3>確認してから次の行動を選ぶ</h3>
-          <p>公式の案内と現在の設定を確認し、仕事や学校のデータに関わる場合は組織のルールに従います。</p>
-          <ul class="positive-example-list"><li>警告文を確認し、確認が終わるまでファイルを開かない</li><li>提供元を既知の連絡先や公式サイトから確かめる</li><li>組織のファイルは管理者に相談する</li></ul>
+          <h3>AIに相談する場合の伝え方</h3>
+          <p>警告の分類や次の確認先を整理する質問はできますが、AIの回答だけでファイルの安全性は判定できません。ファイル本体やパスワード、個人情報は入力せず、公式情報と照らし合わせます。</p>
+          <ul class="positive-example-list"><li>警告の種類を個人情報を除いて説明し、確認する項目を尋ねる</li><li>回答をChromeの公式ヘルプと照合する</li><li>組織のファイルは管理者に相談する</li></ul>
         </section>
 
         <section class="makoto-comment-section">

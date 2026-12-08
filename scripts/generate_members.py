@@ -587,6 +587,7 @@ def render_main(
           <h1 id="member-name">{esc(display_name)}</h1>
           <p class="member-roman">{esc(meta['roman'])}</p>
           <p class="member-lead">{esc(meta['lead'])}</p>
+          <a class="profile-first-conversation" href="#profile-conversation-history">この社員らしさが分かる会話を読む ↓</a>
           <ul class="pill-list">
 {tags}
           </ul>
