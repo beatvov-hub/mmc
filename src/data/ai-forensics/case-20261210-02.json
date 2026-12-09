@@ -1,0 +1,136 @@
+{
+  "id": "case-20261210-02",
+  "publishedAt": "2026-12-10",
+  "title": "iPhoneで保存したパスワード・パスキーが見つからないときの確認場所",
+  "shortTitle": "iPhoneのパスワードとパスキーの探し方",
+  "category": "security",
+  "difficulty": "beginner",
+  "targetAudience": [
+    "iPhoneに保存したログイン情報の確認場所が分からない人"
+  ],
+  "summary": "iOS 18以降は「パスワード」アプリ、iOS 17以前は「設定」の「パスワード」で、保存したパスワードやパスキーを確認できます。サイト名や共有グループも確認しましょう。",
+  "scenario": {
+    "headline": "以前iPhoneに保存したログイン情報が見つからない",
+    "description": "iOS 18以降は「パスワード」アプリ、iOS 17以前は「設定」の「パスワード」で、保存したパスワードやパスキーを確認できます。サイト名や共有グループも確認しましょう。",
+    "whyItMatters": "状態や対象を確かめると、必要な操作を安全に選びやすくなります。"
+  },
+  "question": {
+    "text": "まずどこを確認しますか？",
+    "choices": [
+      {
+        "id": "check",
+        "label": "iOSのバージョンに合うパスワードの保存場所を開く",
+        "description": "現在の状態を確かめることから始めます。"
+      },
+      {
+        "id": "wrong",
+        "label": "見つからないので、既存のパスキーをすべて削除する",
+        "description": "意図しない共有やログイン手段の喪失につながるおそれがあります。"
+      },
+      {
+        "id": "wrong2",
+        "label": "サポートを名乗る人にパスワードや確認コードを伝える",
+        "description": "認証情報は本人が正規の画面で扱います。"
+      }
+    ],
+    "recommendedAnswers": [
+      "check"
+    ],
+    "explanation": "iOS 18以降は「パスワード」アプリ、iOS 17以前は「設定」の「パスワード」で、保存したパスワードやパスキーを確認できます。サイト名や共有グループも確認しましょう。"
+  },
+  "inspectionPoints": [
+    {
+      "title": "iOS 18以降",
+      "description": "「パスワード」アプリを開き、Face ID、Touch IDまたはデバイスのパスコードでロックを解除します。カテゴリや共有グループを選び、該当するWebサイトやアプリを探します。",
+      "priority": "high"
+    },
+    {
+      "title": "iOS 17以前",
+      "description": "「設定」→「パスワード」を開き、本人確認の後にWebサイトやアプリを選びます。OSのバージョンで確認場所が異なります。",
+      "priority": "high"
+    },
+    {
+      "title": "名前と保存先を確認",
+      "description": "利用するサイト名やアプリ名を確認し、共有グループに移した項目でないかも調べます。Appleは、共有グループに移した項目が別のデバイスで見つからない場合、iOS 17以降か確認するよう案内しています。",
+      "priority": "high"
+    },
+    {
+      "title": "パスキーを削除する前に",
+      "description": "見つからないからといって、既存のパスキーをまとめて削除しないでください。サービス側の認証方法や別のログイン手段を確認してから操作しましょう。",
+      "priority": "medium"
+    },
+    {
+      "title": "復旧と相談",
+      "description": "ログインできない場合は、各サービスの公式のアカウント復旧手順を確認します。仕事や学校のアカウントは管理者へ相談し、パスワードや確認コードを他人に渡さないでください。",
+      "priority": "medium"
+    }
+  ],
+  "verificationLevel": 3,
+  "verificationLabel": "公式資料と確認手順を確認",
+  "verificationMessage": "利用環境と公式の案内を確認し、必要な操作を選びましょう。",
+  "verdict": {
+    "label": "iOSのバージョンに合うパスワードの保存場所を開く",
+    "description": "iOS 18以降は「パスワード」アプリ、iOS 17以前は「設定」の「パスワード」で、保存したパスワードやパスキーを確認できます。サイト名や共有グループも確認しましょう。",
+    "confidence": "high"
+  },
+  "safeActions": [
+    {
+      "action": "iOSに合った「パスワード」の画面を開く",
+      "reason": "保存された項目を確認できます。"
+    },
+    {
+      "action": "サイト名と共有グループを確認する",
+      "reason": "探している情報の保存先を切り分けられます。"
+    },
+    {
+      "action": "ログインできない場合は各サービスの公式復旧方法を確認する",
+      "reason": "サービスごとに異なる復旧手順を確認できます。"
+    }
+  ],
+  "avoidActions": [
+    {
+      "action": "確認せずに既存のパスキーをまとめて削除する",
+      "reason": "ログイン手段を失う可能性があります。"
+    },
+    {
+      "action": "パスワードや確認コードを他人へ伝える",
+      "reason": "アカウントを不正に使われるおそれがあります。"
+    }
+  ],
+  "positiveUse": {
+    "title": "必要な情報を確認して使う",
+    "description": "使っている環境と共有範囲を確認してから、次の操作を選びましょう。",
+    "examples": [
+      "iOSに合った「パスワード」の画面を開く",
+      "サイト名と共有グループを確認する",
+      "ログインできない場合は各サービスの公式復旧方法を確認する"
+    ]
+  },
+  "makotoComment": "見つからなくても、慌てて削除する前に、OSに合った場所と共有グループを確認しましょう。",
+  "oneLineLesson": "iOSのバージョンに合った場所と、保存先のグループを確認する。",
+  "tags": [
+    "iPhone",
+    "パスワード",
+    "パスキー",
+    "iOS",
+    "アカウント"
+  ],
+  "sources": [
+    {
+      "title": "iPhoneで保存済みのパスワードやパスキーを調べる",
+      "publisher": "Apple サポート",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://support.apple.com/ja-jp/104955"
+    }
+  ],
+  "visualSuggestion": {
+    "mainVisual": "確認する対象と操作を順番に示す図",
+    "cardIcon": "shield",
+    "accentTone": "calm"
+  },
+  "relatedArticleIds": [
+    "case-20261030-02",
+    "case-20261119-01"
+  ]
+}
