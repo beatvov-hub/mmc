@@ -1,0 +1,144 @@
+{
+  "id": "case-20261211-01",
+  "publishedAt": "2026-12-11",
+  "title": "ChatGPTのチャットを消したのにファイルが残る？ ライブラリと削除時の確認",
+  "shortTitle": "ChatGPTのチャットと保存ファイル",
+  "category": "work-use",
+  "difficulty": "beginner",
+  "targetAudience": [
+    "ChatGPTにアップロードしたファイルの保存先を確認したい人",
+    "会話を整理する前にファイルが残るか知りたい人"
+  ],
+  "summary": "ChatGPTのチャットと、ライブラリやChatGPT Spaceに保存されたファイルは、別々に管理される場合があります。チャットの削除画面に表示される選択肢と、保存済みファイルを確認しましょう。",
+  "scenario": {
+    "headline": "会話を消せば、アップロードした資料も消えるのだろうか",
+    "description": "ChatGPTのチャットと、ライブラリやChatGPT Spaceに保存されたファイルは、別々に管理される場合があります。チャットの削除画面に表示される選択肢と、保存済みファイルを確認しましょう。",
+    "whyItMatters": "保存先と操作の影響を確かめると、意図しない削除や情報の見落としを避けやすくなります。"
+  },
+  "question": {
+    "text": "チャットの削除前に何を確認しますか？",
+    "choices": [
+      {
+        "id": "check",
+        "label": "削除画面のファイルに関する選択肢と保存先を確認する",
+        "description": "保存先と操作の影響を確認できます。"
+      },
+      {
+        "id": "wrong",
+        "label": "チャットを消せば保存済みファイルも必ず消えると考える",
+        "description": "実際の保存状態は別に確認する必要があります。"
+      },
+      {
+        "id": "wrong2",
+        "label": "内容を確認せず、ライブラリのファイルをまとめて削除する",
+        "description": "操作の対象を確認してから選びましょう。"
+      }
+    ],
+    "recommendedAnswers": [
+      "check"
+    ],
+    "explanation": "ChatGPTのチャットと、ライブラリやChatGPT Spaceに保存されたファイルは、別々に管理される場合があります。チャットの削除画面に表示される選択肢と、保存済みファイルを確認しましょう。"
+  },
+  "inspectionPoints": [
+    {
+      "title": "会話とファイルは別の保存先がある",
+      "description": "OpenAIは、ChatGPTにアップロード・作成したファイルを、会話とは別にライブラリやChatGPT Spaceに保存できると案内しています。利用できる保存先や画面はアカウントやワークスペースによって異なります。",
+      "priority": "high"
+    },
+    {
+      "title": "チャット削除画面の選択肢",
+      "description": "チャットを削除する際、そのチャットでアップロードまたは作成したファイルも削除する項目が表示されることがあります。オンの場合、対象ファイルはゴミ箱に移動します。オフまたは項目が表示されない場合、ライブラリやSpaceに個別に保存されたファイルは残ります。",
+      "priority": "high"
+    },
+    {
+      "title": "保存済みファイルを確認",
+      "description": "削除前に、ライブラリまたはChatGPT Spaceでファイル名や内容を確認し、残したいものを必要に応じて保存します。保存済みコピーも削除したい場合は、該当する保存先で対象を確認して削除します。",
+      "priority": "high"
+    },
+    {
+      "title": "共有・外部ファイルへの影響",
+      "description": "ライブラリからファイルを削除すると、それを使用しているプロジェクトからも削除される場合があります。接続先のGoogleドライブの元ファイルはライブラリから削除できず、ドライブ側で管理します。共有資料は関係者や管理者に確認しましょう。",
+      "priority": "medium"
+    },
+    {
+      "title": "アーカイブと保持期間",
+      "description": "アーカイブはチャットを非表示にする操作で、削除ではありません。削除後のゴミ箱や保持期間は種類や組織の方針で異なります。OpenAIは、削除したチャットやファイルを原則30日以内にシステムから削除予定とし、匿名化済み、法的義務や安全上の例外を示しています。",
+      "priority": "medium"
+    }
+  ],
+  "verificationLevel": 3,
+  "verificationLabel": "公式資料と確認手順を確認",
+  "verificationMessage": "利用環境と公式の案内を確認し、必要な操作を選びましょう。",
+  "verdict": {
+    "label": "削除画面のファイルに関する選択肢と保存先を確認する",
+    "description": "ChatGPTのチャットと、ライブラリやChatGPT Spaceに保存されたファイルは、別々に管理される場合があります。チャットの削除画面に表示される選択肢と、保存済みファイルを確認しましょう。",
+    "confidence": "high"
+  },
+  "safeActions": [
+    {
+      "action": "チャットの削除画面でファイルに関する選択肢を確認する",
+      "reason": "選択によって対象ファイルの扱いが変わる場合があります。"
+    },
+    {
+      "action": "ライブラリやChatGPT Spaceで保存済みコピーを確認する",
+      "reason": "会話とは別に残るファイルを確認できます。"
+    },
+    {
+      "action": "共有ファイルの削除前に利用者や管理者へ相談する",
+      "reason": "プロジェクトや組織の保持方針への影響を確認できます。"
+    }
+  ],
+  "avoidActions": [
+    {
+      "action": "チャットを消せば保存済みファイルも必ず消えると考える",
+      "reason": "保存先や削除画面での選択によって扱いが異なります。"
+    },
+    {
+      "action": "必要なファイルを確認せず一括削除する",
+      "reason": "プロジェクトへの影響や復元できない場合があります。"
+    }
+  ],
+  "positiveUse": {
+    "title": "必要な情報を整理して使う",
+    "description": "保存先と操作の影響を確認し、自分に必要な情報を管理しましょう。",
+    "examples": [
+      "チャットの削除画面でファイルに関する選択肢を確認する",
+      "ライブラリやChatGPT Spaceで保存済みコピーを確認する",
+      "共有ファイルの削除前に利用者や管理者へ相談する"
+    ]
+  },
+  "makotoComment": "会話の削除と保存済みファイルの管理は分けて確認しましょう。残したい資料があるときは、削除前の確認が大切です。",
+  "oneLineLesson": "チャットの削除画面と、ファイルの保存先をそれぞれ確認する。",
+  "tags": [
+    "ChatGPT",
+    "ライブラリ",
+    "ファイル",
+    "チャット削除",
+    "データ管理"
+  ],
+  "sources": [
+    {
+      "title": "ChatGPT でのチャットとファイルの保持",
+      "publisher": "OpenAI Help Center",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://help.openai.com/ja-jp/articles/8983778-chat-and-file-retention-in-chatgpt"
+    },
+    {
+      "title": "ChatGPT のライブラリでファイルを管理する方法",
+      "publisher": "OpenAI Help Center",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://help.openai.com/ja-jp/articles/20001052-using-library-to-manage-files-in-chatgpt"
+    }
+  ],
+  "visualSuggestion": {
+    "mainVisual": "保存先と削除前の確認を順番に示す図",
+    "cardIcon": "shield",
+    "accentTone": "calm"
+  },
+  "relatedArticleIds": [
+    "case-20260905-03",
+    "case-20261027-01"
+  ]
+}

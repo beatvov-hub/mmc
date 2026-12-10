@@ -1,0 +1,145 @@
+{
+  "id": "case-20261211-02",
+  "publishedAt": "2026-12-11",
+  "title": "ChatGPTの会話を削除してもメモリは残る？ 保存済みメモリを確認する方法",
+  "shortTitle": "ChatGPTの会話とメモリの違い",
+  "category": "media-literacy",
+  "difficulty": "beginner",
+  "targetAudience": [
+    "ChatGPTが過去の好みを覚えている理由を確認したい人",
+    "不要な記憶を整理したい人"
+  ],
+  "summary": "ChatGPTの保存済みメモリは会話と別に保存されるため、元の会話を削除しても自動では消えません。設定で保存済みメモリを確認し、会話の履歴とは分けて管理しましょう。",
+  "scenario": {
+    "headline": "過去の会話を削除したのに、以前伝えた好みが回答に出てくる",
+    "description": "ChatGPTの保存済みメモリは会話と別に保存されるため、元の会話を削除しても自動では消えません。設定で保存済みメモリを確認し、会話の履歴とは分けて管理しましょう。",
+    "whyItMatters": "保存先と操作の影響を確かめると、意図しない削除や情報の見落としを避けやすくなります。"
+  },
+  "question": {
+    "text": "特定の情報を整理するには？",
+    "choices": [
+      {
+        "id": "check",
+        "label": "保存済みメモリと、その情報を含む会話をそれぞれ確認する",
+        "description": "保存先と操作の影響を確認できます。"
+      },
+      {
+        "id": "wrong",
+        "label": "チャットを削除すれば保存済みメモリも必ず消えると思う",
+        "description": "実際の保存状態は別に確認する必要があります。"
+      },
+      {
+        "id": "wrong2",
+        "label": "メモリをオフにすれば過去の会話も自動で削除されると思う",
+        "description": "操作の対象を確認してから選びましょう。"
+      }
+    ],
+    "recommendedAnswers": [
+      "check"
+    ],
+    "explanation": "ChatGPTの保存済みメモリは会話と別に保存されるため、元の会話を削除しても自動では消えません。設定で保存済みメモリを確認し、会話の履歴とは分けて管理しましょう。"
+  },
+  "inspectionPoints": [
+    {
+      "title": "会話と保存済みメモリは別",
+      "description": "OpenAIは、保存済みメモリはチャット履歴と別に保存され、元の会話を削除しても自動では削除されないと説明しています。",
+      "priority": "high"
+    },
+    {
+      "title": "設定で記憶を確認",
+      "description": "ChatGPTの「設定」→「パーソナライズ」→「メモリ」を開き、利用可能な保存済みメモリの管理画面で内容を確認します。名称や利用できる機能はプラン、地域、端末、ワークスペースによって異なります。",
+      "priority": "high"
+    },
+    {
+      "title": "不要なメモリを削除",
+      "description": "保存済みメモリを個別に削除するか、ChatGPTに忘れるよう依頼できます。削除したメモリは今後のパーソナライズに使われなくなりますが、過去の会話内の同じ情報は別途残ります。",
+      "priority": "high"
+    },
+    {
+      "title": "元の会話も確認",
+      "description": "過去の会話内の記載も整理したい場合は、対象の会話を確認して削除します。削除したチャットは復元できないため、必要な内容やファイルを先に確認しましょう。アーカイブは削除ではありません。",
+      "priority": "medium"
+    },
+    {
+      "title": "オフと削除の違い",
+      "description": "メモリをオフにしても過去のチャットは削除されません。「チャット履歴を参照する」をオフにしても保存済みメモリは削除されないとOpenAIは案内しています。職場や学校のワークスペースでは管理者の設定と保持方針も確認します。",
+      "priority": "medium"
+    }
+  ],
+  "verificationLevel": 3,
+  "verificationLabel": "公式資料と確認手順を確認",
+  "verificationMessage": "利用環境と公式の案内を確認し、必要な操作を選びましょう。",
+  "verdict": {
+    "label": "保存済みメモリと、その情報を含む会話をそれぞれ確認する",
+    "description": "ChatGPTの保存済みメモリは会話と別に保存されるため、元の会話を削除しても自動では消えません。設定で保存済みメモリを確認し、会話の履歴とは分けて管理しましょう。",
+    "confidence": "high"
+  },
+  "safeActions": [
+    {
+      "action": "設定のパーソナライズから保存済みメモリを確認する",
+      "reason": "必要な情報と不要な情報を区別できます。"
+    },
+    {
+      "action": "不要な保存済みメモリを個別に削除する",
+      "reason": "今後のパーソナライズへの利用を止められます。"
+    },
+    {
+      "action": "必要なら元の会話も確認して整理する",
+      "reason": "メモリと会話に残る情報を別々に管理できます。"
+    }
+  ],
+  "avoidActions": [
+    {
+      "action": "会話を消しただけで保存済みメモリも消えたと決めつける",
+      "reason": "保存済みメモリは会話と別に保存されています。"
+    },
+    {
+      "action": "必要な内容を確認せず会話を一括削除する",
+      "reason": "削除した会話は復元できません。"
+    }
+  ],
+  "positiveUse": {
+    "title": "必要な情報を整理して使う",
+    "description": "保存先と操作の影響を確認し、自分に必要な情報を管理しましょう。",
+    "examples": [
+      "設定のパーソナライズから保存済みメモリを確認する",
+      "不要な保存済みメモリを個別に削除する",
+      "必要なら元の会話も確認して整理する"
+    ]
+  },
+  "makotoComment": "会話とメモリは別々に扱われます。何を残し、何を整理したいかを決めてから、順番に確認しましょう。",
+  "oneLineLesson": "保存済みメモリと会話履歴は、それぞれ確認して管理する。",
+  "tags": [
+    "ChatGPT",
+    "メモリ",
+    "会話履歴",
+    "プライバシー",
+    "個人設定"
+  ],
+  "sources": [
+    {
+      "title": "ChatGPT のメモリ",
+      "publisher": "OpenAI Help Center",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://help.openai.com/ja-jp/articles/8590148-memory-in-chatgpt"
+    },
+    {
+      "title": "ChatGPT でのチャットの削除とアーカイブ",
+      "publisher": "OpenAI Help Center",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://help.openai.com/ja-jp/articles/8809935-deleting-and-archiving-chats-in-chatgpt"
+    }
+  ],
+  "visualSuggestion": {
+    "mainVisual": "保存先と削除前の確認を順番に示す図",
+    "cardIcon": "shield",
+    "accentTone": "calm"
+  },
+  "relatedArticleIds": [
+    "case-20261027-01",
+    "case-20260912-02",
+    "case-20261211-01"
+  ]
+}
