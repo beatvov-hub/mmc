@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-12",
   "entries": [
     {
       "date": "2026-08-28",
@@ -5054,6 +5054,56 @@
         {
           "label": "WinMerge公式ソース案内：オープンソースとGPL",
           "url": "https://winmerge.org/source-code/?lang=en"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "slug": "dependabot-review-npm-updates-weekly-pr",
+      "useCategory": "開発・テスト",
+      "name": "Dependabot",
+      "category": "GitHub標準機能 / GitHub Freeで利用可",
+      "officialUrl": "https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/configure-version-updates",
+      "summary": "GitHubのDependabotは、依存パッケージの新しい版を調べ、更新内容を確認できるPull Requestとして知らせる機能です。",
+      "whyToday": "不具合の警告がない依存パッケージも、更新が止まると次の作業で差分が大きくなりがちです。Dependabotなら、選んだ更新間隔で変更案をPRに分けて出せるため、まとめて更新する日を決めやすくなります。",
+      "useFor": "例えば、npmを使うGitHubリポジトリで依存パッケージの更新を追う想定です。リポジトリの既定ブランチに「.github/dependabot.yml」を置き、対象をnpm、場所を「/」、確認間隔を週次に設定します。Dependabotはpackage.jsonなどを確認し、新しい版があれば差分付きPull Requestを作成します。PRの説明と差分を読み、プロジェクトのテストを実行してから、人が取り込みます。最初はnpmだけに絞り、届いた更新案とテスト結果を無理なく確認できるかを見ます。",
+      "recommendedFor": {
+        "employeeId": "MMC-008",
+        "reason": "開発推進部長のアキトに、検証用リポジトリ1つでnpmの週次更新設定を組み、PRの差分とテスト結果を確認する運用メモを作ってもらいたいです。"
+      },
+      "keiComment": "自動で取り込むのではなく、更新の候補をPRとして並べるところが導入しやすい点です。まずnpmだけ・週1回から始め、PRが増えすぎないかを見て対象を広げるのがよさそうです。",
+      "verifiedAt": "2026-12-12",
+      "status": "published",
+      "pricing": "GitHub FreeにはDependabotのsecurity updatesとversion updatesが含まれます。期間限定の無料体験ではなく、Freeプランで利用できる機能です。",
+      "conditions": "GitHub上のリポジトリと書き込み権限が必要です。更新先はPRなので、テストや変更内容を確認してから取り込みます。非公開レジストリの依存を使う場合は、別途アクセス設定が必要になることがあります。",
+      "license": "GitHubのホスト型サービス機能（Dependabot単体を導入するOSSライセンスではありません）",
+      "notes": "2026-12-12にGitHub公式ドキュメントと料金ページを確認しました。想定例であり、実機検証やMMCでの導入・利用実績を示すものではありません。DependabotはGitHubの依存関係更新機能で、Agent SkillやMCPではありません。",
+      "archiveTitle": "Dependabotでnpmの更新PRを定期的に作れる？",
+      "archiveDescription": "npmの依存パッケージ更新を見落としがちな開発者向けに、GitHub Dependabotで週次の更新PRを作る設定と、差分・テストを確認して取り込む流れを紹介します。",
+      "forWho": "GitHubでWebアプリを保守し、依存パッケージの更新確認を定期作業にしたい開発担当者向けです。",
+      "cautions": "Dependabotは更新候補をPull Requestにする機能で、互換性やテスト成功を保証しません。PRの変更内容とリリース情報を確認し、プロジェクトのテストを通してから取り込んでください。",
+      "faq": [
+        {
+          "question": "Dependabotが作った更新PRは、自動で取り込まれますか？",
+          "answer": "いいえ。Dependabotは更新案をPull Requestとして作成します。変更内容やリリース情報を確認し、テストを実行したうえで、担当者が取り込みます。"
+        },
+        {
+          "question": "npmの更新確認を始めるには何を設定しますか？",
+          "answer": "既定ブランチの「.github/dependabot.yml」に、設定バージョン、package-ecosystem（npm）、対象ディレクトリ、schedule.interval（weeklyなど）を記載します。"
+        }
+      ],
+      "officialSources": [
+        {
+          "label": "GitHub Docs：Dependabot version updates の設定手順",
+          "url": "https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/configure-version-updates"
+        },
+        {
+          "label": "GitHub Docs：dependabot.yml の役割と必須設定",
+          "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/about-the-dependabot-yml-file"
+        },
+        {
+          "label": "GitHub公式料金ページ：FreeプランのDependabot",
+          "url": "https://github.com/pricing"
         }
       ]
     }
