@@ -1,5 +1,6 @@
 import { OFFICE_CONFIG } from "./office-config.mjs";
 import { movePlayer, roomAt } from "./office-tour-core.mjs";
+import { addOfficeCeiling, createInteriorMaterials, mapPlasterUV } from "./office-interior.mjs";
 import { createOfficeModelLoader } from "./office-models.mjs";
 
 const $ = (selector) => document.querySelector(selector);
@@ -355,8 +356,7 @@ function createWorld(THREE) {
   const colliders = [];
   const hotspots = [];
   const mats = {
-    floor: new THREE.MeshStandardMaterial({ color: 0xa97b52, roughness: 0.84 }),
-    wall: new THREE.MeshStandardMaterial({ color: 0xe6d9c6, roughness: 0.94 }),
+    ...createInteriorMaterials(THREE, renderer, OFFICE_CONFIG.bounds),
     trim: new THREE.MeshStandardMaterial({ color: 0x654730, roughness: 0.76 }),
     wood: new THREE.MeshStandardMaterial({ color: 0x815738, roughness: 0.78 }),
     woodLight: new THREE.MeshStandardMaterial({ color: 0xb18a61, roughness: 0.82 }),
@@ -367,9 +367,9 @@ function createWorld(THREE) {
     monitor: new THREE.MeshStandardMaterial({ color: 0x26332f, roughness: 0.38, metalness: 0.12 }),
   };
 
-  const ambient = new THREE.HemisphereLight(0xfff3dd, 0x6f5d46, 2.0);
+  const ambient = new THREE.HemisphereLight(0xfff5e6, 0x746b5e, 1.85);
   scene.add(ambient);
-  const keyLight = new THREE.DirectionalLight(0xffe8c8, 2.6);
+  const keyLight = new THREE.DirectionalLight(0xffebd4, 2.35);
   keyLight.position.set(-10, 16, 12);
   keyLight.castShadow = true;
   keyLight.shadow.mapSize.set(1024, 1024);
@@ -378,9 +378,16 @@ function createWorld(THREE) {
   keyLight.shadow.camera.top = 24;
   keyLight.shadow.camera.bottom = -30;
   scene.add(keyLight);
-  for (const [x, z] of [[-8, 8], [8, 8], [-8, -6], [8, -6], [-4, -17], [4, -17]]) {
-    const light = new THREE.PointLight(0xffd7a0, 31, 13, 2);
-    light.position.set(x, 2.75, z);
+  const lightHeight = OFFICE_CONFIG.wallHeight - 0.25;
+  const roomLights = [
+    [0, lightHeight, 17.1, 20], [0, lightHeight, 3.7, 13],
+    [-8.5, lightHeight, 7.2, 25], [8.5, lightHeight, 7.2, 25],
+    [-8, lightHeight, -5.1, 25], [8, lightHeight, -5.1, 25],
+    [0, 2.39, -15, 29], [-9.2, 2.39, -20.9, 28],
+  ];
+  for (const [x, y, z, intensity] of roomLights) {
+    const light = new THREE.PointLight(0xffdfb5, intensity, 12, 2);
+    light.position.set(x, y, z);
     scene.add(light);
   }
 
@@ -401,16 +408,21 @@ function createWorld(THREE) {
     return mesh;
   }
   function addWallRect(rect) {
-    addBox(rect.x, OFFICE_CONFIG.wallHeight / 2, rect.z, rect.width, OFFICE_CONFIG.wallHeight, rect.depth, mats.wall, { collidable: false });
+    const centerY = OFFICE_CONFIG.wallHeight / 2;
+    const wall = addBox(rect.x, centerY, rect.z, rect.width, OFFICE_CONFIG.wallHeight, rect.depth, mats.wall);
+    mapPlasterUV(wall.geometry, rect.x, centerY, rect.z);
     addBox(rect.x, OFFICE_CONFIG.wallHeight - 0.08, rect.z, rect.width + 0.04, 0.16, rect.depth + 0.04, mats.trim);
+    addBox(rect.x, 0.05, rect.z, rect.width + 0.035, 0.10, rect.depth + 0.035, mats.trim, { castShadow: false });
   }
 
   // Base slab and rooms, with uncluttered central navigation.
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(29, 43.5), mats.floor);
+  const { minX, maxX, minZ, maxZ } = OFFICE_CONFIG.bounds;
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(maxX - minX, maxZ - minZ), mats.floor);
   floor.rotation.x = -Math.PI / 2;
-  floor.position.set(0, 0, -1.75);
+  floor.position.set((minX + maxX) / 2, 0, (minZ + maxZ) / 2);
   floor.receiveShadow = true;
   scene.add(floor);
+  addOfficeCeiling(THREE, scene, OFFICE_CONFIG, mats.ceiling);
   const meetingRugA = addBox(-8, 0.02, -6, 8.7, 0.04, 7.2, new THREE.MeshStandardMaterial({ color: 0xbda783, roughness: 1 }), { castShadow: false });
   const meetingRugB = addBox(8, 0.02, -6, 8.7, 0.04, 7.2, new THREE.MeshStandardMaterial({ color: 0xbda783, roughness: 1 }), { castShadow: false });
   void meetingRugA; void meetingRugB;
