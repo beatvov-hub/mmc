@@ -2,6 +2,7 @@ import { OFFICE_CONFIG } from "./office-config.mjs";
 import { movePlayer, roomAt } from "./office-tour-core.mjs";
 import { addOfficeCeiling, createInteriorMaterials, mapPlasterUV } from "./office-interior.mjs";
 import { createOfficeModelLoader } from "./office-models.mjs";
+import { addDecorativePlants } from "./office-plants.mjs";
 
 const $ = (selector) => document.querySelector(selector);
 const byId = (id) => document.getElementById(id);
@@ -439,6 +440,7 @@ function createWorld(THREE) {
   addMeetingRoom("meeting-b");
   addLounge();
   addPlants();
+  addDecorativePlants(THREE, scene, OFFICE_CONFIG.decorativePlants, colliders);
   for (const room of OFFICE_CONFIG.rooms) {
     for (const point of room.points ?? []) {
       const sprite = createHotspotSprite(THREE, point.label);
@@ -615,7 +617,8 @@ function createWorld(THREE) {
       addChair(x + i * 0.95, z - 1.35, "office-chair", 0);
       addChair(x + i * 0.95, z + 1.35, "office-chair", Math.PI);
     }
-    addBox(roomId === "meeting-a" ? -13.15 : 13.15, 1.83, z - 3.2, 0.12, 1.25, 3.3, mats.whiteboard, { collidable: true });
+    // Keep the whiteboard short of the shared wall so its edge stays inside the meeting room.
+    addBox(roomId === "meeting-a" ? -13.15 : 13.15, 1.83, z - 1.55, 0.12, 1.25, 2.1, mats.whiteboard, { collidable: true });
     if (roomId === "meeting-a") {
       models.add("meeting-display", [-13.15, 1.32, -4.25], [1.54, 0.88, 0.08], Math.PI / 2, () => {
         addBox(-13.15, 1.76, -4.25, 0.08, 0.88, 1.54, mats.monitor);
@@ -639,7 +642,6 @@ function createWorld(THREE) {
     addPlant(-4.5, -21.2, 1.35);
     addPechiBed(fixtures.pechi.x, fixtures.pechi.z);
     addMarketShelf(OFFICE_CONFIG.fixtures.market.shelf.x, OFFICE_CONFIG.fixtures.market.shelf.z);
-    addLoungePhoto(fixtures.photo.x, fixtures.photo.z);
     addWindowBand(0, -23.32, 12, true);
   }
   function addSofa(x, y, z, width, depth) {
@@ -730,17 +732,6 @@ function createWorld(THREE) {
   }
   function addPlants() {
     for (const [x, z] of [[-12.4, 12.2], [12.4, 12.2], [-12.4, -3.6], [12.4, -3.6], [-12.4, -19], [5.6, -22]]) addPlant(x, z, 1.25);
-  }
-  function addLoungePhoto(x, z) {
-    addBox(x, 1.55, z, 3.8, 2.45, 0.16, mats.trim);
-    const textureLoader = new THREE.TextureLoader();
-    textureLoader.load("../image/lounge/lounge-evening001.jpg", (texture) => {
-      texture.colorSpace = THREE.SRGBColorSpace;
-      texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
-      const image = new THREE.Mesh(new THREE.PlaneGeometry(3.55, 2.15), new THREE.MeshBasicMaterial({ map: texture, side: THREE.DoubleSide }));
-      image.position.set(x, 1.58, z + 0.09);
-      scene.add(image);
-    });
   }
   function createHotspotSprite(_THREE, label) {
     const canvas = document.createElement("canvas");
