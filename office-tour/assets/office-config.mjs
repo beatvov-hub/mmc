@@ -100,7 +100,14 @@ export const OFFICE_CONFIG = {
     planning: { desks: [{ x: 7.3, z: 10 }, { x: 11, z: 10 }, { x: 7.3, z: 3.2 }, { x: 11, z: 3.2 }], board: { x: 13.2, z: 7 } },
     "meeting-a": { table: { x: -8, z: -5.1 } },
     "meeting-b": { table: { x: 8, z: -5.1 } },
-    lounge: { table: { x: 0, z: -15 }, sofa: { x: 7.8, z: -11.6 }, counter: { x: -9.2, z: -21.5 }, pechi: { x: 6, z: -15 } },
+    lounge: {
+      tables: [
+        { x: 0, z: -15, width: 4.3, depth: 1.8, seatOffsets: [-2.5, -1.1, 1.1, 2.5] },
+        { x: -8.7, z: -14.2, width: 2.25, depth: 1.15, seatOffsets: [0] },
+        { x: 5.9, z: -20.35, width: 2.2, depth: 1.15, seatOffsets: [0], seatAtEnds: true },
+      ],
+      sofa: { x: 7.8, z: -11.6 }, counter: { x: -9.2, z: -21.5 }, pechi: { x: 6, z: -15 },
+    },
     market: { shelf: { x: 12.1, z: -16.3 } },
   },
   decorativePlants: [

@@ -595,10 +595,20 @@ function createWorld(THREE) {
     });
   }
   function addChair(x, z, name, yaw) {
-    const size = name === "lounge-chair" ? [0.66, 1.02, 0.65] : [0.70, 1.12, 0.68];
+    const lounge = name === "lounge-chair";
+    const size = lounge ? [0.66, 1.02, 0.65] : [0.70, 1.12, 0.68];
+    if (lounge) {
+      const atEnd = Math.abs(Math.sin(yaw)) > 0.5;
+      colliders.push({ x, z, width: atEnd ? size[2] : size[0], depth: atEnd ? size[0] : size[2] });
+    }
     models.add(name, [x, 0, z], size, yaw, () => {
       addCylinder(x, 0.45, z, 0.31, 0.34, 0.13, mats.fabric, 12);
-      addBox(x, 0.81, z + 0.24, 0.58, 0.62, 0.12, mats.fabric, { collidable: true });
+      if (lounge) {
+        const back = addBox(x - 0.24 * Math.sin(yaw), 0.81, z - 0.24 * Math.cos(yaw), 0.58, 0.62, 0.12, mats.fabric);
+        back.rotation.y = yaw;
+      } else {
+        addBox(x, 0.81, z + 0.24, 0.58, 0.62, 0.12, mats.fabric, { collidable: true });
+      }
       addCylinder(x, 0.22, z, 0.06, 0.07, 0.42, mats.metal, 8);
       for (let i = 0; i < 4; i += 1) {
         const angle = i * Math.PI / 2;
@@ -625,17 +635,27 @@ function createWorld(THREE) {
       });
     }
   }
+  function addLoungeTable({ x, z, width, depth, seatOffsets, seatAtEnds = false }) {
+    colliders.push({ x, z, width, depth });
+    models.add("wood-table", [x, 0, z], [width, 0.825, depth], 0, () => {
+      addBox(x, 0.76, z, width, 0.13, depth, mats.woodLight);
+      for (const dx of [-0.4, 0.4]) for (const dz of [-0.34, 0.34]) {
+        addBox(x + dx * width, 0.38, z + dz * depth, 0.09, 0.74, 0.09, mats.wood);
+      }
+    });
+    const setback = (seatAtEnds ? width : depth) / 2 + 0.8;
+    const turn = seatAtEnds ? Math.PI / 2 : 0;
+    for (const side of [-1, 1]) {
+      const yaw = turn + (side === 1 ? Math.PI : 0);
+      for (const offset of seatOffsets) {
+        addChair(x + (seatAtEnds ? side * setback : offset),
+          z + (seatAtEnds ? offset : side * setback), "lounge-chair", yaw);
+      }
+    }
+  }
   function addLounge() {
     const fixtures = OFFICE_CONFIG.fixtures.lounge;
-    const table = fixtures.table;
-    models.add("wood-table", [table.x, 0, table.z], [4.3, 0.825, 1.8], 0, () => {
-      addBox(table.x, 0.76, table.z, 4.3, 0.13, 1.8, mats.woodLight, { collidable: true });
-      for (const x of [-1.7, 1.7]) for (const z of [-0.62, 0.62]) addBox(x + table.x, 0.38, z + table.z, 0.09, 0.74, 0.09, mats.wood);
-    });
-    for (const x of [-2.5, -1.1, 1.1, 2.5]) {
-      addChair(x, table.z - 1.7, "lounge-chair", 0);
-      addChair(x, table.z + 1.7, "lounge-chair", Math.PI);
-    }
+    for (const table of fixtures.tables) addLoungeTable(table);
     addSofa(fixtures.sofa.x, 0, fixtures.sofa.z, 3.8, 0.95);
     addBookshelf(-12.8, 1.15, -16.5, Math.PI / 2);
     addCoffeeCounter(fixtures.counter.x, fixtures.counter.z);
