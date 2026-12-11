@@ -1,5 +1,7 @@
 import { OFFICE_CONFIG } from "./office-config.mjs";
 import { movePlayer, roomAt } from "./office-tour-core.mjs";
+import { addOfficeCeiling, createInteriorMaterials, mapPlasterUV } from "./office-interior.mjs";
+import { createOfficeModelLoader } from "./office-models.mjs";
 
 const $ = (selector) => document.querySelector(selector);
 const byId = (id) => document.getElementById(id);
@@ -67,7 +69,7 @@ startButton.addEventListener("click", async () => {
 });
 
 function createTour(THREE) {
-  const { scene, camera, renderer, colliders, hotspots } = createWorld(THREE);
+  const { scene, camera, renderer, colliders, hotspots, models } = createWorld(THREE);
   canvasHost.replaceChildren(renderer.domElement);
   const position = { ...OFFICE_CONFIG.start };
   let yaw = 0;
@@ -118,6 +120,7 @@ function createTour(THREE) {
   }
 
   function updateMap() {
+    models.update(position);
     const x = Math.max(28, Math.min(392, 210 + (position.x / 14.5) * 182));
     const y = Math.max(28, Math.min(542, 520 - ((20 - position.z) / 43.5) * 436));
     byId("map-player").setAttribute("cx", x.toFixed(1));
@@ -347,13 +350,13 @@ function createWorld(THREE) {
   scene.fog = new THREE.Fog(0xd8c6a9, 35, 67);
   const camera = new THREE.PerspectiveCamera(68, 1, 0.08, 90);
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
+  const models = createOfficeModelLoader(THREE, scene, renderer.domElement);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   const colliders = [];
   const hotspots = [];
   const mats = {
-    floor: new THREE.MeshStandardMaterial({ color: 0xa97b52, roughness: 0.84 }),
-    wall: new THREE.MeshStandardMaterial({ color: 0xe6d9c6, roughness: 0.94 }),
+    ...createInteriorMaterials(THREE, renderer, OFFICE_CONFIG.bounds),
     trim: new THREE.MeshStandardMaterial({ color: 0x654730, roughness: 0.76 }),
     wood: new THREE.MeshStandardMaterial({ color: 0x815738, roughness: 0.78 }),
     woodLight: new THREE.MeshStandardMaterial({ color: 0xb18a61, roughness: 0.82 }),
@@ -364,9 +367,9 @@ function createWorld(THREE) {
     monitor: new THREE.MeshStandardMaterial({ color: 0x26332f, roughness: 0.38, metalness: 0.12 }),
   };
 
-  const ambient = new THREE.HemisphereLight(0xfff3dd, 0x6f5d46, 2.0);
+  const ambient = new THREE.HemisphereLight(0xfff5e6, 0x746b5e, 1.85);
   scene.add(ambient);
-  const keyLight = new THREE.DirectionalLight(0xffe8c8, 2.6);
+  const keyLight = new THREE.DirectionalLight(0xffebd4, 2.35);
   keyLight.position.set(-10, 16, 12);
   keyLight.castShadow = true;
   keyLight.shadow.mapSize.set(1024, 1024);
@@ -375,9 +378,16 @@ function createWorld(THREE) {
   keyLight.shadow.camera.top = 24;
   keyLight.shadow.camera.bottom = -30;
   scene.add(keyLight);
-  for (const [x, z] of [[-8, 8], [8, 8], [-8, -6], [8, -6], [-4, -17], [4, -17]]) {
-    const light = new THREE.PointLight(0xffd7a0, 31, 13, 2);
-    light.position.set(x, 2.75, z);
+  const lightHeight = OFFICE_CONFIG.wallHeight - 0.25;
+  const roomLights = [
+    [0, lightHeight, 17.1, 20], [0, lightHeight, 3.7, 13],
+    [-8.5, lightHeight, 7.2, 25], [8.5, lightHeight, 7.2, 25],
+    [-8, lightHeight, -5.1, 25], [8, lightHeight, -5.1, 25],
+    [0, 2.39, -15, 29], [-9.2, 2.39, -20.9, 28],
+  ];
+  for (const [x, y, z, intensity] of roomLights) {
+    const light = new THREE.PointLight(0xffdfb5, intensity, 12, 2);
+    light.position.set(x, y, z);
     scene.add(light);
   }
 
@@ -398,16 +408,21 @@ function createWorld(THREE) {
     return mesh;
   }
   function addWallRect(rect) {
-    addBox(rect.x, OFFICE_CONFIG.wallHeight / 2, rect.z, rect.width, OFFICE_CONFIG.wallHeight, rect.depth, mats.wall, { collidable: false });
+    const centerY = OFFICE_CONFIG.wallHeight / 2;
+    const wall = addBox(rect.x, centerY, rect.z, rect.width, OFFICE_CONFIG.wallHeight, rect.depth, mats.wall);
+    mapPlasterUV(wall.geometry, rect.x, centerY, rect.z);
     addBox(rect.x, OFFICE_CONFIG.wallHeight - 0.08, rect.z, rect.width + 0.04, 0.16, rect.depth + 0.04, mats.trim);
+    addBox(rect.x, 0.05, rect.z, rect.width + 0.035, 0.10, rect.depth + 0.035, mats.trim, { castShadow: false });
   }
 
   // Base slab and rooms, with uncluttered central navigation.
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(29, 43.5), mats.floor);
+  const { minX, maxX, minZ, maxZ } = OFFICE_CONFIG.bounds;
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(maxX - minX, maxZ - minZ), mats.floor);
   floor.rotation.x = -Math.PI / 2;
-  floor.position.set(0, 0, -1.75);
+  floor.position.set((minX + maxX) / 2, 0, (minZ + maxZ) / 2);
   floor.receiveShadow = true;
   scene.add(floor);
+  addOfficeCeiling(THREE, scene, OFFICE_CONFIG, mats.ceiling);
   const meetingRugA = addBox(-8, 0.02, -6, 8.7, 0.04, 7.2, new THREE.MeshStandardMaterial({ color: 0xbda783, roughness: 1 }), { castShadow: false });
   const meetingRugB = addBox(8, 0.02, -6, 8.7, 0.04, 7.2, new THREE.MeshStandardMaterial({ color: 0xbda783, roughness: 1 }), { castShadow: false });
   void meetingRugA; void meetingRugB;
@@ -433,7 +448,7 @@ function createWorld(THREE) {
       hotspots.push(sprite);
     }
   }
-  return { scene, camera, renderer, colliders, hotspots };
+  return { scene, camera, renderer, colliders, hotspots, models };
 
   function exteriorWalls() {
     const t = 0.28;
@@ -519,8 +534,10 @@ function createWorld(THREE) {
   }
   function addReceptionDesk() {
     const { x, z } = OFFICE_CONFIG.fixtures.entrance.desk;
-    addBox(x, 0.53, z, 3.2, 1.06, 1.0, mats.wood, { collidable: true });
-    addBox(x, 1.1, z - 0.02, 3.24, 0.12, 1.06, mats.woodLight);
+    models.add("reception-counter", [x, 0, z - 0.02], [3.24, 1.16, 1.06], 0, () => {
+      addBox(x, 0.53, z, 3.2, 1.06, 1.0, mats.wood, { collidable: true });
+      addBox(x, 1.1, z - 0.02, 3.24, 0.12, 1.06, mats.woodLight);
+    });
     addBox(x, 1.78, z - 0.58, 3.4, 0.72, 0.12, mats.whiteboard);
     addTextSign(x, 1.8, z - 0.505, "毎日見るCoWorks", 0);
     const waiting = OFFICE_CONFIG.fixtures.entrance.sofa;
@@ -528,20 +545,25 @@ function createWorld(THREE) {
     addPlant(-12.1, 18.2, 1.3);
     addPlant(6.8, 18.2, 1.15);
   }
+
   function addRestrooms() {
     const ceramic = new THREE.MeshStandardMaterial({ color: 0xe8e2d7, roughness: 0.42 });
     const chrome = new THREE.MeshStandardMaterial({ color: 0x9ca7a2, metalness: 0.64, roughness: 0.32 });
     for (const roomId of ["toilet-male", "toilet-female"]) {
       const fixtures = OFFICE_CONFIG.fixtures[roomId];
       const { x, z } = fixtures.wc;
-      addCylinder(x, 0.28, z, 0.32, 0.39, 0.52, ceramic, 16);
-      addCylinder(x, 0.56, z, 0.31, 0.31, 0.09, mats.whiteboard, 18);
-      addBox(x, 0.82, z - 0.42, 0.72, 0.78, 0.36, ceramic, { collidable: true });
-      addBox(x, 1.23, z - 0.42, 0.64, 0.08, 0.32, mats.whiteboard);
+      models.add("toilet", [x, 0, z - 0.12], [0.72, 1.27, 0.88], 0, () => {
+        addCylinder(x, 0.28, z, 0.32, 0.39, 0.52, ceramic, 16);
+        addCylinder(x, 0.56, z, 0.31, 0.31, 0.09, mats.whiteboard, 18);
+        addBox(x, 0.82, z - 0.42, 0.72, 0.78, 0.36, ceramic, { collidable: true });
+        addBox(x, 1.23, z - 0.42, 0.64, 0.08, 0.32, mats.whiteboard);
+      });
       const sink = fixtures.sink;
-      addBox(sink.x, 0.79, sink.z, 0.72, 0.15, 0.52, ceramic, { collidable: true });
-      addCylinder(sink.x, 0.94, sink.z - 0.05, 0.08, 0.08, 0.16, chrome, 10);
-      addBox(sink.x, 0.42, sink.z, 0.13, 0.68, 0.13, mats.whiteboard);
+      models.add("washbasin", [sink.x, 0, sink.z], [0.72, 1.02, 0.58], 0, () => {
+        addBox(sink.x, 0.79, sink.z, 0.72, 0.15, 0.52, ceramic, { collidable: true });
+        addCylinder(sink.x, 0.94, sink.z - 0.05, 0.08, 0.08, 0.16, chrome, 10);
+        addBox(sink.x, 0.42, sink.z, 0.13, 0.68, 0.13, mats.whiteboard);
+      });
       addBox(sink.x, 1.48, sink.z - 0.34, 0.95, 0.82, 0.1, mats.glass);
     }
   }
@@ -550,7 +572,7 @@ function createWorld(THREE) {
     for (const desk of fixtures.desks) {
       addDesk(desk.x, desk.z, roomId === "development" ? 0x5b866f : 0xc28f5d);
       const chairX = desk.x + (desk.x < 0 ? -1.35 : 1.35);
-      addChair(chairX, desk.z + 0.15);
+      addChair(chairX, desk.z + 0.15, "office-chair", chairX < desk.x ? Math.PI / 2 : -Math.PI / 2);
     }
     const board = fixtures.board;
     addBox(board.x, 1.85, board.z, 0.14, 1.25, 4.1, mats.whiteboard, { collidable: true });
@@ -560,40 +582,57 @@ function createWorld(THREE) {
     addBookshelf(roomId === "development" ? -13 : 13, 0.95, 0.5, roomId === "development" ? 0.4 : -0.4);
   }
   function addDesk(x, z, screenColor) {
-    addBox(x, 0.76, z, 1.88, 0.1, 0.82, mats.woodLight, { collidable: true });
-    for (const dx of [-0.78, 0.78]) for (const dz of [-0.3, 0.3]) addBox(x + dx, 0.37, z + dz, 0.07, 0.74, 0.07, mats.metal);
-    addBox(x, 1.18, z - 0.23, 0.75, 0.56, 0.09, mats.monitor);
-    addBox(x, 1.17, z - 0.175, 0.58, 0.39, 0.025, new THREE.MeshStandardMaterial({ color: screenColor, emissive: screenColor, emissiveIntensity: 0.16, roughness: 0.4 }));
-    addBox(x, 0.9, z - 0.22, 0.09, 0.22, 0.08, mats.metal);
-    addBox(x, 0.84, z + 0.2, 0.43, 0.045, 0.18, mats.metal);
-    addBox(x + 0.59, 0.84, z + 0.19, 0.22, 0.035, 0.14, mats.wood);
+    models.add("office-desk", [x, 0, z], [1.88, 1.46, 0.82], 0, () => {
+      addBox(x, 0.76, z, 1.88, 0.1, 0.82, mats.woodLight, { collidable: true });
+      for (const dx of [-0.78, 0.78]) for (const dz of [-0.3, 0.3]) addBox(x + dx, 0.37, z + dz, 0.07, 0.74, 0.07, mats.metal);
+      addBox(x, 1.18, z - 0.23, 0.75, 0.56, 0.09, mats.monitor);
+      addBox(x, 1.17, z - 0.175, 0.58, 0.39, 0.025, new THREE.MeshStandardMaterial({ color: screenColor, emissive: screenColor, emissiveIntensity: 0.16, roughness: 0.4 }));
+      addBox(x, 0.9, z - 0.22, 0.09, 0.22, 0.08, mats.metal);
+      addBox(x, 0.84, z + 0.2, 0.43, 0.045, 0.18, mats.metal);
+      addBox(x + 0.59, 0.84, z + 0.19, 0.22, 0.035, 0.14, mats.wood);
+    });
   }
-  function addChair(x, z) {
-    addCylinder(x, 0.45, z, 0.31, 0.34, 0.13, mats.fabric, 12);
-    addBox(x, 0.81, z + 0.24, 0.58, 0.62, 0.12, mats.fabric, { collidable: true });
-    addCylinder(x, 0.22, z, 0.06, 0.07, 0.42, mats.metal, 8);
-    for (let i = 0; i < 4; i += 1) {
-      const angle = i * Math.PI / 2;
-      addBox(x + Math.cos(angle) * 0.25, 0.05, z + Math.sin(angle) * 0.25, 0.5, 0.06, 0.07, mats.metal);
-    }
+  function addChair(x, z, name, yaw) {
+    const size = name === "lounge-chair" ? [0.66, 1.02, 0.65] : [0.70, 1.12, 0.68];
+    models.add(name, [x, 0, z], size, yaw, () => {
+      addCylinder(x, 0.45, z, 0.31, 0.34, 0.13, mats.fabric, 12);
+      addBox(x, 0.81, z + 0.24, 0.58, 0.62, 0.12, mats.fabric, { collidable: true });
+      addCylinder(x, 0.22, z, 0.06, 0.07, 0.42, mats.metal, 8);
+      for (let i = 0; i < 4; i += 1) {
+        const angle = i * Math.PI / 2;
+        addBox(x + Math.cos(angle) * 0.25, 0.05, z + Math.sin(angle) * 0.25, 0.5, 0.06, 0.07, mats.metal);
+      }
+    });
   }
   function addMeetingRoom(roomId) {
     const { x, z } = OFFICE_CONFIG.fixtures[roomId].table;
     const longer = roomId === "meeting-b" ? 3.5 : 2.7;
-    addBox(x, 0.76, z, longer, 0.12, 1.25, mats.woodLight, { collidable: true });
-    for (const dx of [-longer * 0.42, longer * 0.42]) for (const dz of [-0.42, 0.42]) addBox(x + dx, 0.38, z + dz, 0.08, 0.75, 0.08, mats.wood);
+    models.add("wood-table", [x, 0, z], [longer, 0.82, 1.25], 0, () => {
+      addBox(x, 0.76, z, longer, 0.12, 1.25, mats.woodLight, { collidable: true });
+      for (const dx of [-longer * 0.42, longer * 0.42]) for (const dz of [-0.42, 0.42]) addBox(x + dx, 0.38, z + dz, 0.08, 0.75, 0.08, mats.wood);
+    });
     for (let i = -1; i <= 1; i += 1) {
-      addChair(x + i * 0.95, z - 1.35);
-      addChair(x + i * 0.95, z + 1.35);
+      addChair(x + i * 0.95, z - 1.35, "office-chair", 0);
+      addChair(x + i * 0.95, z + 1.35, "office-chair", Math.PI);
     }
     addBox(roomId === "meeting-a" ? -13.15 : 13.15, 1.83, z - 3.2, 0.12, 1.25, 3.3, mats.whiteboard, { collidable: true });
+    if (roomId === "meeting-a") {
+      models.add("meeting-display", [-13.15, 1.32, -4.25], [1.54, 0.88, 0.08], Math.PI / 2, () => {
+        addBox(-13.15, 1.76, -4.25, 0.08, 0.88, 1.54, mats.monitor);
+      });
+    }
   }
   function addLounge() {
     const fixtures = OFFICE_CONFIG.fixtures.lounge;
     const table = fixtures.table;
-    addBox(table.x, 0.76, table.z, 4.3, 0.13, 1.8, mats.woodLight, { collidable: true });
-    for (const x of [-1.7, 1.7]) for (const z of [-0.62, 0.62]) addBox(x + table.x, 0.38, z + table.z, 0.09, 0.74, 0.09, mats.wood);
-    for (const x of [-2.5, -1.1, 1.1, 2.5]) { addChair(x, table.z - 1.7); addChair(x, table.z + 1.7); }
+    models.add("wood-table", [table.x, 0, table.z], [4.3, 0.825, 1.8], 0, () => {
+      addBox(table.x, 0.76, table.z, 4.3, 0.13, 1.8, mats.woodLight, { collidable: true });
+      for (const x of [-1.7, 1.7]) for (const z of [-0.62, 0.62]) addBox(x + table.x, 0.38, z + table.z, 0.09, 0.74, 0.09, mats.wood);
+    });
+    for (const x of [-2.5, -1.1, 1.1, 2.5]) {
+      addChair(x, table.z - 1.7, "lounge-chair", 0);
+      addChair(x, table.z + 1.7, "lounge-chair", Math.PI);
+    }
     addSofa(fixtures.sofa.x, 0, fixtures.sofa.z, 3.8, 0.95);
     addBookshelf(-12.8, 1.15, -16.5, Math.PI / 2);
     addCoffeeCounter(fixtures.counter.x, fixtures.counter.z);
@@ -604,66 +643,89 @@ function createWorld(THREE) {
     addWindowBand(0, -23.32, 12, true);
   }
   function addSofa(x, y, z, width, depth) {
-    addBox(x, 0.43, z, width, 0.48, depth, mats.fabric, { collidable: true });
-    addBox(x, 0.83, z + depth * 0.35, width, 0.65, 0.28, mats.fabric, { collidable: true });
-    addBox(x - width * 0.46, 0.6, z, 0.28, 0.55, depth, mats.fabric);
-    addBox(x + width * 0.46, 0.6, z, 0.28, 0.55, depth, mats.fabric);
-    addBox(x - 0.56, 0.72, z - 0.06, 0.85, 0.16, 0.64, mats.woodLight);
+    models.add("sofa", [x, y, z], [width, 1.16, depth], Math.PI, () => {
+      addBox(x, 0.43, z, width, 0.48, depth, mats.fabric, { collidable: true });
+      addBox(x, 0.83, z + depth * 0.35, width, 0.65, 0.28, mats.fabric, { collidable: true });
+      addBox(x - width * 0.46, 0.6, z, 0.28, 0.55, depth, mats.fabric);
+      addBox(x + width * 0.46, 0.6, z, 0.28, 0.55, depth, mats.fabric);
+      addBox(x - 0.56, 0.72, z - 0.06, 0.85, 0.16, 0.64, mats.woodLight);
+    });
   }
   function addBookshelf(x, y, z, rotationY = 0) {
-    const shelf = new THREE.Group();
-    const frame = new THREE.Mesh(new THREE.BoxGeometry(2.5, 2.05, 0.42), mats.wood);
-    frame.position.y = 1.03; frame.castShadow = true; shelf.add(frame);
-    for (const level of [0.45, 0.95, 1.45]) {
-      const board = new THREE.Mesh(new THREE.BoxGeometry(2.45, 0.08, 0.5), mats.woodLight);
-      board.position.y = level; board.castShadow = true; shelf.add(board);
-      for (let i = 0; i < 7; i += 1) {
-        const book = new THREE.Mesh(new THREE.BoxGeometry(0.16 + (i % 3) * 0.025, 0.28 + (i % 2) * 0.1, 0.3), new THREE.MeshStandardMaterial({ color: [0x58725d, 0xa06d4c, 0xd4b884, 0x7a8f91][i % 4], roughness: 0.94 }));
-        book.position.set(-1 + i * 0.31, level + 0.19, 0); book.castShadow = true; shelf.add(book);
+    models.add("bookshelf", [x, 0, z], [2.50, 2.05, 0.50], rotationY, () => {
+      const shelf = new THREE.Group();
+      const frame = new THREE.Mesh(new THREE.BoxGeometry(2.5, 2.05, 0.42), mats.wood);
+      frame.position.y = 1.03; frame.castShadow = true; shelf.add(frame);
+      for (const level of [0.45, 0.95, 1.45]) {
+        const board = new THREE.Mesh(new THREE.BoxGeometry(2.45, 0.08, 0.5), mats.woodLight);
+        board.position.y = level; board.castShadow = true; shelf.add(board);
+        for (let i = 0; i < 7; i += 1) {
+          const book = new THREE.Mesh(new THREE.BoxGeometry(0.16 + (i % 3) * 0.025, 0.28 + (i % 2) * 0.1, 0.3), new THREE.MeshStandardMaterial({ color: [0x58725d, 0xa06d4c, 0xd4b884, 0x7a8f91][i % 4], roughness: 0.94 }));
+          book.position.set(-1 + i * 0.31, level + 0.19, 0); book.castShadow = true; shelf.add(book);
+        }
       }
-    }
-    shelf.position.set(x, y, z); shelf.rotation.y = rotationY; scene.add(shelf);
+      shelf.position.set(x, y, z); shelf.rotation.y = rotationY; scene.add(shelf);
+    });
     colliders.push({ x, z, width: rotationY ? 0.7 : 2.65, depth: rotationY ? 2.65 : 0.65 });
   }
   function addCoffeeCounter(x, z) {
-    addBox(x, 0.53, z, 5.2, 1.06, 0.9, mats.wood, { collidable: true });
-    addBox(x, 1.1, z, 5.3, 0.12, 1.0, mats.woodLight);
-    addBox(x - 1.4, 1.58, z - 0.18, 0.75, 0.85, 0.62, mats.metal, { collidable: true });
-    addCylinder(x - 1.4, 2.04, z - 0.18, 0.17, 0.18, 0.1, mats.metal, 12);
-    addBox(x + 0.45, 1.48, z - 0.1, 0.42, 0.65, 0.36, mats.woodLight);
-    addCylinder(x + 0.5, 1.89, z - 0.1, 0.18, 0.18, 0.08, mats.woodLight, 14);
-    for (let i = 0; i < 3; i += 1) addCylinder(x + 1.45 + i * 0.42, 1.3, z - 0.12, 0.14, 0.16, 0.32, mats.whiteboard, 12);
+    models.add("coffee-counter", [x, 0, z], [5.30, 2.09, 1.00], 0, () => {
+      addBox(x, 0.53, z, 5.2, 1.06, 0.9, mats.wood, { collidable: true });
+      addBox(x, 1.1, z, 5.3, 0.12, 1.0, mats.woodLight);
+      addBox(x - 1.4, 1.58, z - 0.18, 0.75, 0.85, 0.62, mats.metal, { collidable: true });
+      addCylinder(x - 1.4, 2.04, z - 0.18, 0.17, 0.18, 0.1, mats.metal, 12);
+      addBox(x + 0.45, 1.48, z - 0.1, 0.42, 0.65, 0.36, mats.woodLight);
+      addCylinder(x + 0.5, 1.89, z - 0.1, 0.18, 0.18, 0.08, mats.woodLight, 14);
+      for (let i = 0; i < 3; i += 1) addCylinder(x + 1.45 + i * 0.42, 1.3, z - 0.12, 0.14, 0.16, 0.32, mats.whiteboard, 12);
+    });
   }
   function addMarketShelf(x, z) {
-    for (const level of [0.52, 1.05, 1.58, 2.05]) {
-      addBox(x, level, z, 3.8, 0.12, 0.6, mats.woodLight, { collidable: level === 1.05 || level === 1.58 });
-    }
-    for (const dx of [-1.82, 1.82]) addBox(x + dx, 1.22, z, 0.13, 2.45, 0.62, mats.wood);
+    // Shelf surfaces measured from the normalized GLB, also used by the fallback.
+    const levels = [0.495, 0.950, 1.430, 1.908];
+    models.add("market-shelf", [x, 0, z], [3.80, 2.45, 0.62], 0, () => {
+      for (const [row, level] of levels.entries()) {
+        addBox(x, level - 0.06, z, 3.8, 0.12, 0.6, mats.woodLight, { collidable: row === 1 || row === 2 });
+      }
+      for (const dx of [-1.82, 1.82]) addBox(x + dx, 1.22, z, 0.13, 2.45, 0.62, mats.wood);
+    });
     const colors = [0xc7865e, 0x84a07f, 0xd5b46f, 0x758b9c, 0xd29a7c, 0xe1d3b8];
-    for (let row = 0; row < 3; row += 1) for (let col = 0; col < 6; col += 1) {
-      addBox(x - 1.46 + col * 0.58, 0.72 + row * 0.53, z - 0.03, 0.38, 0.32, 0.38, new THREE.MeshStandardMaterial({ color: colors[(row * 2 + col) % colors.length], roughness: 0.93 }));
+    const products = [
+      ["stationery-box", [0.27, 0.23, 0.24]],
+      ["snack-bag", [0.26, 0.30, 0.20]],
+      ["pet-treat-bag", [0.25, 0.27, 0.20]],
+    ];
+    for (const [row, [name, size]] of products.entries()) for (let col = 0; col < 6; col += 1) {
+      const productX = x - 1.46 + col * 0.58;
+      const y = levels[row];
+      models.add(name, [productX, y, z + 0.10], size, (col % 3 - 1) * 0.07, () => {
+        addBox(productX, y + 0.16, z - 0.03, 0.38, 0.32, 0.38, new THREE.MeshStandardMaterial({ color: colors[(row * 2 + col) % colors.length], roughness: 0.93 }));
+      });
     }
     addTextSign(x, 2.34, z - 0.36, "MARKET", 0);
   }
   function addPechiBed(x, z) {
-    const tan = new THREE.MeshStandardMaterial({ color: 0xb18c67, roughness: 1 });
-    addCylinder(x, 0.22, z, 0.95, 0.92, 0.32, tan, 28);
-    addCylinder(x, 0.42, z, 0.74, 0.77, 0.16, new THREE.MeshStandardMaterial({ color: 0xe6d8c2, roughness: 1 }), 28);
-    const pillow = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 8), new THREE.MeshStandardMaterial({ color: 0x80634b, roughness: 1 }));
-    pillow.scale.set(1.2, 0.45, 0.75); pillow.position.set(x + 0.3, 0.55, z); scene.add(pillow);
+    models.add("pet-bed", [x, 0, z], [1.65, 0.55, 1.65], 0, () => {
+      const tan = new THREE.MeshStandardMaterial({ color: 0xb18c67, roughness: 1 });
+      addCylinder(x, 0.22, z, 0.95, 0.92, 0.32, tan, 28);
+      addCylinder(x, 0.42, z, 0.74, 0.77, 0.16, new THREE.MeshStandardMaterial({ color: 0xe6d8c2, roughness: 1 }), 28);
+      const pillow = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 8), new THREE.MeshStandardMaterial({ color: 0x80634b, roughness: 1 }));
+      pillow.scale.set(1.2, 0.45, 0.75); pillow.position.set(x + 0.3, 0.55, z); scene.add(pillow);
+    });
     colliders.push({ x, z, width: 1.65, depth: 1.65 });
   }
   function addPlant(x, z, height = 1.2) {
-    addCylinder(x, 0.34, z, 0.43, 0.34, 0.68, new THREE.MeshStandardMaterial({ color: 0x9a6d4f, roughness: 0.95 }), 12);
-    addCylinder(x, height * 0.62, z, 0.08, 0.11, height * 0.75, new THREE.MeshStandardMaterial({ color: 0x6d513a, roughness: 1 }), 8);
-    for (let i = 0; i < 6; i += 1) {
-      const angle = i * Math.PI * 2 / 6;
-      const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.25, 9, 7), new THREE.MeshStandardMaterial({ color: [0x718865, 0x83976a, 0x5d7c5c][i % 3], roughness: 1 }));
-      leaf.scale.set(0.62, 1.55, 0.65);
-      leaf.position.set(x + Math.cos(angle) * 0.33, height + (i % 2) * 0.12, z + Math.sin(angle) * 0.33);
-      leaf.rotation.z = Math.cos(angle) * 0.4;
-      scene.add(leaf);
-    }
+    models.add("potted-plant", [x, 0, z], [0.85, height + 0.29, 0.85], x * 0.45 + z * 0.2, () => {
+      addCylinder(x, 0.34, z, 0.43, 0.34, 0.68, new THREE.MeshStandardMaterial({ color: 0x9a6d4f, roughness: 0.95 }), 12);
+      addCylinder(x, height * 0.62, z, 0.08, 0.11, height * 0.75, new THREE.MeshStandardMaterial({ color: 0x6d513a, roughness: 1 }), 8);
+      for (let i = 0; i < 6; i += 1) {
+        const angle = i * Math.PI * 2 / 6;
+        const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.25, 9, 7), new THREE.MeshStandardMaterial({ color: [0x718865, 0x83976a, 0x5d7c5c][i % 3], roughness: 1 }));
+        leaf.scale.set(0.62, 1.55, 0.65);
+        leaf.position.set(x + Math.cos(angle) * 0.33, height + (i % 2) * 0.12, z + Math.sin(angle) * 0.33);
+        leaf.rotation.z = Math.cos(angle) * 0.4;
+        scene.add(leaf);
+      }
+    });
     colliders.push({ x, z, width: 0.85, depth: 0.85 });
   }
   function addPlants() {
