@@ -80,6 +80,7 @@ function createTour(THREE) {
   let locationId = "";
   const keys = new Set();
   const joystick = { active: false, pointerId: null, x: 0, y: 0, originX: 0, originY: 0 };
+  let touchForward = false;
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
   const isTouch = window.matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0;
@@ -162,7 +163,7 @@ function createTour(THREE) {
     }
   });
   document.addEventListener("keyup", (event) => keys.delete(event.key.toLowerCase()));
-  window.addEventListener("blur", () => keys.clear());
+  window.addEventListener("blur", () => { keys.clear(); touchForward = false; });
 
   renderer.domElement.addEventListener("click", (event) => {
     hitHotspot(event.clientX, event.clientY, document.pointerLockElement === renderer.domElement);
@@ -236,6 +237,15 @@ function createTour(THREE) {
   }
   joystickElement.addEventListener("pointerup", resetJoystick);
   joystickElement.addEventListener("pointercancel", resetJoystick);
+  const forwardButton = byId("touch-forward");
+  forwardButton.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    touchForward = true;
+    forwardButton.setPointerCapture(event.pointerId);
+  });
+  for (const event of ["pointerup", "pointercancel", "lostpointercapture"]) {
+    forwardButton.addEventListener(event, () => { touchForward = false; });
+  }
 
   byId("map-toggle").addEventListener("click", () => {
     mapPanel.hidden = !mapPanel.hidden;
@@ -268,6 +278,8 @@ function createTour(THREE) {
   byId("info-close").addEventListener("click", closeRoomInfo);
   byId("return-entry").addEventListener("click", () => teleport(OFFICE_CONFIG.rooms.find((room) => room.id === "entrance")));
   byId("exit-tour").addEventListener("click", () => {
+    touchForward = false;
+    resetJoystick();
     document.exitPointerLock?.();
     mapPanel.hidden = true;
     closeRoomInfo();
@@ -301,7 +313,7 @@ function createTour(THREE) {
   }
 
   byId("scene-tip").textContent = isTouch
-    ? "左のスティックで移動、右側をスワイプして見回します。光る案内ポイントをタップしてください。"
+    ? "右側をスワイプして見回し、前進ボタンか左のスティックで移動します。"
     : "WASDで移動。画面クリックでマウス視点を有効にし、光る案内ポイントを中央に合わせてクリックします。";
   updateMap();
 
@@ -310,14 +322,14 @@ function createTour(THREE) {
     lastTime = time;
     if (stage.hidden) { animating = false; return; }
     let strafe = (keys.has("d") || keys.has("arrowright") ? 1 : 0) - (keys.has("a") || keys.has("arrowleft") ? 1 : 0) + joystick.x;
-    let forward = (keys.has("w") || keys.has("arrowup") ? 1 : 0) - (keys.has("s") || keys.has("arrowdown") ? 1 : 0) - joystick.y;
+    let forward = (keys.has("w") || keys.has("arrowup") || touchForward ? 1 : 0) - (keys.has("s") || keys.has("arrowdown") ? 1 : 0) - joystick.y;
     const length = Math.hypot(strafe, forward);
     if (length > 1) { strafe /= length; forward /= length; }
     const boost = keys.has("shift") ? 1.36 : 1;
     const speed = 3.15 * speedScale * boost * deltaSeconds;
     const rightX = Math.cos(yaw);
-    const rightZ = Math.sin(yaw);
-    const frontX = Math.sin(yaw);
+    const rightZ = -Math.sin(yaw);
+    const frontX = -Math.sin(yaw);
     const frontZ = -Math.cos(yaw);
     const movement = {
       x: (rightX * strafe + frontX * forward) * speed,
