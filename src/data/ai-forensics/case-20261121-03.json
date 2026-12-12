@@ -9,7 +9,7 @@
     "OneDriveやSharePointでWord文書を共同編集する人",
     "誤って変更した文書の以前の内容を確認したい人"
   ],
-  "summary": "OneDriveまたはSharePoint Onlineに保存したWordファイルでは、バージョン履歴から以前の内容を確認・復元できる場合があります。共有文書を戻す前に、版の内容と共同編集者への影響を確認しましょう。",
+  "summary": "OneDriveまたはSharePoint OnlineではWord文書のほか、PDFや写真などの以前の版もバージョン履歴から確認・復元できる場合があります。共有ファイルを戻す前に、対象の版と共同編集者への影響を確認しましょう。",
   "scenario": {
     "headline": "共同編集しているWord文書を誤って変更し上書きしてしまった",
     "description": "OneDriveまたはSharePoint Onlineに保存したWordファイルでは、バージョン履歴から以前の内容を確認・復元できる場合があります。共有文書を戻す前に、版の内容と共同編集者への影響を確認しましょう。",
@@ -51,6 +51,16 @@
       "priority": "high"
     },
     {
+      "title": "PDFや写真はOneDrive上で確認",
+      "description": "MicrosoftはOneDriveやSharePointのバージョン履歴がPDF、写真、動画などにも対応すると案内しています。Web版OneDriveで対象ファイルを右クリックし「バージョン履歴」を開き、対象の版のメニューから「復元」を選べます。Wordアプリ内の操作とは分けて確認しましょう。",
+      "priority": "high"
+    },
+    {
+      "title": "復元した後の版",
+      "description": "復元した版が現在の版になり、復元前に現在だった版は以前のバージョンとして履歴に残ります。表示される履歴や保存期間は設定や利用環境によって異なります。",
+      "priority": "medium"
+    },
+    {
       "title": "復元前に内容を確認",
       "description": "履歴の一覧から版を選び、内容を確認してから「復元」を選択します。",
       "priority": "high"
@@ -82,6 +92,10 @@
     {
       "action": "Wordの「ファイル」→「情報」→「バージョン履歴」で以前の版を表示する",
       "reason": "復元する前に対象の内容を確認できます。"
+    },
+    {
+      "action": "PDFや写真はOneDriveのWeb画面で対象ファイルを右クリックし「バージョン履歴」を確認する",
+      "reason": "Wordアプリを使わずに対象ファイルの版を確認できます。"
     },
     {
       "action": "共有相手や最新の変更への影響を確認してから必要な版を復元する",
@@ -134,6 +148,13 @@
       "sourceType": "official-product-documentation",
       "publishedAt": null,
       "url": "https://support.microsoft.com/ja-jp/office/collab-files/view-previous-versions-of-office-files"
+    },
+    {
+      "title": "OneDrive に保存されているファイルの以前のバージョンを復元する",
+      "publisher": "Microsoft サポート",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://support.microsoft.com/ja-jp/onedrive/restore-a-previous-version-of-a-file-stored-in-onedrive"
     }
   ],
   "visualSuggestion": {
@@ -143,7 +164,9 @@
   },
   "relatedArticleIds": [
     "case-20261118-02",
-    "case-20261118-03"
+    "case-20261118-03",
+    "case-20261110-02"
   ],
-  "relatedArticlesCurated": true
+  "relatedArticlesCurated": true,
+  "updatedAt": "2026-12-12"
 }

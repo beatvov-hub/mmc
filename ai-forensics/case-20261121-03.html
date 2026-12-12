@@ -4,17 +4,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Wordを上書き保存してしまったら？ OneDriveのバージョン履歴で以前の内容を確認する｜AI鑑識室｜毎日見るコワークス</title>
-    <meta name="description" content="OneDriveまたはSharePoint Onlineに保存したWordファイルでは、バージョン履歴から以前の内容を確認・復元できる場合があります。共有文書を戻す前に、版の内容と共同編集者への影響を確認しましょう。" />
+    <meta name="description" content="OneDriveまたはSharePoint OnlineではWord文書のほか、PDFや写真などの以前の版もバージョン履歴から確認・復元できる場合があります。共有ファイルを戻す前に、対象の版と共同編集者への影響を確認しましょう。" />
     <link rel="canonical" href="https://mainichi-miru.com/ai-forensics/case-20261121-03" />
 <meta property="og:title" content="Wordを上書き保存してしまったら？ OneDriveのバージョン履歴で以前の内容を確認する｜AI鑑識室｜毎日見るコワークス" />
-    <meta property="og:description" content="OneDriveまたはSharePoint Onlineに保存したWordファイルでは、バージョン履歴から以前の内容を確認・復元できる場合があります。共有文書を戻す前に、版の内容と共同編集者への影響を確認しましょう。" />
+    <meta property="og:description" content="OneDriveまたはSharePoint OnlineではWord文書のほか、PDFや写真などの以前の版もバージョン履歴から確認・復元できる場合があります。共有ファイルを戻す前に、対象の版と共同編集者への影響を確認しましょう。" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://mainichi-miru.com/ai-forensics/case-20261121-03" />
 <meta property="og:image" content="https://mainichi-miru.com/image/top005.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="../favicon.ico" />
     <link rel="stylesheet" href="../styles.css?v=20261016-logo" />
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Wordを上書き保存してしまったら？ OneDriveのバージョン履歴で以前の内容を確認する", "description": "OneDriveまたはSharePoint Onlineに保存したWordファイルでは、バージョン履歴から以前の内容を確認・復元できる場合があります。共有文書を戻す前に、版の内容と共同編集者への影響を確認しましょう。", "datePublished": "2026-11-21", "mainEntityOfPage": "https://mainichi-miru.com/ai-forensics/case-20261121-03", "inLanguage": "ja"}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Wordを上書き保存してしまったら？ OneDriveのバージョン履歴で以前の内容を確認する", "description": "OneDriveまたはSharePoint OnlineではWord文書のほか、PDFや写真などの以前の版もバージョン履歴から確認・復元できる場合があります。共有ファイルを戻す前に、対象の版と共同編集者への影響を確認しましょう。", "datePublished": "2026-11-21", "mainEntityOfPage": "https://mainichi-miru.com/ai-forensics/case-20261121-03", "inLanguage": "ja", "dateModified": "2026-12-12"}</script>
     <!-- GOOGLE_TAG_START -->
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-35Q8QP7V1W"></script>
@@ -75,10 +75,10 @@
               <span>仕事・AI活用</span>
               <span>はじめて</span>
               <time datetime="2026-11-21">2026.11.21</time>
-
+              <span>更新 <time datetime="2026-12-12">2026.12.12</time></span>
             </div>
             <h1>Wordを上書き保存してしまったら？ OneDriveのバージョン履歴で以前の内容を確認する</h1>
-            <p>OneDriveまたはSharePoint Onlineに保存したWordファイルでは、バージョン履歴から以前の内容を確認・復元できる場合があります。共有文書を戻す前に、版の内容と共同編集者への影響を確認しましょう。</p>
+            <p>OneDriveまたはSharePoint OnlineではWord文書のほか、PDFや写真などの以前の版もバージョン履歴から確認・復元できる場合があります。共有ファイルを戻す前に、対象の版と共同編集者への影響を確認しましょう。</p>
             <ul class="forensics-target-list"><li>OneDriveやSharePointでWord文書を共同編集する人</li><li>誤って変更した文書の以前の内容を確認したい人</li></ul>
             <ul class="pill-list forensics-article-tags"><li>Word</li><li>OneDrive</li><li>SharePoint</li><li>バージョン履歴</li><li>共同編集</li></ul>
           </div>
@@ -162,6 +162,16 @@
             </article>
             <article class="inspection-card priority-high">
               <span>優先して確認</span>
+              <h3>PDFや写真はOneDrive上で確認</h3>
+              <p>MicrosoftはOneDriveやSharePointのバージョン履歴がPDF、写真、動画などにも対応すると案内しています。Web版OneDriveで対象ファイルを右クリックし「バージョン履歴」を開き、対象の版のメニューから「復元」を選べます。Wordアプリ内の操作とは分けて確認しましょう。</p>
+            </article>
+            <article class="inspection-card priority-medium">
+              <span>できれば確認</span>
+              <h3>復元した後の版</h3>
+              <p>復元した版が現在の版になり、復元前に現在だった版は以前のバージョンとして履歴に残ります。表示される履歴や保存期間は設定や利用環境によって異なります。</p>
+            </article>
+            <article class="inspection-card priority-high">
+              <span>優先して確認</span>
               <h3>復元前に内容を確認</h3>
               <p>履歴の一覧から版を選び、内容を確認してから「復元」を選択します。</p>
             </article>
@@ -191,6 +201,7 @@
             <div><h3>安心につながる行動</h3><ul class="action-list safe-action-list">
             <li><strong>ファイルの保存先がOneDriveまたはSharePoint Onlineか確認する</strong><span>バージョン履歴の利用条件を確認するためです。</span></li>
             <li><strong>Wordの「ファイル」→「情報」→「バージョン履歴」で以前の版を表示する</strong><span>復元する前に対象の内容を確認できます。</span></li>
+            <li><strong>PDFや写真はOneDriveのWeb画面で対象ファイルを右クリックし「バージョン履歴」を確認する</strong><span>Wordアプリを使わずに対象ファイルの版を確認できます。</span></li>
             <li><strong>共有相手や最新の変更への影響を確認してから必要な版を復元する</strong><span>他の人の作業に影響する可能性があるためです。</span></li>
             <li><strong>履歴が表示されない場合や業務文書で迷う場合は管理者に相談する</strong><span>保存先や組織の設定によって対応が異なるためです。</span></li>
             </ul></div>
@@ -214,7 +225,7 @@
             <img src="../image/icon/icon_mmc010.jpg" alt="誠のアイコン" loading="lazy" />
           </figure>
           <div>
-            <h2>誠主任からひとこと</h2>
+            <h2>誠からひとこと</h2>
             <blockquote>削除したファイルを戻す操作と、残っているファイルの以前の版を確認する操作は別です。共有相手にも確認してから戻しましょう。</blockquote>
           </div>
         </section>
@@ -235,6 +246,11 @@
             <li>
               <strong><a href="https://support.microsoft.com/ja-jp/office/collab-files/view-previous-versions-of-office-files" target="_blank" rel="noopener noreferrer">以前のバージョンの Office ファイルを表示する<span class="visually-hidden">（外部リンク）</span></a></strong>
               <span>Microsoft</span>
+              <span>その他</span>
+            </li>
+            <li>
+              <strong><a href="https://support.microsoft.com/ja-jp/onedrive/restore-a-previous-version-of-a-file-stored-in-onedrive" target="_blank" rel="noopener noreferrer">OneDrive に保存されているファイルの以前のバージョンを復元する<span class="visually-hidden">（外部リンク）</span></a></strong>
+              <span>Microsoft サポート</span>
               <span>その他</span>
             </li>
           </ul>
@@ -284,6 +300,28 @@
             </div>
             <ul class="forensics-card-audience"><li>Googleドライブの複数ファイルを以前の状態に戻したい人</li><li>復元対象と影響範囲を確認したい人</li></ul>
             <ul class="pill-list forensics-card-tags"><li>Googleドライブ</li><li>ファイル復元</li><li>変更履歴</li></ul>
+            <span class="mini-button">記事を見る</span>
+          </a>
+          <a class="forensics-card tone-calm" href="case-20261110-02" data-forensics-card data-category="security" data-level="3" data-difficulty="beginner" data-search-text="OneDriveにランサムウェアの警告が出たら？ ファイル復元前に確認する順番 OneDriveの警告と復元手順 OneDriveでランサムウェアが検出されたら、公式サイトで警告や対象ファイルを確認します。Microsoftは復元前に同期するすべてのデバイスをクリーンアップするよう案内しています。職場や学校の端末は自分で初期化せず管理者に相談します。 セキュリティ・権限 はじめて OneDrive ランサムウェア ファイル復元 同期 セキュリティ OneDriveのファイルに異常やランサムウェアの警告が出た人 クラウドと端末のファイルを復旧したい人">
+            <div class="forensics-card-head">
+              <span class="forensics-card-icon" aria-hidden="true">shield</span>
+              <div>
+                <p>OneDriveの警告と復元手順</p>
+                <h3>OneDriveにランサムウェアの警告が出たら？ ファイル復元前に確認する順番</h3>
+              </div>
+            </div>
+            <div class="forensics-card-meta">
+              <time datetime="2026-11-10">2026.11.10</time>
+              <span>セキュリティ・権限</span>
+              <span>はじめて</span>
+            </div>
+            <p class="forensics-card-summary">OneDriveでランサムウェアが検出されたら、公式サイトで警告や対象ファイルを確認します。Microsoftは復元前に同期するすべてのデバイスをクリーンアップするよう案内しています。職場や学校の端末は自分で初期化せず管理者に相談します。</p>
+            <div class="forensics-card-level">
+              <strong>確認レベル 3</strong>
+              <span>公式資料を確認</span>
+            </div>
+            <ul class="forensics-card-audience"><li>OneDriveのファイルに異常やランサムウェアの警告が出た人</li><li>クラウドと端末のファイルを復旧したい人</li></ul>
+            <ul class="pill-list forensics-card-tags"><li>OneDrive</li><li>ランサムウェア</li><li>ファイル復元</li></ul>
             <span class="mini-button">記事を見る</span>
           </a>
           </div>
