@@ -81,61 +81,61 @@
       <article class="today-one-entry" aria-labelledby="today-one-entry-name">
         <header class="today-one-entry-header">
           <div class="today-one-entry-meta">
-            <time datetime="2026-12-12">2026.12.12 SAT</time>
-            <span>GitHub標準機能 / GitHub Freeで利用可</span>
+            <time datetime="2026-12-13">2026.12.13 SUN</time>
+            <span>HTML/CSSからPDF / BSD-3-Clause OSS</span>
           </div>
           <p class="today-one-entry-label">今日のひとつ</p>
-          <h2 id="today-one-entry-name">Dependabot</h2>
-          <a class="today-one-official-link" href="https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/configure-version-updates" target="_blank" rel="noopener noreferrer">公式サイトを見る <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a>
+          <h2 id="today-one-entry-name">WeasyPrint</h2>
+          <a class="today-one-official-link" href="https://github.com/Kozea/WeasyPrint" target="_blank" rel="noopener noreferrer">公式サイトを見る <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a>
         </header>
         <div class="today-one-content-grid">
           <section class="today-one-section today-one-audience" aria-labelledby="today-one-audience-title">
             <p class="section-kicker">For Whom</p>
             <h2 id="today-one-audience-title">こんな人向け</h2>
-            <p>GitHubでWebアプリを保守し、依存パッケージの更新確認を定期作業にしたい開発担当者向けです。</p>
+            <p>Web掲載用のHTML/CSSから印刷・共有用PDFも作りたい広報や編集の担当者向けです。</p>
           </section>
           <section class="today-one-section today-one-conclusion" aria-labelledby="today-one-conclusion-title">
             <p class="section-kicker">The Answer</p>
             <h2 id="today-one-conclusion-title">結論</h2>
-            <p>GitHubのDependabotは、依存パッケージの新しい版を調べ、更新内容を確認できるPull Requestとして知らせる機能です。</p>
+            <p>WeasyPrintは、HTMLとCSSで組んだWeb文書を、ページ分けされたPDFに変換するツールです。</p>
           </section>
           <section class="today-one-section today-one-method" aria-labelledby="today-one-use-title">
             <p class="section-kicker">How to Use</p>
             <h2 id="today-one-use-title">やり方／確認方法</h2>
-            <p>例えば、npmを使うGitHubリポジトリで依存パッケージの更新を追う想定です。リポジトリの既定ブランチに「.github/dependabot.yml」を置き、対象をnpm、場所を「/」、確認間隔を週次に設定します。Dependabotはpackage.jsonなどを確認し、新しい版があれば差分付きPull Requestを作成します。PRの説明と差分を読み、プロジェクトのテストを実行してから、人が取り込みます。最初はnpmだけに絞り、届いた更新案とテスト結果を無理なく確認できるかを見ます。</p>
+            <p>例えば、Web掲載用のイベント案内を配布用PDFにする想定です。HTMLとCSS、画像をローカルに用意し、Windowsなら公式リリースの実行ファイルを準備します。Python APIを使う場合はPython 3.10以上とPango 1.44以上などの条件を確認します。次に「weasyprint event.html preview.pdf」を実行し、出力されたPDFの改ページ、日本語フォント、画像を見て、必要なら印刷用CSSを調整します。まず1ページの案内で試し、ブラウザー表示との違いや未対応CSSの警告がないかを確認します。</p>
           </section>
           <section class="today-one-section" aria-labelledby="today-one-why-title">
             <p class="section-kicker">Why Today</p>
             <h2 id="today-one-why-title">なぜ今日はこれ？</h2>
-            <p>不具合の警告がない依存パッケージも、更新が止まると次の作業で差分が大きくなりがちです。Dependabotなら、選んだ更新間隔で変更案をPRに分けて出せるため、まとめて更新する日を決めやすくなります。</p>
+            <p>ウェブ掲載した案内をメール添付や印刷で共有するとき、PDF用に手作業で組み直すことがあります。WeasyPrintなら既存のHTMLとCSSからページ分けしたPDFを作れるため、同じ素材を使った配布版づくりを始めやすくなります。</p>
           </section>
           <section class="today-one-section today-one-faq" aria-labelledby="today-one-faq-title">
             <p class="section-kicker">Cautions & FAQ</p>
             <h2 id="today-one-faq-title">注意点・FAQ</h2>
-            <p class="today-one-caution">Dependabotは更新候補をPull Requestにする機能で、互換性やテスト成功を保証しません。PRの変更内容とリリース情報を確認し、プロジェクトのテストを通してから取り込んでください。</p><div class="today-one-faq-item">
-          <h3>Dependabotが作った更新PRは、自動で取り込まれますか？</h3>
-          <p>いいえ。Dependabotは更新案をPull Requestとして作成します。変更内容やリリース情報を確認し、テストを実行したうえで、担当者が取り込みます。</p>
+            <p class="today-one-caution">WeasyPrintは一般的なWebブラウザーと同じ描画エンジンではなく、未対応CSSの警告や表示差が起きることがあります。信頼できないHTML/CSSの変換には安全上の問題もあります。Windows用の公式実行ファイルはウイルス対策ソフトに誤検知されることがあると案内されているため、警告が出た場合は配布元と組織のルールを確認してください。</p><div class="today-one-faq-item">
+          <h3>ブラウザーの表示と同じ見た目のPDFになりますか？</h3>
+          <p>必ずしも同じにはなりません。WeasyPrintは独自のレイアウトエンジンを使い、未対応CSSの警告が出ることもあります。出力PDFを見て、必要なら印刷用CSSを調整してください。</p>
         </div><div class="today-one-faq-item">
-          <h3>npmの更新確認を始めるには何を設定しますか？</h3>
-          <p>既定ブランチの「.github/dependabot.yml」に、設定バージョン、package-ecosystem（npm）、対象ディレクトリ、schedule.interval（weeklyなど）を記載します。</p>
+          <h3>HTMLファイルを直接PDFに変換できますか？</h3>
+          <p>できます。WeasyPrintのコマンドラインではHTMLファイルと出力PDFのパスを指定できます。HTML内のCSSや画像も参照できるよう、相対パスと素材の配置を確認してください。</p>
         </div>
           </section>
           <section class="today-one-section today-one-sources" aria-labelledby="today-one-sources-title">
             <p class="section-kicker">Primary Sources</p>
             <h2 id="today-one-sources-title">公式ソース</h2>
-            <ul><li><a href="https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/configure-version-updates" target="_blank" rel="noopener noreferrer">GitHub Docs：Dependabot version updates の設定手順 <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://docs.github.com/en/code-security/concepts/supply-chain-security/about-the-dependabot-yml-file" target="_blank" rel="noopener noreferrer">GitHub Docs：dependabot.yml の役割と必須設定 <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://github.com/pricing" target="_blank" rel="noopener noreferrer">GitHub公式料金ページ：FreeプランのDependabot <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li></ul>
+            <ul><li><a href="https://doc.courtbouillon.org/weasyprint/stable/first_steps.html" target="_blank" rel="noopener noreferrer">WeasyPrint公式ドキュメント：導入条件とコマンドラインの使い方 <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://doc.courtbouillon.org/weasyprint/stable/common_use_cases.html" target="_blank" rel="noopener noreferrer">WeasyPrint公式ドキュメント：PDFの一般的な利用例と注意点 <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://github.com/Kozea/WeasyPrint" target="_blank" rel="noopener noreferrer">WeasyPrint公式GitHub：概要とBSDライセンス <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://github.com/Kozea/WeasyPrint/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">WeasyPrint公式GitHub：BSD 3-Clause License <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li></ul>
           </section>
                   <section class="today-one-section today-one-recommendation" aria-labelledby="today-one-recommendation-title">
           <p class="section-kicker">Recommended For</p>
           <h2 id="today-one-recommendation-title">誰に持たせたい？</h2>
           <div class="today-one-member-card">
-            <img src="image/staff/mmc-008-coworks.webp" alt="アキト" loading="lazy" />
+            <img src="image/staff/mmc-009-coworks.webp" alt="ケイ" loading="lazy" />
             <div>
-              <small>MMC-008</small>
-              <h3>アキト</h3>
-              <p class="today-one-member-role">開発推進部長 <span>開発推進部</span></p>
-              <p>開発推進部長のアキトに、検証用リポジトリ1つでnpmの週次更新設定を組み、PRの差分とテスト結果を確認する運用メモを作ってもらいたいです。</p>
-              <a class="today-one-profile-link" href="members/akito">プロフィールを見る</a>
+              <small>MMC-009</small>
+              <h3>ケイ</h3>
+              <p class="today-one-member-role">広報部長 <span>広報部</span></p>
+              <p>広報部長のケイに、配布用PDFにするイベント案内を1ページだけ選んでもらい、HTML表示と照らした改ページ・文字・画像の確認ポイントを校正メモにまとめてもらいたいです。</p>
+              <a class="today-one-profile-link" href="members/kei">プロフィールを見る</a>
             </div>
           </div>
         </section>
@@ -148,7 +148,7 @@
                 <img src="image/staff/mmc-009-coworks.webp" alt="ケイ" loading="lazy" />
                 <strong>ケイ｜広報部長</strong>
               </div>
-              <p>自動で取り込むのではなく、更新の候補をPRとして並べるところが導入しやすい点です。まずnpmだけ・週1回から始め、PRが増えすぎないかを見て対象を広げるのがよさそうです。</p>
+              <p>同じ案内の文章をWeb版と配布版で二重に組まずに済むのは助かります。最初に1ページだけ出力し、日本語フォントと改ページを見てから、複数ページの資料へ広げるのがよさそうです。</p>
             </div>
             <figure class="today-one-kei-visual">
               <img src="image/today-one/kei-note.webp" alt="メガホン、ノート、虫眼鏡のコラージュ" loading="lazy" />
@@ -159,7 +159,7 @@
                   <section class="today-one-section today-one-basic" aria-labelledby="today-one-basic-title">
           <p class="section-kicker">Basic Information</p>
           <h2 id="today-one-basic-title">基本情報</h2>
-          <dl><div><dt>種別</dt><dd>GitHub標準機能 / GitHub Freeで利用可</dd></div><div><dt>公式サイト</dt><dd><a href="https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/configure-version-updates" target="_blank" rel="noopener noreferrer">公式サイトを開く（外部サイト）</a></dd></div><div><dt>確認日</dt><dd><time datetime="2026-12-12">2026-12-12</time></dd></div><div><dt>料金</dt><dd>GitHub FreeにはDependabotのsecurity updatesとversion updatesが含まれます。期間限定の無料体験ではなく、Freeプランで利用できる機能です。</dd></div><div><dt>利用条件</dt><dd>GitHub上のリポジトリと書き込み権限が必要です。更新先はPRなので、テストや変更内容を確認してから取り込みます。非公開レジストリの依存を使う場合は、別途アクセス設定が必要になることがあります。</dd></div><div><dt>ライセンス</dt><dd>GitHubのホスト型サービス機能（Dependabot単体を導入するOSSライセンスではありません）</dd></div><div><dt>補足</dt><dd>2026-12-12にGitHub公式ドキュメントと料金ページを確認しました。想定例であり、実機検証やMMCでの導入・利用実績を示すものではありません。DependabotはGitHubの依存関係更新機能で、Agent SkillやMCPではありません。</dd></div></dl>
+          <dl><div><dt>種別</dt><dd>HTML/CSSからPDF / BSD-3-Clause OSS</dd></div><div><dt>公式サイト</dt><dd><a href="https://github.com/Kozea/WeasyPrint" target="_blank" rel="noopener noreferrer">公式サイトを開く（外部サイト）</a></dd></div><div><dt>確認日</dt><dd><time datetime="2026-12-13">2026-12-13</time></dd></div><div><dt>料金</dt><dd>WeasyPrintはBSD 3-Clauseライセンスのオープンソースソフトウェアで、ソフトウェア利用料はありません。別途AI/APIの利用も不要です。</dd></div><div><dt>利用条件</dt><dd>HTML/CSSのファイルとローカル実行環境が必要です。Windowsでは公式リリースの実行ファイルが最も簡単と案内されています。Python APIで使う場合はPython 3.10以上、Pango 1.44以上などの条件があります。</dd></div><div><dt>ライセンス</dt><dd>BSD 3-Clause License</dd></div><div><dt>補足</dt><dd>2026-12-13にWeasyPrint公式ドキュメントとGitHubライセンスを確認しました。記載した作業は公式手順に基づく想定例で、実機検証やMMCでの導入・利用実績を示すものではありません。WeasyPrintはAgent SkillやMCPではなく、HTML/CSSをPDFへ変換するソフトウェアです。</dd></div></dl>
         </section>
         </div>
       </article>
@@ -168,9 +168,9 @@
           <p class="section-kicker">Archive</p>
           <h2 id="today-one-archive-promo-title">これまでのひとつ。</h2>
         </div>
-        <a class="today-one-archive-latest" href="today-one/archive/2026-12-11-winmerge-review-event-announcement-text-changes-before-publishing">
-          <time datetime="2026-12-11">2026.12.11</time>
-          <strong>WinMergeで告知文の修正漏れを見つけられる？</strong>
+        <a class="today-one-archive-latest" href="today-one/archive/2026-12-12-dependabot-review-npm-updates-weekly-pr">
+          <time datetime="2026-12-12">2026.12.12</time>
+          <strong>Dependabotでnpmの更新PRを定期的に作れる？</strong>
           <span>この日のひとつを見る →</span>
         </a>
         <a class="today-one-archive-index-link" href="today-one/archive/">アーカイブを見る <span aria-hidden="true">→</span></a>
