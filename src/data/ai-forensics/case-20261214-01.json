@@ -1,0 +1,148 @@
+{
+  "id": "case-20261214-01",
+  "publishedAt": "2026-12-14",
+  "title": "Excelのシートを非表示にすれば相手に見えない？ 共有前に確認したい保護との違い",
+  "shortTitle": "Excelの非表示シートと共有",
+  "category": "security",
+  "difficulty": "beginner",
+  "targetAudience": [
+    "Excelファイルを社外に共有する前に不要な情報を確認したい人"
+  ],
+  "summary": "Excelの非表示シートはファイルから削除されたわけではなく、再表示できる場合があります。共有用コピーで内容と参照関係を確認し、シート保護とファイルのアクセス管理を分けて考えましょう。",
+  "scenario": {
+    "headline": "取引先に送るExcelで、社内用シートを非表示にした",
+    "description": "Excelの非表示シートはファイルから削除されたわけではなく、再表示できる場合があります。共有用コピーで内容と参照関係を確認し、シート保護とファイルのアクセス管理を分けて考えましょう。",
+    "whyItMatters": "対象と設定を確認してから、情報共有や操作の影響を判断することが大切です。"
+  },
+  "question": {
+    "text": "共有前に何を確認しますか？",
+    "choices": [
+      {
+        "id": "check",
+        "label": "共有用コピーで非表示シートや数式への影響を確認する",
+        "description": "対象と影響を確認して判断できます。"
+      },
+      {
+        "id": "wrong",
+        "label": "非表示なら相手は内容を見られないと考える",
+        "description": "機能の条件や公開範囲を確認する必要があります。"
+      },
+      {
+        "id": "wrong2",
+        "label": "シートの保護だけでファイルの機密性を保証できると考える",
+        "description": "操作の範囲を確認してから選びましょう。"
+      }
+    ],
+    "recommendedAnswers": [
+      "check"
+    ],
+    "explanation": "Excelの非表示シートはファイルから削除されたわけではなく、再表示できる場合があります。共有用コピーで内容と参照関係を確認し、シート保護とファイルのアクセス管理を分けて考えましょう。"
+  },
+  "inspectionPoints": [
+    {
+      "title": "非表示は削除ではない",
+      "description": "Microsoftによると、非表示のシートは画面には表示されませんが、他のシートやブックから参照でき、再表示できる場合があります。",
+      "priority": "high"
+    },
+    {
+      "title": "共有用コピーで確認",
+      "description": "元ファイルを残し、共有用のコピーを作ります。Excelで表示されているシート見出しを右クリックし、「再表示」が選べる場合は対象を確認します。画面や操作はExcelの版により異なります。",
+      "priority": "high"
+    },
+    {
+      "title": "シート保護の役割",
+      "description": "シート保護はロックしたセルの変更を制限する機能です。Microsoftは、ワークシートレベルの保護はセキュリティ機能を意図したものではないと説明しています。",
+      "priority": "high"
+    },
+    {
+      "title": "ブックやファイルの保護は別",
+      "description": "ブックの構成の保護とファイルを開くための保護は別の機能です。パスワードをかけただけで機密情報の配布が常に安全になるわけではありません。",
+      "priority": "medium"
+    },
+    {
+      "title": "削除前後の確認",
+      "description": "共有不要な情報をコピーから取り除く場合は、社内の情報管理ルールを確認します。シートを削除すると参照や数式に影響する場合があるため、保存後に内容と計算結果を点検し、不明な場合は担当者に相談しましょう。",
+      "priority": "medium"
+    }
+  ],
+  "verificationLevel": 3,
+  "verificationLabel": "公式資料と確認手順を確認",
+  "verificationMessage": "利用環境と公式の案内を確認し、必要な操作を選びましょう。",
+  "verdict": {
+    "label": "共有用コピーで非表示シートや数式への影響を確認する",
+    "description": "Excelの非表示シートはファイルから削除されたわけではなく、再表示できる場合があります。共有用コピーで内容と参照関係を確認し、シート保護とファイルのアクセス管理を分けて考えましょう。",
+    "confidence": "high"
+  },
+  "safeActions": [
+    {
+      "action": "共有用コピーで非表示のシートと内容を確認する",
+      "reason": "不要な情報が残っていないか確認できます。"
+    },
+    {
+      "action": "削除する場合は数式や参照への影響を確認する",
+      "reason": "共有用ファイルの内容が壊れていないか点検できます。"
+    },
+    {
+      "action": "機密情報を含む場合は組織の共有ルールや担当者に相談する",
+      "reason": "適切な共有範囲を判断できます。"
+    }
+  ],
+  "avoidActions": [
+    {
+      "action": "非表示ならファイルに情報が含まれないと考える",
+      "reason": "非表示のシートは再表示や参照が可能な場合があります。"
+    },
+    {
+      "action": "シート保護だけで機密性を保証できると考える",
+      "reason": "シート保護とファイルへのアクセス管理は別です。"
+    }
+  ],
+  "positiveUse": {
+    "title": "共有前に対象と範囲を確認する",
+    "description": "設定と操作の影響を確認し、必要な共有や連絡を選びましょう。",
+    "examples": [
+      "共有用コピーで非表示のシートと内容を確認する",
+      "削除する場合は数式や参照への影響を確認する",
+      "機密情報を含む場合は組織の共有ルールや担当者に相談する"
+    ]
+  },
+  "makotoComment": "見えていないシートにも、共有相手へ渡る情報が残ることがあります。コピーで中身と数式を確認しましょう。",
+  "oneLineLesson": "非表示と削除、シート保護とアクセス管理を分けて確認する。",
+  "tags": [
+    "Excel",
+    "非表示シート",
+    "シート保護",
+    "情報管理"
+  ],
+  "sources": [
+    {
+      "title": "ワークシートの表示と非表示を切り替える",
+      "publisher": "Microsoft サポート",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://support.microsoft.com/ja-jp/excel/hide-or-unhide-worksheets"
+    },
+    {
+      "title": "ワークシートを保護する",
+      "publisher": "Microsoft サポート",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://support.microsoft.com/ja-jp/excel/protect-a-worksheet"
+    },
+    {
+      "title": "Excel の保護とセキュリティ",
+      "publisher": "Microsoft サポート",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://support.microsoft.com/ja-jp/excel/protection-and-security-in-excel"
+    }
+  ],
+  "visualSuggestion": {
+    "mainVisual": "対象と操作前の確認を示す図",
+    "cardIcon": "shield",
+    "accentTone": "calm"
+  },
+  "relatedArticleIds": [
+    "case-20261209-03"
+  ]
+}
