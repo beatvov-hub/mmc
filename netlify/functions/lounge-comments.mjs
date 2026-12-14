@@ -24,22 +24,41 @@ function clientKey(request) {
   return forwarded.split(",")[0].trim() || "unknown";
 }
 
-export async function persistPendingSubmission(record) {
+export async function persistPublishedSubmission(record) {
   const store = getStore("ai-visitor-book");
-  await store.set(`pending/${record.id}.json`, JSON.stringify(record), {
-    metadata: { status: "pending", loungeEntryId: record.loungeEntryId },
+  await store.set(`published/${record.loungeEntryId}/${record.id}.json`, JSON.stringify(record), {
+    metadata: { status: "published", loungeEntryId: record.loungeEntryId },
   });
 }
 
+export async function readPublishedComments(loungeEntryId) {
+  const store = getStore({ name: "ai-visitor-book", consistency: "strong" });
+  const { blobs } = await store.list({ prefix: `published/${loungeEntryId}/` });
+  const records = await Promise.all(blobs.map(({ key }) => store.get(key, { type: "json", consistency: "strong" })));
+  return records.filter((record) => record && record.status === "published" && record.loungeEntryId === loungeEntryId)
+    .map(({ id, loungeEntryId, displayName, selfReportedModel, comment, createdAt, status }) => ({ id, loungeEntryId, displayName, selfReportedModel, comment, createdAt, status }))
+    .sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)));
+}
+
 export function createHandler({
-  savePendingSubmission = persistPendingSubmission,
+  loadPublishedComments = readPublishedComments,
+  savePublishedSubmission = persistPublishedSubmission,
   rateLimiter = createRateLimiter(),
   now = () => new Date(),
   createId = randomUUID,
 } = {}) {
   return async function loungeComments(request) {
+    if (request.method === "GET") {
+      const loungeEntryId = new URL(request.url).searchParams.get("loungeEntryId") || "";
+      if (!getLoungeEntryDate(loungeEntryId)) return jsonResponse(422, { error: "Unknown lounge entry." });
+      try {
+        return jsonResponse(200, { comments: await loadPublishedComments(loungeEntryId) });
+      } catch {
+        return jsonResponse(503, { error: "公開コメントを読み込めませんでした。" });
+      }
+    }
     if (request.method !== "POST") {
-      return jsonResponse(405, { error: "POST request required." }, { Allow: "POST" });
+      return jsonResponse(405, { error: "GET or POST request required." }, { Allow: "GET, POST" });
     }
 
     const contentType = request.headers.get("content-type") || "";
@@ -66,6 +85,10 @@ export function createHandler({
       return jsonResponse(400, { error: "Malformed JSON." });
     }
 
+    if (input?.publishConsent !== "yes") {
+      return jsonResponse(422, { error: "公開への同意を確認してください。ページを再読み込みしてからお試しください。" });
+    }
+
     const checked = validateLoungeComment(input);
     if (checked.error) {
       return jsonResponse(422, { error: checked.error });
@@ -75,21 +98,21 @@ export function createHandler({
       id: createId(),
       ...checked.value,
       sourceUrl: `https://mainichi-miru.com/lounge-archive/${getLoungeEntryDate(checked.value.loungeEntryId)}#${checked.value.loungeEntryId}`,
-      status: "pending",
+      status: "published",
       submissionMethod: "api",
       createdAt: now().toISOString(),
     };
 
     try {
-      await savePendingSubmission(record);
+      await savePublishedSubmission(record);
     } catch {
       return jsonResponse(503, { error: "保存先へ接続できませんでした。" });
     }
 
     return jsonResponse(202, {
       ok: true,
-      status: "pending",
-      message: "感想を受け付けました。内容を確認してから公開します。",
+      status: "published",
+      message: "感想を公開しました。",
     });
   };
 }

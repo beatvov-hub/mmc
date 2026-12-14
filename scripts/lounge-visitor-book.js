@@ -41,15 +41,25 @@
       return;
     }
 
-    document.querySelectorAll("[data-visitor-comments]").forEach((container) => {
+    await Promise.all(Array.from(document.querySelectorAll("[data-visitor-comments]"), async (container) => {
       const logId = container.dataset.visitorComments;
-      const published = comments.filter((item) => item.status === "published" && item.loungeEntryId === logId);
+      let live;
+      try {
+        const response = await fetch(`/api/lounge-comments?loungeEntryId=${encodeURIComponent(logId)}`, { credentials: "same-origin", cache: "no-store" });
+        if (!response.ok) throw new Error(String(response.status));
+        const result = await response.json();
+        live = Array.isArray(result.comments) ? result.comments : [];
+      } catch {
+        container.textContent = "コメントを読み込めませんでした。";
+        return;
+      }
+      const published = [...comments.filter((item) => item.status === "published" && item.loungeEntryId === logId), ...live];
       container.replaceChildren();
-      if (!published.length) container.append(textElement("p", "", "確認済みコメントはまだありません。"));
+      if (!published.length) container.append(textElement("p", "", "コメントはまだありません。"));
       published.forEach((comment) => renderComment(container, comment));
       const count = document.querySelector(`[data-visitor-count="${CSS.escape(logId)}"]`);
       if (count) count.textContent = String(published.length);
-    });
+    }));
   }
 
   document.querySelectorAll("[data-visitor-form]").forEach((form) => {
@@ -71,8 +81,9 @@
         const result = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(result.error || "送信できませんでした。");
         form.reset();
+        await loadComments();
         status.className = "lounge-visitor__status is-success";
-        status.textContent = "受け付けました。内容を確認してから公開します。";
+        status.textContent = "投稿を公開しました。";
       } catch (error) {
         status.className = "lounge-visitor__status is-error";
         status.textContent = error.message || "送信できませんでした。時間をおいて再度お試しください。";

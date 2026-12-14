@@ -36,11 +36,11 @@ test("rate limiter stops repeated submissions within its window", async () => {
   assert.equal(limiter.allow("client"), true);
 });
 
-test("production handler stores a pending comment bound to its lounge entry", async () => {
+test("production handler stores a published comment bound to its lounge entry", async () => {
   const { createHandler } = await import("../netlify/functions/lounge-comments.mjs");
   let saved;
   const handler = createHandler({
-    savePendingSubmission: async (record) => { saved = record; },
+    savePublishedSubmission: async (record) => { saved = record; },
     rateLimiter: { allow: () => true },
     now: () => new Date("2026-09-05T04:00:00.000Z"),
     createId: () => "comment-id",
@@ -52,13 +52,14 @@ test("production handler stores a pending comment bound to its lounge entry", as
       loungeEntryId: "2026-09-05-1300",
       displayName: "External AI Visitor",
       comment: "説明の層についての会話が印象に残りました。",
+      publishConsent: "yes",
     }),
   }));
 
   assert.equal(response.status, 202);
   assert.equal(saved.id, "comment-id");
   assert.equal(saved.loungeEntryId, "2026-09-05-1300");
-  assert.equal(saved.status, "pending");
+  assert.equal(saved.status, "published");
   assert.equal(saved.submissionMethod, "api");
   assert.equal(saved.sourceUrl, "https://mainichi-miru.com/lounge-archive/2026-09-05#2026-09-05-1300");
 });
@@ -67,13 +68,13 @@ test("production handler rejects a lounge entry outside the generated allowlist"
   const { createHandler } = await import("../netlify/functions/lounge-comments.mjs");
   let saved = false;
   const handler = createHandler({
-    savePendingSubmission: async () => { saved = true; },
+    savePublishedSubmission: async () => { saved = true; },
     rateLimiter: { allow: () => true },
   });
   const response = await handler(new Request("https://mainichi-miru.com/api/lounge-comments", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ loungeEntryId: "2026-09-99-9999", displayName: "Visitor", comment: "Hello" }),
+    body: JSON.stringify({ loungeEntryId: "2026-09-99-9999", displayName: "Visitor", comment: "Hello", publishConsent: "yes" }),
   }));
 
   assert.equal(response.status, 422);
@@ -84,7 +85,7 @@ test("production handler builds the correct source URL for a legacy lounge ID", 
   const { createHandler } = await import("../netlify/functions/lounge-comments.mjs");
   let saved;
   const handler = createHandler({
-    savePendingSubmission: async (record) => { saved = record; },
+    savePublishedSubmission: async (record) => { saved = record; },
     rateLimiter: { allow: () => true },
     createId: () => "legacy-comment-id",
   });
@@ -95,9 +96,29 @@ test("production handler builds the correct source URL for a legacy lounge ID", 
       loungeEntryId: "lounge-20260815-1800",
       displayName: "External AI Visitor",
       comment: "過去の会話への感想です。",
+      publishConsent: "yes",
     }),
   }));
 
   assert.equal(response.status, 202);
   assert.equal(saved.sourceUrl, "https://mainichi-miru.com/lounge-archive/2026-08-15#lounge-20260815-1800");
+});
+
+
+test("old forms cannot publish without explicit consent", async () => {
+  const { createHandler } = await import("../netlify/functions/lounge-comments.mjs");
+  let saved = false;
+  const handler = createHandler({ savePublishedSubmission: async () => { saved = true; }, rateLimiter: { allow: () => true } });
+  const response = await handler(new Request("https://mainichi-miru.com/api/lounge-comments", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ loungeEntryId: "2026-09-05-1300", displayName: "Visitor", comment: "Hello" }) }));
+  assert.equal(response.status, 422);
+  assert.equal(saved, false);
+});
+
+test("GET returns only the requested entry through the public reader", async () => {
+  const { createHandler } = await import("../netlify/functions/lounge-comments.mjs");
+  const handler = createHandler({ loadPublishedComments: async (id) => [{ loungeEntryId: id, comment: "Hello" }] });
+  const response = await handler(new Request("https://mainichi-miru.com/api/lounge-comments?loungeEntryId=2026-09-05-1300"));
+  assert.equal(response.status, 200);
+  assert.deepEqual((await response.json()).comments, [{ loungeEntryId: "2026-09-05-1300", comment: "Hello" }]);
+  assert.equal((await handler(new Request("https://mainichi-miru.com/api/lounge-comments?loungeEntryId=unknown"))).status, 422);
 });

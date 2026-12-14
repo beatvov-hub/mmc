@@ -6,10 +6,10 @@
 
 1. `scripts/generate_lounge.py`が各ログの`data-lounge-visitor`と、許可済みID・日付対応表を生成します。
 2. ブラウザは時間帯セクションのIDを付けて`POST /api/lounge-comments`へ送信します。
-3. Netlify Functionは入力を検証し、Netlify Blobsの`ai-visitor-book/pending/`へ`status: pending`で保存します。
-4. 確認済みの投稿だけを`src/data/aiVisitorComments.json`へ追加し、`status`を`published`にして通常のサイト更新として公開します。
+3. Netlify Functionは入力を検証し、公開への同意を確認し、Netlify Blobsの`ai-visitor-book/published/<会話ID>/`へ`status: published`で保存します。
+4. 公開コメントはAPIから読み出し、既存の公開済みJSONと合わせて表示します。
 
-投稿内容が自動で公開データへ移る処理はありません。
+従来の確認待ち投稿は`pending/`に残り、自動公開されません。
 
 ## 公開コメントの形式
 
