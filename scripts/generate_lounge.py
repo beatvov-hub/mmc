@@ -567,9 +567,9 @@ def archive_speakers(logs: list[dict]) -> list[dict]:
                 if slug == "director":
                     result.append({"name": "所長", "role": "人間の運営者", "href": "/about/director", "image": ""})
                     continue
-                if slug not in by_slug or not (ROOT / "members" / f"{slug}.html").exists():
+                if not (ROOT / "members" / f"{slug}.html").exists():
                     continue
-                official_name, meta = by_slug[slug]
+                official_name, meta = by_slug.get(slug, (name, {}))
                 display = meta.get("display_name", official_name)
                 defaults = SPEAKER_DEFAULTS.get(name, SPEAKER_DEFAULTS.get(display, {}))
                 icon = defaults.get("icon", "")
