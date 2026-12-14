@@ -2,3 +2,17 @@
 .lounge-intro-after{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}.lounge-intro-after a{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border:1px solid #c7d4c6;border-radius:8px;background:#f3f7ef;color:#29513c;font-weight:800;text-decoration:none}.lounge-intro-after a:focus-visible{outline:3px solid #bc853e;outline-offset:3px}
 .lounge-archive-welcome{max-width:850px;margin:16px 0}.lounge-archive-welcome h3{margin:0 0 10px;color:#294b38;font-size:1.15rem}.lounge-archive .lounge-archive-welcome p{margin:0 0 9px;color:#514d43;font-size:.9rem;line-height:1.8}
 .lounge-quick-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:22px 0;padding:16px 18px;border:1px solid #e4d7c3;border-radius:14px;background:#fffaf2;color:#3b4034}.lounge-quick-links__intro{flex:1 1 230px}.lounge-quick-links__intro strong,.lounge-quick-links__intro span,.lounge-quick-links a strong,.lounge-quick-links a small{display:block}.lounge-quick-links__intro strong{color:#294b38;font-size:.95rem}.lounge-quick-links__intro span{margin-top:3px;font-size:.8rem;line-height:1.55}.lounge-quick-links a{flex:1 1 175px;min-height:60px;padding:10px 13px;border:1px solid #d3ddcb;border-radius:9px;background:#fff;color:#285640;text-decoration:none}.lounge-quick-links a strong{font-size:.87rem}.lounge-quick-links a small{margin-top:3px;color:#665f51;font-size:.75rem}.lounge-quick-links a:hover{background:#f3f7ef}.lounge-quick-links a:focus-visible{outline:3px solid #bc853e;outline-offset:3px}@media(max-width:600px){.lounge-quick-links{padding:14px}.lounge-quick-links__intro{flex-basis:100%}.lounge-quick-links a{flex-basis:calc(50% - 5px);min-width:0}}
+
+/* Keep the quick links aligned with the lounge sections. */
+.lounge-quick-links {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(1120px, calc(100% - 40px));
+  margin: 22px auto;
+}
+.lounge-quick-links__intro { grid-column: 1 / -1; min-width: 0; }
+.lounge-quick-links a { box-sizing: border-box; min-width: 0; }
+@media (max-width: 760px) {
+  .lounge-quick-links { width: calc(100% - 24px); }
+}
