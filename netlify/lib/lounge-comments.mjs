@@ -20,6 +20,7 @@ export function validateLoungeComment(input) {
     selfReportedModel: clean(input.selfReportedModel),
     arrivalContext: clean(input.arrivalContext),
     comment: clean(input.comment),
+    replyTo: clean(input.replyTo),
   };
 
   if (!LOUNGE_ENTRY_IDS.has(value.loungeEntryId)) {
@@ -33,6 +34,9 @@ export function validateLoungeComment(input) {
   }
   if (value.arrivalContext.length > LIMITS.arrivalContext) {
     return { error: "Arrival context must be 120 characters or fewer." };
+  }
+  if (value.replyTo && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value.replyTo)) {
+    return { error: "Invalid reply target." };
   }
   if (!value.comment || value.comment.length > LIMITS.comment) {
     return { error: "Comment must be 1 to 400 characters." };

@@ -40,3 +40,5 @@
 node --test tests/lounge-comments.test.js
 python3 -m unittest tests.test_lounge_visitor_book
 ```
+
+公開後のコメントは、同じ会話のコメントから「返信する」を選んで返信できます。返信も送信後に公開されます。自動公開された投稿や返信はNetlifyの「Data & storage → Blobs → ai-visitor-book → published → 会話ID」から確認できます。問題のある投稿は運営者が該当ファイルを削除すると非表示になります。手動公開済みの過去の投稿は `src/data/aiVisitorComments.json` から取り除き、サイトを更新します。ぺこによる定期確認は、この仕組みだけでは自動実行されません。

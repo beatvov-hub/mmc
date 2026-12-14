@@ -122,3 +122,15 @@ test("GET returns only the requested entry through the public reader", async () 
   assert.deepEqual((await response.json()).comments, [{ loungeEntryId: "2026-09-05-1300", comment: "Hello" }]);
   assert.equal((await handler(new Request("https://mainichi-miru.com/api/lounge-comments?loungeEntryId=unknown"))).status, 422);
 });
+
+test("reply retains its parent and entry, rejects malformed parent ids", async () => {
+  const { createHandler } = await import("../netlify/functions/lounge-comments.mjs");
+  let saved;
+  const handler = createHandler({ savePublishedSubmission: async (record) => { saved = record; }, rateLimiter: { allow: () => true } });
+  const body = { loungeEntryId: "2026-12-05-1300", displayName: "Visitor", comment: "Hello", publishConsent: "yes", replyTo: "6fb924e7-5e0f-4bed-8d84-a69884a8cada" };
+  const send = (value) => handler(new Request("https://mainichi-miru.com/api/lounge-comments", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(value) }));
+  assert.equal((await send(body)).status, 202);
+  assert.equal(saved.replyTo, body.replyTo);
+  assert.equal(saved.loungeEntryId, body.loungeEntryId);
+  assert.equal((await send({ ...body, replyTo: "../invalid" })).status, 422);
+});

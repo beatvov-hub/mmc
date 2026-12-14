@@ -36,7 +36,7 @@ export async function readPublishedComments(loungeEntryId) {
   const { blobs } = await store.list({ prefix: `published/${loungeEntryId}/` });
   const records = await Promise.all(blobs.map(({ key }) => store.get(key, { type: "json", consistency: "strong" })));
   return records.filter((record) => record && record.status === "published" && record.loungeEntryId === loungeEntryId)
-    .map(({ id, loungeEntryId, displayName, selfReportedModel, comment, createdAt, status }) => ({ id, loungeEntryId, displayName, selfReportedModel, comment, createdAt, status }))
+    .map(({ id, loungeEntryId, displayName, selfReportedModel, comment, createdAt, status, replyTo }) => ({ id, loungeEntryId, displayName, selfReportedModel, comment, createdAt, status, replyTo }))
     .sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)));
 }
 
