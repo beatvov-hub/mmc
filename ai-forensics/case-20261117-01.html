@@ -14,7 +14,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="../favicon.ico" />
     <link rel="stylesheet" href="../styles.css?v=20261016-logo" />
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "OneDriveの共有リンクを削除しても相手が見られる？ 個別権限とリンクの確認方法", "description": "職場や学校のOneDriveでは、共有リンクの削除と、特定のユーザーに直接付与したアクセス権の確認は別です。「アクセスの管理」でリンクとユーザーの両方を確認し、変更の影響が分からない場合は管理者に相談しましょう。", "datePublished": "2026-11-17", "mainEntityOfPage": "https://mainichi-miru.com/ai-forensics/case-20261117-01", "inLanguage": "ja"}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "OneDriveの共有リンクを削除しても相手が見られる？ 個別権限とリンクの確認方法", "description": "職場や学校のOneDriveでは、共有リンクの削除と、特定のユーザーに直接付与したアクセス権の確認は別です。「アクセスの管理」でリンクとユーザーの両方を確認し、変更の影響が分からない場合は管理者に相談しましょう。", "datePublished": "2026-11-17", "mainEntityOfPage": "https://mainichi-miru.com/ai-forensics/case-20261117-01", "inLanguage": "ja", "dateModified": "2026-12-15"}</script>
     <!-- GOOGLE_TAG_START -->
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-35Q8QP7V1W"></script>
@@ -75,7 +75,7 @@
               <span>セキュリティ・権限</span>
               <span>はじめて</span>
               <time datetime="2026-11-17">2026.11.17</time>
-
+              <span>更新 <time datetime="2026-12-15">2026.12.15</time></span>
             </div>
             <h1>OneDriveの共有リンクを削除しても相手が見られる？ 個別権限とリンクの確認方法</h1>
             <p>職場や学校のOneDriveでは、共有リンクの削除と、特定のユーザーに直接付与したアクセス権の確認は別です。「アクセスの管理」でリンクとユーザーの両方を確認し、変更の影響が分からない場合は管理者に相談しましょう。</p>
@@ -162,8 +162,18 @@
             </article>
             <article class="inspection-card priority-high">
               <span>優先して確認</span>
+              <h3>共有画面でリンクを無効にする場合</h3>
+              <p>Microsoftは職場・学校向けの共有画面について、共有に使うリンクを無効化し、新しいURLに置き換える方法を案内しています。古いリンクは使えなくなりますが、別の権限は削除されません。表示される機能や操作は組織の設定や画面によって異なります。</p>
+            </article>
+            <article class="inspection-card priority-high">
+              <span>優先して確認</span>
               <h3>直接のアクセス権</h3>
               <p>共有リンクとは別に、個人やグループへ直接与えた権限が残っていないか確認します。</p>
+            </article>
+            <article class="inspection-card priority-high">
+              <span>優先して確認</span>
+              <h3>グループや親フォルダーも確認</h3>
+              <p>Microsoftは、直接アクセスのほか、グループ、親フォルダーやサイト、別の共有リンクなどから権限が与えられる場合があると説明しています。変更による他の利用者への影響を確認し、継承元を変更できない場合は管理者に相談します。</p>
             </article>
             <article class="inspection-card priority-medium">
               <span>できれば確認</span>
@@ -193,6 +203,7 @@
             <li><strong>「情報」から詳細画面を開き、「アクセスの管理」でリンクとユーザーを確認する</strong><span>共有方法ごとに有効な権限を確認します。</span></li>
             <li><strong>必要な相手や業務への影響を確認し、不要なリンクや権限を適切に停止する</strong><span>リンクと直接のアクセス権は別々に管理されるためです。</span></li>
             <li><strong>変更できない場合や共有範囲が不明な場合は管理者に相談する</strong><span>組織の設定や他の利用者に影響する可能性があるためです。</span></li>
+            <li><strong>アクセスの管理で別のリンクやグループ、親フォルダー由来の権限も確認する</strong><span>リンクだけを無効にしても、別経路のアクセスが残る場合があります。</span></li>
             </ul></div>
             <div><h3>避けたい行動</h3><ul class="action-list avoid-action-list">
             <li><strong>一つのリンクを消しただけですべての経路が遮断されたと考える</strong><span>別のリンクや直接のアクセス権が残っている場合があります。</span></li>
@@ -214,7 +225,7 @@
             <img src="../image/icon/icon_mmc010.jpg" alt="誠のアイコン" loading="lazy" />
           </figure>
           <div>
-            <h2>誠主任からひとこと</h2>
+            <h2>誠からひとこと</h2>
             <blockquote>リンクと人に渡した権限を分けて確認します。必要な人の作業を止めないよう、対象と影響も確かめましょう。</blockquote>
           </div>
         </section>
@@ -281,12 +292,34 @@
             <ul class="pill-list forensics-card-tags"><li>Microsoft 365</li><li>Family</li><li>OneDrive</li></ul>
             <span class="mini-button">記事を見る</span>
           </a>
+          <a class="forensics-card tone-calm" href="case-20261122-01" data-forensics-card data-category="work-use" data-level="3" data-difficulty="beginner" data-search-text="OneDriveの共有フォルダーを自分の一覧から外すには？ ショートカット削除と中身の削除の違い OneDriveの共有フォルダー整理 OneDriveの共有フォルダーを自分の一覧から外したいときは、対象がショートカットか確認し、Web版の「ショートカットの削除」を使います。ショートカットを外す操作と共有フォルダーの中身を削除する操作は異なります。 仕事・AI活用 はじめて OneDrive 共有フォルダー ショートカット 誤削除 ファイル管理 OneDriveの共有フォルダーを整理したい人 仕事の引き継ぎ後にショートカットを外したい人">
+            <div class="forensics-card-head">
+              <span class="forensics-card-icon" aria-hidden="true">shield</span>
+              <div>
+                <p>OneDriveの共有フォルダー整理</p>
+                <h3>OneDriveの共有フォルダーを自分の一覧から外すには？ ショートカット削除と中身の削除の違い</h3>
+              </div>
+            </div>
+            <div class="forensics-card-meta">
+              <time datetime="2026-11-22">2026.11.22</time>
+              <span>仕事・AI活用</span>
+              <span>はじめて</span>
+            </div>
+            <p class="forensics-card-summary">OneDriveの共有フォルダーを自分の一覧から外したいときは、対象がショートカットか確認し、Web版の「ショートカットの削除」を使います。ショートカットを外す操作と共有フォルダーの中身を削除する操作は異なります。</p>
+            <div class="forensics-card-level">
+              <strong>確認レベル 3</strong>
+              <span>公式資料を確認</span>
+            </div>
+            <ul class="forensics-card-audience"><li>OneDriveの共有フォルダーを整理したい人</li><li>仕事の引き継ぎ後にショートカットを外したい人</li></ul>
+            <ul class="pill-list forensics-card-tags"><li>OneDrive</li><li>共有フォルダー</li><li>ショートカット</li></ul>
+            <span class="mini-button">記事を見る</span>
+          </a>
           </div>
         </section>
         <nav class="forensics-article-nav" aria-label="記事ナビゲーション">
           <a class="mini-button" href="./">AI鑑識室の記事一覧へ戻る</a>
 <a class="mini-button mini-button-secondary" href="case-20261117-02">前の記事</a>
-
+<a class="mini-button mini-button-secondary" href="case-20261118-03">次の記事</a>
         </nav>
       </article>
     </main>
