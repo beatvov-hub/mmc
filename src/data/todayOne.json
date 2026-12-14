@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "entries": [
     {
       "date": "2026-08-28",
@@ -5220,6 +5220,68 @@
         {
           "label": "Miro利用規約：サービス利用条件",
           "url": "https://miro.com/legal/terms-of-service/"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "slug": "pagefind-japanese-static-site-search-free-mit",
+      "useCategory": "Web運用・アクセス分析",
+      "name": "Pagefind",
+      "category": "静的サイト内検索 / MIT OSS",
+      "officialUrl": "https://pagefind.app/",
+      "summary": "Pagefindは、公開用の静的HTMLから、ブラウザーで使うサイト内検索データを生成するOSSです。",
+      "whyToday": "案内や規約を複数のHTMLページに分けると、読者が知りたい語句がどのページにあるか探しにくくなります。Pagefindはサイトのビルド後に検索用の静的ファイルを作るので、検索のためだけのサーバーを追加せずにページ横断検索を試せます。",
+      "useFor": "例えば、イベント案内を「概要」「申込方法」「アクセス」の3ページに分けた静的サイトを想定します。Node.js環境を用意し、検索UIを置いたHTMLとlang=\"ja\"を含むサイトをpublic/へビルドします。次に「npx -y pagefind --site public --serve」を実行するとpublic/pagefindに検索用ファイルができ、ローカルプレビューで動きを確認できます。最初は3ページだけを対象に「来場方法」などの語を検索し、期待したページが見つかるか確かめてください。",
+      "recommendedFor": {
+        "employeeId": "MMC-008",
+        "reason": "開発推進部長のアキトに、公開用のHTMLを3ページだけ使った検索プレビューを組み立ててもらい、日本語の検索語で各ページが見つかるか、ビルド後に何を更新するかを記した導入メモを受け取りたいです。"
+      },
+      "keiComment": "静的ファイルを置く構成のまま検索を足せるので、イベント案内のページ数が増えても新しいサーバーを運用せず試せます。記事を更新したら検索用ファイルも作り直す運用になるため、ビルドに組み込めるかを採用前に確認してください。",
+      "verifiedAt": "2026-12-15",
+      "status": "published",
+      "pricing": "PagefindはMIT Licenseのオープンソースソフトウェアで、ソフトウェア利用料や検索API利用料はありません。検索用ファイルも静的サイトと一緒に配布できます。",
+      "conditions": "Node.jsの実行環境と、ビルド済みの静的HTMLが必要です。検索UIをページへ追加してからビルドし、Pagefindをその出力先に実行します。日本語検索では、HTMLにlang=\"ja\"を設定し、npxで配布されるextended版を使います。",
+      "license": "MIT License",
+      "notes": "2026-12-15にPagefind公式ドキュメントとGitHubのMIT Licenseを確認しました。説明したイベント案内は公式手順に基づく想定例で、実機検証やMMCへの導入実績を示すものではありません。Pagefindは静的サイト検索のライブラリで、Agent SkillやMCPではありません。",
+      "archiveTitle": "Pagefindで日本語の静的サイト検索を追加できる？",
+      "archiveDescription": "ビルド済みHTMLを検索できるか、Pagefindの日本語対応と最初の確認手順を紹介します。",
+      "forWho": "Web担当者のうち、複数のHTMLページに分かれた案内や規約を、読者が横断して探せるようにしたい人向けです。",
+      "cautions": "Pagefindが読むのはビルド後の静的HTMLです。ページを更新したときは検索用ファイルも再生成してください。公開対象外のHTMLを検索対象に含めないよう、ビルド出力を確認します。日本語は単語の分割に対応しますが、語尾などをならす語幹処理には対応していません。",
+      "faq": [
+        {
+          "question": "Pagefindを使うと検索サーバーが必要ですか？",
+          "answer": "必要ありません。ビルド後に作られる検索用の静的ファイルをサイトと一緒に配布し、ブラウザー側で検索できます。「--serve」はローカル確認用のプレビューを起動する指定です。"
+        },
+        {
+          "question": "日本語の文章も検索できますか？",
+          "answer": "できます。npx版は日本語などの分割処理に対応したextended版を使います。HTMLにlang=\"ja\"を付けると日本語用として扱われますが、語幹処理には対応しないため、言い換えや活用形まで同じ語として検索できるとは限りません。"
+        }
+      ],
+      "officialSources": [
+        {
+          "label": "Pagefind公式Quick Start：検索UIの追加からローカル確認まで",
+          "url": "https://pagefind.app/docs/"
+        },
+        {
+          "label": "Pagefind公式ドキュメント：npx導入と日本語対応版",
+          "url": "https://pagefind.app/docs/installation/"
+        },
+        {
+          "label": "Pagefind公式ドキュメント：静的HTMLの索引作成と出力ファイル",
+          "url": "https://pagefind.app/docs/running-pagefind/"
+        },
+        {
+          "label": "Pagefind公式ドキュメント：日本語検索とlang属性",
+          "url": "https://pagefind.app/docs/multilingual/"
+        },
+        {
+          "label": "Pagefind公式GitHub：概要とMIT License",
+          "url": "https://github.com/Pagefind/pagefind"
+        },
+        {
+          "label": "Pagefind公式GitHub：MIT License全文",
+          "url": "https://github.com/Pagefind/pagefind/blob/main/LICENSE"
         }
       ]
     }

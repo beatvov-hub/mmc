@@ -81,61 +81,61 @@
       <article class="today-one-entry" aria-labelledby="today-one-entry-name">
         <header class="today-one-entry-header">
           <div class="today-one-entry-meta">
-            <time datetime="2026-12-14">2026.12.14 MON</time>
-            <span>オンラインホワイトボード / 無料プランあり</span>
+            <time datetime="2026-12-15">2026.12.15 TUE</time>
+            <span>静的サイト内検索 / MIT OSS</span>
           </div>
           <p class="today-one-entry-label">今日のひとつ</p>
-          <h2 id="today-one-entry-name">Miro</h2>
-          <a class="today-one-official-link" href="https://miro.com/" target="_blank" rel="noopener noreferrer">公式サイトを見る <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a>
+          <h2 id="today-one-entry-name">Pagefind</h2>
+          <a class="today-one-official-link" href="https://pagefind.app/" target="_blank" rel="noopener noreferrer">公式サイトを見る <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a>
         </header>
         <div class="today-one-content-grid">
           <section class="today-one-section today-one-audience" aria-labelledby="today-one-audience-title">
             <p class="section-kicker">For Whom</p>
             <h2 id="today-one-audience-title">こんな人向け</h2>
-            <p>イベントの時刻・内容・担当が複数のメモに散らばり、当日配布用の進行表にまとめたい担当者向けです。</p>
+            <p>Web担当者のうち、複数のHTMLページに分かれた案内や規約を、読者が横断して探せるようにしたい人向けです。</p>
           </section>
           <section class="today-one-section today-one-conclusion" aria-labelledby="today-one-conclusion-title">
             <p class="section-kicker">The Answer</p>
             <h2 id="today-one-conclusion-title">結論</h2>
-            <p>Miroは、進行項目やアイデアを付箋で並べ、複数人で整理できるオンラインホワイトボードです。</p>
+            <p>Pagefindは、公開用の静的HTMLから、ブラウザーで使うサイト内検索データを生成するOSSです。</p>
           </section>
           <section class="today-one-section today-one-method" aria-labelledby="today-one-use-title">
             <p class="section-kicker">How to Use</p>
             <h2 id="today-one-use-title">やり方／確認方法</h2>
-            <p>例えば、社内イベントの進行案を担当者で確認する想定です。Miroの無料アカウントでボードを1つ作り、ExcelやGoogle Sheetsの一列に「時刻・進行内容・担当」を1行ずつまとめてコピーし、ボードに付箋として貼り付けます。付箋を時刻順に並べ、必要な範囲を囲むフレームを作ってPDFに書き出せば、当日用の進行表になります。まず5項目ほどで順番と担当の抜けを見て、小サイズPDFで文字が読めるか確かめてください。</p>
+            <p>例えば、イベント案内を「概要」「申込方法」「アクセス」の3ページに分けた静的サイトを想定します。Node.js環境を用意し、検索UIを置いたHTMLとlang=&quot;ja&quot;を含むサイトをpublic/へビルドします。次に「npx -y pagefind --site public --serve」を実行するとpublic/pagefindに検索用ファイルができ、ローカルプレビューで動きを確認できます。最初は3ページだけを対象に「来場方法」などの語を検索し、期待したページが見つかるか確かめてください。</p>
           </section>
           <section class="today-one-section" aria-labelledby="today-one-why-title">
             <p class="section-kicker">Why Today</p>
             <h2 id="today-one-why-title">なぜ今日はこれ？</h2>
-            <p>イベント直前は時刻や担当の変更が重なり、議事録の文章だけでは進行順を追いにくくなります。付箋の位置をそのまま時間順の見取り図にできるMiroなら、変更箇所を同じ盤面で見ながら整理できます。</p>
+            <p>案内や規約を複数のHTMLページに分けると、読者が知りたい語句がどのページにあるか探しにくくなります。Pagefindはサイトのビルド後に検索用の静的ファイルを作るので、検索のためだけのサーバーを追加せずにページ横断検索を試せます。</p>
           </section>
           <section class="today-one-section today-one-faq" aria-labelledby="today-one-faq-title">
             <p class="section-kicker">Cautions & FAQ</p>
             <h2 id="today-one-faq-title">注意点・FAQ</h2>
-            <p class="today-one-caution">Freeチームのボードはチーム内共有が基本で、メンバーは編集できます。機密情報や個人情報を安易に貼らず、共有範囲を確認してください。無料プランのPDFは小サイズで、リンクは埋め込まれません。</p><div class="today-one-faq-item">
-          <h3>Miro FreeのままPDFに書き出せますか？</h3>
-          <p>できます。Freeプランは小サイズでのPDF書き出しに対応しています。小サイズのPDFにはボード上のリンクが埋め込まれないため、リンクも配りたい資料では出力後の確認が必要です。</p>
+            <p class="today-one-caution">Pagefindが読むのはビルド後の静的HTMLです。ページを更新したときは検索用ファイルも再生成してください。公開対象外のHTMLを検索対象に含めないよう、ビルド出力を確認します。日本語は単語の分割に対応しますが、語尾などをならす語幹処理には対応していません。</p><div class="today-one-faq-item">
+          <h3>Pagefindを使うと検索サーバーが必要ですか？</h3>
+          <p>必要ありません。ビルド後に作られる検索用の静的ファイルをサイトと一緒に配布し、ブラウザー側で検索できます。「--serve」はローカル確認用のプレビューを起動する指定です。</p>
         </div><div class="today-one-faq-item">
-          <h3>Freeチームのボードは誰に共有されますか？</h3>
-          <p>初期状態ではチームメンバー全員に共有され、メンバーは編集できます。Freeプランにも基本的な共有設定はありますが、非公開ボード機能は有料プランです。</p>
+          <h3>日本語の文章も検索できますか？</h3>
+          <p>できます。npx版は日本語などの分割処理に対応したextended版を使います。HTMLにlang=&quot;ja&quot;を付けると日本語用として扱われますが、語幹処理には対応しないため、言い換えや活用形まで同じ語として検索できるとは限りません。</p>
         </div>
           </section>
           <section class="today-one-section today-one-sources" aria-labelledby="today-one-sources-title">
             <p class="section-kicker">Primary Sources</p>
             <h2 id="today-one-sources-title">公式ソース</h2>
-            <ul><li><a href="https://miro.com/" target="_blank" rel="noopener noreferrer">Miro公式サイト：オンラインホワイトボードの概要 <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://miro.com/pricing/" target="_blank" rel="noopener noreferrer">Miro公式料金：Freeの利用料と編集可能ボード数 <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://help.miro.com/hc/en-us/articles/360017572054-Sticky-notes" target="_blank" rel="noopener noreferrer">Miroヘルプ：表計算ソフトから付箋を作る <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://help.miro.com/hc/en-us/articles/360017572754-How-to-export-your-board" target="_blank" rel="noopener noreferrer">Miroヘルプ：ボードをPDFへ書き出す手順とFreeの制限 <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://help.miro.com/hc/en-us/articles/360014270500-Understanding-Miro-plans-and-pricing" target="_blank" rel="noopener noreferrer">Miroヘルプ：Freeのボード数とチーム共有 <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://miro.com/legal/terms-of-service/" target="_blank" rel="noopener noreferrer">Miro利用規約：サービス利用条件 <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li></ul>
+            <ul><li><a href="https://pagefind.app/docs/" target="_blank" rel="noopener noreferrer">Pagefind公式Quick Start：検索UIの追加からローカル確認まで <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://pagefind.app/docs/installation/" target="_blank" rel="noopener noreferrer">Pagefind公式ドキュメント：npx導入と日本語対応版 <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://pagefind.app/docs/running-pagefind/" target="_blank" rel="noopener noreferrer">Pagefind公式ドキュメント：静的HTMLの索引作成と出力ファイル <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://pagefind.app/docs/multilingual/" target="_blank" rel="noopener noreferrer">Pagefind公式ドキュメント：日本語検索とlang属性 <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://github.com/Pagefind/pagefind" target="_blank" rel="noopener noreferrer">Pagefind公式GitHub：概要とMIT License <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://github.com/Pagefind/pagefind/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Pagefind公式GitHub：MIT License全文 <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li></ul>
           </section>
                   <section class="today-one-section today-one-recommendation" aria-labelledby="today-one-recommendation-title">
           <p class="section-kicker">Recommended For</p>
           <h2 id="today-one-recommendation-title">誰に持たせたい？</h2>
           <div class="today-one-member-card">
-            <img src="image/staff/mmc-009-coworks.webp" alt="ケイ" loading="lazy" />
+            <img src="image/staff/mmc-008-coworks.webp" alt="アキト" loading="lazy" />
             <div>
-              <small>MMC-009</small>
-              <h3>ケイ</h3>
-              <p class="today-one-member-role">広報部長 <span>広報部</span></p>
-              <p>広報部長のケイに、イベント進行案から一枚の配布用ボードを組み立ててもらい、初めて見る担当者にも時刻・内容・担当が追えるか確認した校正メモを受け取りたいです。</p>
-              <a class="today-one-profile-link" href="members/kei">プロフィールを見る</a>
+              <small>MMC-008</small>
+              <h3>アキト</h3>
+              <p class="today-one-member-role">開発推進部長 <span>開発推進部</span></p>
+              <p>開発推進部長のアキトに、公開用のHTMLを3ページだけ使った検索プレビューを組み立ててもらい、日本語の検索語で各ページが見つかるか、ビルド後に何を更新するかを記した導入メモを受け取りたいです。</p>
+              <a class="today-one-profile-link" href="members/akito">プロフィールを見る</a>
             </div>
           </div>
         </section>
@@ -148,7 +148,7 @@
                 <img src="image/staff/mmc-009-coworks.webp" alt="ケイ" loading="lazy" />
                 <strong>ケイ｜広報部長</strong>
               </div>
-              <p>付箋の順番を動かしながら相談できるので、会議中に決まった変更をその場で進行表へ反映しやすい構成です。無料プランのPDFは小サイズなので、配布する用紙で文字が読めるかを採用前に確認してください。</p>
+              <p>静的ファイルを置く構成のまま検索を足せるので、イベント案内のページ数が増えても新しいサーバーを運用せず試せます。記事を更新したら検索用ファイルも作り直す運用になるため、ビルドに組み込めるかを採用前に確認してください。</p>
             </div>
             <figure class="today-one-kei-visual">
               <img src="image/today-one/kei-note.webp" alt="メガホン、ノート、虫眼鏡のコラージュ" loading="lazy" />
@@ -159,7 +159,7 @@
                   <section class="today-one-section today-one-basic" aria-labelledby="today-one-basic-title">
           <p class="section-kicker">Basic Information</p>
           <h2 id="today-one-basic-title">基本情報</h2>
-          <dl><div><dt>種別</dt><dd>オンラインホワイトボード / 無料プランあり</dd></div><div><dt>公式サイト</dt><dd><a href="https://miro.com/" target="_blank" rel="noopener noreferrer">公式サイトを開く（外部サイト）</a></dd></div><div><dt>確認日</dt><dd><time datetime="2026-12-14">2026-12-14</time></dd></div><div><dt>料金</dt><dd>Miro Freeは継続利用できる0ドルのプランで、編集可能なボードは3つです。PDF書き出しは小サイズのみで、小サイズPDFにリンクは埋め込まれません。</dd></div><div><dt>利用条件</dt><dd>Miroアカウントとオンライン接続が必要です。Freeチームのボードは初期状態でチームメンバー全員に共有され、メンバーは編集できます。共有設定は基本的な範囲に限られ、非公開ボードは有料プランです。4つ目のボードを作ると最も古いボードが閲覧専用になるため、社内情報を置く前に共有範囲と既存ボードを確認してください。</dd></div><div><dt>ライセンス</dt><dd>クラウドサービス（利用条件はMiro利用規約に準拠）</dd></div><div><dt>補足</dt><dd>2026-12-14にMiro公式の料金情報、ヘルプ、利用規約を確認しました。記載した作業は公式手順に基づく想定例で、MMCでの導入・利用実績や実機検証を示すものではありません。Miroはオンラインホワイトボードであり、Agent SkillやMCPそのものではありません。</dd></div></dl>
+          <dl><div><dt>種別</dt><dd>静的サイト内検索 / MIT OSS</dd></div><div><dt>公式サイト</dt><dd><a href="https://pagefind.app/" target="_blank" rel="noopener noreferrer">公式サイトを開く（外部サイト）</a></dd></div><div><dt>確認日</dt><dd><time datetime="2026-12-15">2026-12-15</time></dd></div><div><dt>料金</dt><dd>PagefindはMIT Licenseのオープンソースソフトウェアで、ソフトウェア利用料や検索API利用料はありません。検索用ファイルも静的サイトと一緒に配布できます。</dd></div><div><dt>利用条件</dt><dd>Node.jsの実行環境と、ビルド済みの静的HTMLが必要です。検索UIをページへ追加してからビルドし、Pagefindをその出力先に実行します。日本語検索では、HTMLにlang=&quot;ja&quot;を設定し、npxで配布されるextended版を使います。</dd></div><div><dt>ライセンス</dt><dd>MIT License</dd></div><div><dt>補足</dt><dd>2026-12-15にPagefind公式ドキュメントとGitHubのMIT Licenseを確認しました。説明したイベント案内は公式手順に基づく想定例で、実機検証やMMCへの導入実績を示すものではありません。Pagefindは静的サイト検索のライブラリで、Agent SkillやMCPではありません。</dd></div></dl>
         </section>
         </div>
       </article>
@@ -168,9 +168,9 @@
           <p class="section-kicker">Archive</p>
           <h2 id="today-one-archive-promo-title">これまでのひとつ。</h2>
         </div>
-        <a class="today-one-archive-latest" href="today-one/archive/2026-12-13-weasyprint-html-css-event-guide-pdf">
-          <time datetime="2026-12-13">2026.12.13</time>
-          <strong>WeasyPrintでWeb案内を配布用PDFにできる？</strong>
+        <a class="today-one-archive-latest" href="today-one/archive/2026-12-14-miro-event-run-of-show-pdf-free">
+          <time datetime="2026-12-14">2026.12.14</time>
+          <strong>Miroでイベント進行表を共有用PDFにできる？</strong>
           <span>この日のひとつを見る →</span>
         </a>
         <a class="today-one-archive-index-link" href="today-one/archive/">アーカイブを見る <span aria-hidden="true">→</span></a>
