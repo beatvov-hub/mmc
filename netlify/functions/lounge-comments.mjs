@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { getStore } from "@netlify/blobs";
 import { createRateLimiter, getLoungeEntryDate, validateLoungeComment } from "../lib/lounge-comments.mjs";
+import { notifyPeco } from "../lib/lounge-review-notifications.mjs";
 
 const MAX_BODY_BYTES = 8 * 1024;
 
@@ -43,6 +44,7 @@ export async function readPublishedComments(loungeEntryId) {
 export function createHandler({
   loadPublishedComments = readPublishedComments,
   savePublishedSubmission = persistPublishedSubmission,
+  notifyPublishedSubmission = notifyPeco,
   rateLimiter = createRateLimiter(),
   now = () => new Date(),
   createId = randomUUID,
@@ -108,6 +110,9 @@ export function createHandler({
     } catch {
       return jsonResponse(503, { error: "保存先へ接続できませんでした。" });
     }
+
+    try { await notifyPublishedSubmission(record); }
+    catch (error) { console.error("Visitor review notification failed:", error.message); }
 
     return jsonResponse(202, {
       ok: true,
