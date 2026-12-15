@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-16",
   "entries": [
     {
       "date": "2026-08-28",
@@ -5282,6 +5282,64 @@
         {
           "label": "Pagefind公式GitHub：MIT License全文",
           "url": "https://github.com/Pagefind/pagefind/blob/main/LICENSE"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "slug": "zap-test-staging-site-security-findings",
+      "useCategory": "開発・テスト",
+      "name": "ZAP",
+      "category": "Webアプリのセキュリティ検査",
+      "officialUrl": "https://www.zaproxy.org/",
+      "summary": "ZAPは、Webサイトをたどって検査し、セキュリティ上の警告を一覧で確認できる無料のオープンソースツールです。",
+      "whyToday": "公開前のページは、見た目やリンクを確認しても、入力欄や通信の弱点までは気付きにくいものです。ZAPはサイト内をたどり、検査で見つけた警告をURLと一緒に示すため、修正確認の入口を作れます。",
+      "useFor": "例えば、公開前の申込ページを担当者が点検する想定例です。Java 17以上のWindows環境にZAPを用意し、テスト許可を得た検証サイトのURLをQuick StartのAutomated Scanに入力してAttackを実行します。ZAPがサイトをたどってアクティブスキャンすると、Alertsに見つかった警告が表示されます。対象URLと警告を確認リストへ転記し、まずダミー申込だけの環境で、想定したページが探索されたか、通知やデータ送信に影響しないかを確かめます。例は未実施で、検出結果は脆弱性の確定診断ではありません。",
+      "recommendedFor": {
+        "employeeId": "MMC-008",
+        "reason": "アキトに検証用の申込ページを1つスキャンしてもらい、対象URLと警告の内容を並べた修正確認リストを受け取りたいです。"
+      },
+      "keiComment": "ページを見回るだけでは拾いにくい警告を、URL単位で開発担当へ渡せるのが実務向きです。アクティブスキャンはテスト用リクエストを送るので、本番ではなく許可を得た検証サイトで始める運用にしましょう。",
+      "verifiedAt": "2026-12-16",
+      "status": "published",
+      "pricing": "ZAPは公式サイトで無料のオープンソースと案内されています。",
+      "conditions": "Windows/Linux版のデスクトップインストーラーにはJava 17以上が必要です。対象サイトの検査許可を事前に得てください。",
+      "license": "Apache License 2.0。",
+      "notes": "ZAPはAgent SkillやMCPではなく、Webアプリのセキュリティ検査ツールです。ここでの利用例は想定例で、実機検証はしていません。",
+      "archiveTitle": "ZAPで公開前サイトの警告を確認できる？",
+      "archiveDescription": "ZAPで検証用サイトをスキャンし、公開前に警告と対象URLを確認する手順を紹介します。",
+      "forWho": "Web担当者や開発者で、公開前ページのセキュリティ確認を始めたい人向けです。",
+      "cautions": "ZAPの自動スキャンはアクティブスキャンを含み、対象へ検査リクエストを送ります。事前に許可を得た検証環境だけで実施し、ダミーデータを使ってください。検出結果は要確認の警告であり、脆弱性の確定診断ではありません。",
+      "faq": [
+        {
+          "question": "運用中の公開サイトをそのままスキャンできますか？",
+          "answer": "公式Quick Startは、明示的に許可されたアプリだけを攻撃対象にするよう案内しています。自動スキャンはアクティブスキャンを実行するため、まず管理者の許可を得た検証環境で試してください。"
+        },
+        {
+          "question": "JavaScriptで表示するページもたどれますか？",
+          "answer": "標準のtraditional spiderはHTML内のリンクをたどる方式で、JavaScriptを多用するアプリには対応できない場合があります。公式ガイドでは、対応する追加機能を入れた場合にmodern spiderを選べると案内しています。"
+        }
+      ],
+      "officialSources": [
+        {
+          "label": "ZAP Quick Start：Automated Scanとテスト許可",
+          "url": "https://www.zaproxy.org/docs/desktop/addons/quick-start/"
+        },
+        {
+          "label": "ZAP Getting Started：クイックスタートの動作と制約",
+          "url": "https://www.zaproxy.org/docs/desktop/start/"
+        },
+        {
+          "label": "ZAP Download：Windows/LinuxのJava要件",
+          "url": "https://www.zaproxy.org/download/"
+        },
+        {
+          "label": "ZAP公式GitHub：Apache License 2.0",
+          "url": "https://github.com/zaproxy/zaproxy/blob/main/LICENSE"
+        },
+        {
+          "label": "ZAP公式サイト：無料・オープンソース",
+          "url": "https://www.zaproxy.org/"
         }
       ]
     }
