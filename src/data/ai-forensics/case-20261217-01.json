@@ -1,0 +1,136 @@
+{
+  "id": "case-20261217-01",
+  "publishedAt": "2026-12-17",
+  "title": "Teams会議のロビーに知らないボットがいたら？ 参加を許可する前の確認",
+  "shortTitle": "Teams会議の外部ボットを確認",
+  "category": "security",
+  "difficulty": "beginner",
+  "targetAudience": [
+    "Teams会議のロビーを管理する主催者や共同開催者"
+  ],
+  "summary": "Teams会議のロビーに見覚えのないボットがいる場合は、一括で許可する前に、参加者へ目的や提供元を確認します。不要・不明なら拒否し、組織の管理者にも相談しましょう。",
+  "scenario": {
+    "headline": "会議開始時に、見知らぬ議事録ボットらしき参加者がロビーで待機していた",
+    "description": "Teams会議のロビーに見覚えのないボットがいる場合は、一括で許可する前に、参加者へ目的や提供元を確認します。不要・不明なら拒否し、組織の管理者にも相談しましょう。",
+    "whyItMatters": "外部ボットは会議を記録や文字起こしする可能性があります。正当なツールもあるため、依頼者と目的を確認します。"
+  },
+  "question": {
+    "text": "見覚えのないボットを見つけたら？",
+    "choices": [
+      {
+        "id": "0",
+        "label": "参加させる前に、参加者へ別の連絡手段で確認する",
+        "description": "許可された用途と依頼者を確認してから、個別に判断できます。"
+      },
+      {
+        "id": "1",
+        "label": "全員を一括で許可し、参加後に調べる",
+        "description": "意図しない記録が始まる可能性があります。"
+      },
+      {
+        "id": "2",
+        "label": "ボットと表示されない参加者なら必ず安全だと考える",
+        "description": "検出されない場合もあります。"
+      }
+    ],
+    "recommendedAnswers": [
+      "0"
+    ],
+    "explanation": "許可された用途と依頼者を確認してから、個別に判断できます。"
+  },
+  "inspectionPoints": [
+    {
+      "title": "ロビーの待機者を確認",
+      "description": "会議の参加者一覧からロビーの待機者を確認します。Microsoftによると、識別されたボットと、ボットとして識別されない待機者が同じ一覧に含まれる場合があります。",
+      "priority": "high"
+    },
+    {
+      "title": "依頼者と利用目的を確認",
+      "description": "参加者へ普段の連絡手段で、利用したいツールの提供元、録音や文字起こしの有無、保存先と共有範囲を確認します。",
+      "priority": "high"
+    },
+    {
+      "title": "不明なら許可を保留または拒否",
+      "description": "Microsoftは、ロビーを管理するユーザーが待機中の参加者を個別に許可または拒否できると案内しています。一括許可する前に一覧を確認しましょう。",
+      "priority": "high"
+    },
+    {
+      "title": "識別と設定の限界",
+      "description": "Microsoftによると、識別された外部ボットの許可時には記録・文字起こしの可能性を知らせる確認が表示されます。表示や利用できる操作は組織の設定により異なります。表示がないことは安全の保証ではありません。",
+      "priority": "medium"
+    },
+    {
+      "title": "会議前にロビー設定を確認",
+      "description": "開催者は会議オプションの「ロビーをバイパスできるユーザー」を確認できます。変更できない場合や組織の方針が不明な場合は管理者に相談します。",
+      "priority": "medium"
+    }
+  ],
+  "verificationLevel": 3,
+  "verificationLabel": "公式資料と確認手順を確認",
+  "verificationMessage": "会議の外部ボットは、依頼者・目的・記録先を確認してから参加を許可する。",
+  "verdict": {
+    "label": "参加させる前に、参加者へ別の連絡手段で確認する",
+    "description": "Teams会議のロビーに見覚えのないボットがいる場合は、一括で許可する前に、参加者へ目的や提供元を確認します。不要・不明なら拒否し、組織の管理者にも相談しましょう。",
+    "confidence": "high"
+  },
+  "safeActions": [
+    {
+      "action": "参加者へ別経路で依頼と用途を確認する",
+      "reason": "必要な議事録ツールか判断できます。"
+    },
+    {
+      "action": "不明な待機者を一括許可しない",
+      "reason": "意図しない参加を避けられます。"
+    },
+    {
+      "action": "必要に応じて管理者へ相談する",
+      "reason": "組織の会議や記録のルールを確認できます。"
+    }
+  ],
+  "avoidActions": [
+    {
+      "action": "ボットをすべて危険と決めつける",
+      "reason": "正当な業務用ツールもあります。"
+    },
+    {
+      "action": "警告が出なければ全員安全だと考える",
+      "reason": "すべてが検出されるとは限りません。"
+    }
+  ],
+  "positiveUse": {
+    "title": "確認してから便利に使う",
+    "description": "利用環境や組織のルールを確認し、必要に応じて管理者に相談します。",
+    "examples": [
+      "参加者へ別経路で依頼と用途を確認する",
+      "不明な待機者を一括許可しない",
+      "必要に応じて管理者へ相談する"
+    ]
+  },
+  "makotoComment": "ボットかどうかより、誰が何のために使い、記録がどこへ残るかを確認しましょう。",
+  "oneLineLesson": "会議の外部ボットは、依頼者・目的・記録先を確認してから参加を許可する。",
+  "tags": [
+    "Teams",
+    "会議",
+    "ロビー",
+    "ボット",
+    "議事録"
+  ],
+  "sources": [
+    {
+      "title": "Microsoft Teams 会議でのロビーの使用",
+      "publisher": "Microsoft サポート",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://support.microsoft.com/ja-jp/teams/meetings/using-the-lobby-in-microsoft-teams-meetings"
+    }
+  ],
+  "visualSuggestion": {
+    "mainVisual": "会議開始時に、見知らぬ議事録ボットらしき参加者がロビーで待機していた場面",
+    "cardIcon": "shield",
+    "accentTone": "calm"
+  },
+  "relatedArticleIds": [
+    "case-20261208-02",
+    "case-20261216-01"
+  ]
+}
