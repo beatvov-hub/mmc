@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-17",
   "entries": [
     {
       "date": "2026-08-28",
@@ -5340,6 +5340,60 @@
         {
           "label": "ZAP公式サイト：無料・オープンソース",
           "url": "https://www.zaproxy.org/"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "slug": "deno-typescript-tests-without-extra-runner",
+      "useCategory": "開発・テスト",
+      "name": "Deno",
+      "category": "JavaScript / TypeScript実行・テスト",
+      "officialUrl": "https://deno.com/",
+      "summary": "Denoは、JavaScriptやTypeScriptをそのまま実行し、組み込みのテスト機能で小さなプログラムを確かめられる無料の開発ツールです。",
+      "whyToday": "AIが書いた短いTypeScriptをいきなり業務用ページへ入れると、日付の境界条件の見落としに気付きにくいことがあります。Denoなら実行環境とテスト機能をまとめて用意でき、ファイルやネットワークへの権限も必要なときだけ付ける設計なので、試験用コードを小さく切り出して確かめる入口になります。",
+      "useFor": "例えば、告知ページの掲載開始日と終了日の順序を判定する小さなTypeScript関数を作る想定例です。Denoを用意し、正しい期間と逆転した期間をDeno.testでテストに書いて、deno testを実行します。TypeScriptは変換作業なしで直接動き、テストの成否が表示されるため、まずこの2ケースが意図どおり通るかを確認できます。計算だけのテストなら、追加のテスト実行環境を組まずに試せます。",
+      "recommendedFor": {
+        "employeeId": "MMC-008",
+        "reason": "アキトに公開期間チェックの関数と境界ケース2件のテストを小さく作ってもらい、結果と既存コードへ取り込む際の注意点を受け取りたいです。"
+      },
+      "keiComment": "掲載期間の開始・終了を取り違えると、告知の出し分けにも影響します。まず日付判定だけを別ファイルで試し、既存サイトへ入れるのはテストケースが意図どおり通った後にするのがよさそうです。",
+      "verifiedAt": "2026-12-17",
+      "status": "published",
+      "pricing": "Denoのランタイムは公式GitHubでMITライセンスのオープンソースとして公開されています。ここではローカル実行のみを扱い、ホスティングサービスの料金は含めません。",
+      "conditions": "利用前にDeno CLIをインストールします。紹介例はローカルの計算テストなので、APIキーや外部サービスは不要です。",
+      "license": "MIT License（Deno公式GitHub）。",
+      "notes": "Deno Deployなどのホスティングサービスではなく、ローカルのJavaScript / TypeScriptランタイムと組み込みテスト機能を紹介します。利用例は想定例で、実機検証はしていません。",
+      "archiveTitle": "DenoならTypeScriptのテスト環境を別途用意しなくていい？",
+      "archiveDescription": "DenoでTypeScriptを直接実行し、掲載期間の境界ケースを組み込みテストで確かめる手順を紹介します。",
+      "forWho": "TypeScriptで小さな確認用スクリプトを書きたい開発担当者で、実行・テスト環境の準備を簡単にしたい人向けです。",
+      "cautions": "テストが通るのは書いたケースの範囲だけです。実際の掲載ルールやタイムゾーンの扱いをテストへ反映し、既存機能へ組み込む前に影響範囲を確認してください。",
+      "faq": [
+        {
+          "question": "TypeScriptを実行する前にJavaScriptへ変換する必要がありますか？",
+          "answer": "Denoの公式ガイドでは、TypeScriptをビルド手順なしで直接実行できると説明されています。"
+        },
+        {
+          "question": "テストを動かすために別のテストランナーを入れますか？",
+          "answer": "DenoにはJavaScriptとTypeScript向けのテストランナーが組み込まれており、deno testで実行できます。"
+        }
+      ],
+      "officialSources": [
+        {
+          "label": "Deno公式ガイド：TypeScriptを直接実行、権限の初期設定",
+          "url": "https://docs.deno.com/runtime/run/"
+        },
+        {
+          "label": "Deno公式ドキュメント：組み込みテストランナー",
+          "url": "https://docs.deno.com/runtime/test/"
+        },
+        {
+          "label": "Deno公式ドキュメント：Windowsを含むインストール方法",
+          "url": "https://docs.deno.com/runtime/getting_started/installation/"
+        },
+        {
+          "label": "Deno公式GitHub：MIT License",
+          "url": "https://github.com/denoland/deno/blob/main/LICENSE.md"
         }
       ]
     }
