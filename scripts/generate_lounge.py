@@ -635,6 +635,11 @@ def render_talks(block: dict, prefix: str) -> str:
         for line in item.get("lines", []):
             line_type = line.get("type")
             text = text_with_breaks(line.get("text", ""))
+            link = line.get("link")
+            if isinstance(link, dict) and str(link.get("href", "")).startswith("https://"):
+                label = esc(link.get("label", ""))
+                if label:
+                    text = text.replace(label, f'<a href="{esc(link["href"])}">{label}</a>', 1)
             if line_type == "note":
                 lines.append(f'              <p class="talk-note">{text}</p>')
             elif line_type == "strongNote":
