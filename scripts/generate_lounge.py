@@ -602,10 +602,15 @@ def render_archive_intro(logs: list[dict]) -> str:
         </div>'''
 
 
-def render_scene(paragraphs: list[str], signature: str | None = None) -> str:
+def render_scene(paragraphs: list[str], signature: str | None = None, link: dict | None = None) -> str:
     lines = ['        <div class="lounge-log-scene">']
     for paragraph in paragraphs:
-        lines.append(f"          <p>{text_with_breaks(paragraph)}</p>")
+        text = text_with_breaks(paragraph)
+        if isinstance(link, dict) and str(link.get("href", "")).startswith("https://"):
+            label = esc(link.get("label", ""))
+            if label and label in text:
+                text = text.replace(label, f'<a href="{esc(link["href"])}">{label}</a>', 1)
+        lines.append(f"          <p>{text}</p>")
     if signature:
         lines.append(f'          <p class="lounge-log-signature">{text_with_breaks(signature)}</p>')
     lines.append("        </div>")
@@ -709,7 +714,7 @@ def render_content(log: dict, prefix: str) -> str:
             if index + 1 < len(blocks) and blocks[index + 1].get("type") == "signature":
                 signature = blocks[index + 1].get("text", "")
                 index += 1
-            rendered.append(render_scene(block.get("paragraphs", []), signature))
+            rendered.append(render_scene(block.get("paragraphs", []), signature, block.get("link")))
         elif block_type == "talks":
             rendered.append(render_talks(block, prefix))
         elif block_type == "quote":
