@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-19",
   "entries": [
     {
       "date": "2026-08-28",
@@ -5452,6 +5452,64 @@
         {
           "label": "Clockify公式料金ページ：無料プランの人数・レポート範囲",
           "url": "https://clockify.me/pricing"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "slug": "ollama-local-model-draft-event-faq-on-pc",
+      "useCategory": "AI活用・AI開発",
+      "name": "Ollama",
+      "category": "ローカルAI実行環境",
+      "officialUrl": "https://ollama.com/",
+      "summary": "Ollamaは、言語モデルをパソコンにダウンロードして実行し、文章案を手元で作れるツールです。",
+      "whyToday": "未公開文書を生成AIに渡したいとき、社外サービスへ送ってよいか迷うことがあります。Ollamaはローカルモデルを選ぶとパソコン上で対話できるため、クラウド型AIに文章を送らない試し方を選べます。モデルのダウンロード時はネット接続が必要です。",
+      "useFor": "例えば、公開済みのイベント告知文から問い合わせ用FAQ案を作る想定例です。PCにOllamaを入れ、モデルQwen2.5:0.5bをダウンロードして、ターミナルでollama run qwen2.5:0.5bを実行します。対話画面に告知文を貼り、「本文だけを根拠に質問と回答を3組。記載のない内容は不明とする」と依頼し、出力されたFAQ案の日付・料金・開催条件を元文と照合します。まず公開文1件で、モデルが推測を事実のように補っていないかを確認してください。",
+      "recommendedFor": {
+        "employeeId": "MMC-010",
+        "reason": "誠に公開済みの案内文1件でローカルモデルのFAQ案を作ってもらい、元文にない日付・条件が混じっていないかを確かめる照合メモを受け取りたいです。"
+      },
+      "keiComment": "小さなモデルでFAQ案だけを先に作ると、PC内で試せる範囲と原稿との照合点を見きわめやすくなります。草案には出典が付かないので、日付や申込条件を原文で確かめてから掲載する流れを決めましょう。",
+      "verifiedAt": "2026-12-19",
+      "status": "published",
+      "pricing": "Ollama本体はMITライセンス、例に使うQwen2.5:0.5bモデルはApache License 2.0で公開されています。ローカル実行にAPI利用料はかかりませんが、PCの購入・電力と初回のモデルダウンロードは別です。",
+      "conditions": "Ollamaデスクトップアプリをインストールし、約398MBのモデルをダウンロードします。ローカルモデルの利用ではサインインやAPIキーは不要です。モデルの実行には対応するPCの空き容量と計算資源が必要です。",
+      "license": "Ollama本体：MIT License。Qwen2.5:0.5bモデル：Apache License 2.0。別モデルを使う場合は、そのモデル固有の条件を確認してください。",
+      "notes": "OllamaはAgent SkillやMCPではなく、PC上でモデルを実行するツールです。ここでの利用例は想定例で、実機検証はしていません。クラウドモデルではなくローカルモデルを選ぶ例です。",
+      "archiveTitle": "Ollamaで告知文のFAQ案をPC内で作れる？",
+      "archiveDescription": "Ollamaに小型モデルを入れ、公開告知文からFAQの下書きをPC内で作る手順と注意点を紹介します。",
+      "forWho": "未公開原稿をクラウドAIへ送らずに試したい広報・編集担当者で、まずローカルモデルの使い方を確かめたい人向けです。",
+      "cautions": "生成されたFAQ案に出典は付かず、事実と異なる内容が含まれる場合があります。日付・金額・申込条件を必ず元文と照合し、非公開資料を扱う場合は組織の情報管理ルールを先に確認してください。モデルの利用条件はモデルごとに異なります。",
+      "faq": [
+        {
+          "question": "ローカルモデルを使うときもAPIキーが必要ですか？",
+          "answer": "Ollama公式Quickstartでは、ローカルモデルを使う場合はAPIキー作成手順を省略できると案内されています。クラウドモデルは別扱いです。"
+        },
+        {
+          "question": "Ollama本体とモデルのライセンスは同じですか？",
+          "answer": "別です。Ollama本体はMITライセンス、ここで例に挙げたQwen2.5:0.5bはモデルページでApache License 2.0と表示されています。他のモデルは個別に確認してください。"
+        }
+      ],
+      "officialSources": [
+        {
+          "label": "Ollama公式Quickstart：ローカルモデルの実行とAPIキー要否",
+          "url": "https://docs.ollama.com/quickstart"
+        },
+        {
+          "label": "Ollama公式：Qwen2.5:0.5bの実行コマンド・サイズ・ライセンス",
+          "url": "https://ollama.com/library/qwen2.5:0.5b"
+        },
+        {
+          "label": "Ollama公式GitHub：本体のMIT License",
+          "url": "https://github.com/ollama/ollama/blob/main/LICENSE"
+        },
+        {
+          "label": "Ollama公式ダウンロード：Windows版",
+          "url": "https://ollama.com/download/windows"
+        },
+        {
+          "label": "Qwen公式発表：Qwen2.5各モデルのライセンスと対応言語",
+          "url": "https://qwenlm.github.io/blog/qwen2.5/"
         }
       ]
     }
