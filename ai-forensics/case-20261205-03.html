@@ -4,17 +4,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>パソコン版Googleドライブの同期を一時停止するとどうなる？ 再開前に確認すること｜AI鑑識室｜毎日見るコワークス</title>
-    <meta name="description" content="パソコン版Googleドライブの同期を一時停止すると、ファイルの更新やGoogleフォトへのバックアップなどが止まります。再開前にパソコンとクラウドの状態を確認しましょう。" />
+    <meta name="description" content="パソコン版Googleドライブの同期を一時停止すると、ドライブのファイルの更新が止まります。Googleフォトへの旧バックアップ機能はサポート終了しているため、フォト側の保存状況は別に確認しましょう。" />
     <link rel="canonical" href="https://mainichi-miru.com/ai-forensics/case-20261205-03" />
 <meta property="og:title" content="パソコン版Googleドライブの同期を一時停止するとどうなる？ 再開前に確認すること｜AI鑑識室｜毎日見るコワークス" />
-    <meta property="og:description" content="パソコン版Googleドライブの同期を一時停止すると、ファイルの更新やGoogleフォトへのバックアップなどが止まります。再開前にパソコンとクラウドの状態を確認しましょう。" />
+    <meta property="og:description" content="パソコン版Googleドライブの同期を一時停止すると、ドライブのファイルの更新が止まります。Googleフォトへの旧バックアップ機能はサポート終了しているため、フォト側の保存状況は別に確認しましょう。" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://mainichi-miru.com/ai-forensics/case-20261205-03" />
 <meta property="og:image" content="https://mainichi-miru.com/image/top005.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="../favicon.ico" />
     <link rel="stylesheet" href="../styles.css?v=20261016-logo" />
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "パソコン版Googleドライブの同期を一時停止するとどうなる？ 再開前に確認すること", "description": "パソコン版Googleドライブの同期を一時停止すると、ファイルの更新やGoogleフォトへのバックアップなどが止まります。再開前にパソコンとクラウドの状態を確認しましょう。", "datePublished": "2026-12-05", "mainEntityOfPage": "https://mainichi-miru.com/ai-forensics/case-20261205-03", "inLanguage": "ja"}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "パソコン版Googleドライブの同期を一時停止するとどうなる？ 再開前に確認すること", "description": "パソコン版Googleドライブの同期を一時停止すると、ドライブのファイルの更新が止まります。Googleフォトへの旧バックアップ機能はサポート終了しているため、フォト側の保存状況は別に確認しましょう。", "datePublished": "2026-12-05", "mainEntityOfPage": "https://mainichi-miru.com/ai-forensics/case-20261205-03", "inLanguage": "ja", "dateModified": "2026-12-18"}</script>
     <!-- GOOGLE_TAG_START -->
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-35Q8QP7V1W"></script>
@@ -75,10 +75,10 @@
               <span>仕事・AI活用</span>
               <span>はじめて</span>
               <time datetime="2026-12-05">2026.12.05</time>
-
+              <span>更新 <time datetime="2026-12-18">2026.12.18</time></span>
             </div>
             <h1>パソコン版Googleドライブの同期を一時停止するとどうなる？ 再開前に確認すること</h1>
-            <p>パソコン版Googleドライブの同期を一時停止すると、ファイルの更新やGoogleフォトへのバックアップなどが止まります。再開前にパソコンとクラウドの状態を確認しましょう。</p>
+            <p>パソコン版Googleドライブの同期を一時停止すると、ドライブのファイルの更新が止まります。Googleフォトへの旧バックアップ機能はサポート終了しているため、フォト側の保存状況は別に確認しましょう。</p>
             <ul class="forensics-target-list"><li>パソコン版Googleドライブを利用する人</li><li>同期の停止と再開による影響を確認したい人</li></ul>
             <ul class="pill-list forensics-article-tags"><li>Google ドライブ</li><li>パソコン版ドライブ</li><li>同期</li><li>一時停止</li><li>バックアップ</li></ul>
           </div>
@@ -131,7 +131,7 @@
                 <input type="checkbox" value="wrong2" data-choice-id="wrong2" />
                 <span>
                   <strong>一時停止と接続解除は同じなのでどちらでもよいと思う</strong>
-                  <small>Googleは接続解除時にオフラインファイルが削除されると案内しています。</small>
+                  <small>接続解除時はストリーミングしたオフラインファイルが削除されます。ミラーリングされたファイルは残ります。</small>
                 </span>
               </label>
             </div>
@@ -158,7 +158,12 @@
             <article class="inspection-card priority-high">
               <span>優先して確認</span>
               <h3>停止する処理</h3>
-              <p>Googleはストリーミングファイルの更新、ミラーリングフォルダの双方向同期、Googleフォトへのバックアップなどが停止すると説明しています。</p>
+              <p>ストリーミングファイルの更新やミラーリングフォルダの双方向同期が停止します。ドライブのヘルプにはGoogleフォトへのバックアップも停止すると記載がありますが、Googleフォトの公式案内では、パソコン版ドライブからフォトへのバックアップのサポートは2026年8月10日に終了しています。</p>
+            </article>
+            <article class="inspection-card priority-high">
+              <span>優先して確認</span>
+              <h3>Googleフォトのフォルダのバックアップは別に確認</h3>
+              <p>Googleフォトのウェブ版で「フォルダをバックアップ」を利用できます。対応するChromiumベースのブラウザで設定し、バックアップ中はタブまたはウェブアプリを開いたままにします。既にGoogleフォトに保存された写真は、この旧機能のサポート終了によって削除されません。</p>
             </article>
             <article class="inspection-card priority-high">
               <span>優先して確認</span>
@@ -173,7 +178,7 @@
             <article class="inspection-card priority-medium">
               <span>できれば確認</span>
               <h3>接続解除や感染の疑い</h3>
-              <p>アカウントの接続解除は一時停止と異なり、Googleはオフラインファイルの削除を案内しています。ランサムウェアが疑われる組織端末では独断で再開せず、管理者に相談します。</p>
+              <p>接続解除は一時停止と異なります。ストリーミングしたオフラインファイルは削除されますが、ミラーリングしたファイルはパソコンに残ります。ランサムウェアが疑われる組織端末では独断で再開せず、管理者に相談します。</p>
             </article>
           </div>
         </section>
@@ -230,6 +235,11 @@
             <li>
               <strong><a href="https://support.google.com/drive/answer/13470231?hl=ja" target="_blank" rel="noopener noreferrer">パソコン版ドライブの設定をカスタマイズする<span class="visually-hidden">（外部リンク）</span></a></strong>
               <span>Google ドライブ ヘルプ</span>
+              <span>その他</span>
+            </li>
+            <li>
+              <strong><a href="https://support.google.com/photos/answer/6193313?co=GENIE.Platform%3DDesktop&amp;hl=ja" target="_blank" rel="noopener noreferrer">写真や動画をバックアップする<span class="visually-hidden">（外部リンク）</span></a></strong>
+              <span>Google フォト ヘルプ</span>
               <span>その他</span>
             </li>
           </ul>
