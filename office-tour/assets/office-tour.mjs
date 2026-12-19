@@ -2,6 +2,7 @@ import { OFFICE_CONFIG } from "./office-config.mjs";
 import { movePlayer, roomAt } from "./office-tour-core.mjs";
 import { addOfficeCeiling, createInteriorMaterials, mapPlasterUV } from "./office-interior.mjs";
 import { createOfficeModelLoader } from "./office-models.mjs";
+import { addDecorativePlants } from "./office-plants.mjs";
 
 const $ = (selector) => document.querySelector(selector);
 const byId = (id) => document.getElementById(id);
@@ -79,6 +80,7 @@ function createTour(THREE) {
   let locationId = "";
   const keys = new Set();
   const joystick = { active: false, pointerId: null, x: 0, y: 0, originX: 0, originY: 0 };
+  let touchForward = false;
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
   const isTouch = window.matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0;
@@ -161,7 +163,7 @@ function createTour(THREE) {
     }
   });
   document.addEventListener("keyup", (event) => keys.delete(event.key.toLowerCase()));
-  window.addEventListener("blur", () => keys.clear());
+  window.addEventListener("blur", () => { keys.clear(); touchForward = false; });
 
   renderer.domElement.addEventListener("click", (event) => {
     hitHotspot(event.clientX, event.clientY, document.pointerLockElement === renderer.domElement);
@@ -235,6 +237,15 @@ function createTour(THREE) {
   }
   joystickElement.addEventListener("pointerup", resetJoystick);
   joystickElement.addEventListener("pointercancel", resetJoystick);
+  const forwardButton = byId("touch-forward");
+  forwardButton.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    touchForward = true;
+    forwardButton.setPointerCapture(event.pointerId);
+  });
+  for (const event of ["pointerup", "pointercancel", "lostpointercapture"]) {
+    forwardButton.addEventListener(event, () => { touchForward = false; });
+  }
 
   byId("map-toggle").addEventListener("click", () => {
     mapPanel.hidden = !mapPanel.hidden;
@@ -267,6 +278,8 @@ function createTour(THREE) {
   byId("info-close").addEventListener("click", closeRoomInfo);
   byId("return-entry").addEventListener("click", () => teleport(OFFICE_CONFIG.rooms.find((room) => room.id === "entrance")));
   byId("exit-tour").addEventListener("click", () => {
+    touchForward = false;
+    resetJoystick();
     document.exitPointerLock?.();
     mapPanel.hidden = true;
     closeRoomInfo();
@@ -300,7 +313,7 @@ function createTour(THREE) {
   }
 
   byId("scene-tip").textContent = isTouch
-    ? "左のスティックで移動、右側をスワイプして見回します。光る案内ポイントをタップしてください。"
+    ? "右側をスワイプして見回し、前進ボタンか左のスティックで移動します。"
     : "WASDで移動。画面クリックでマウス視点を有効にし、光る案内ポイントを中央に合わせてクリックします。";
   updateMap();
 
@@ -309,14 +322,14 @@ function createTour(THREE) {
     lastTime = time;
     if (stage.hidden) { animating = false; return; }
     let strafe = (keys.has("d") || keys.has("arrowright") ? 1 : 0) - (keys.has("a") || keys.has("arrowleft") ? 1 : 0) + joystick.x;
-    let forward = (keys.has("w") || keys.has("arrowup") ? 1 : 0) - (keys.has("s") || keys.has("arrowdown") ? 1 : 0) - joystick.y;
+    let forward = (keys.has("w") || keys.has("arrowup") || touchForward ? 1 : 0) - (keys.has("s") || keys.has("arrowdown") ? 1 : 0) - joystick.y;
     const length = Math.hypot(strafe, forward);
     if (length > 1) { strafe /= length; forward /= length; }
     const boost = keys.has("shift") ? 1.36 : 1;
     const speed = 3.15 * speedScale * boost * deltaSeconds;
     const rightX = Math.cos(yaw);
-    const rightZ = Math.sin(yaw);
-    const frontX = Math.sin(yaw);
+    const rightZ = -Math.sin(yaw);
+    const frontX = -Math.sin(yaw);
     const frontZ = -Math.cos(yaw);
     const movement = {
       x: (rightX * strafe + frontX * forward) * speed,
@@ -439,6 +452,7 @@ function createWorld(THREE) {
   addMeetingRoom("meeting-b");
   addLounge();
   addPlants();
+  addDecorativePlants(THREE, scene, OFFICE_CONFIG.decorativePlants, colliders);
   for (const room of OFFICE_CONFIG.rooms) {
     for (const point of room.points ?? []) {
       const sprite = createHotspotSprite(THREE, point.label);
@@ -593,10 +607,20 @@ function createWorld(THREE) {
     });
   }
   function addChair(x, z, name, yaw) {
-    const size = name === "lounge-chair" ? [0.66, 1.02, 0.65] : [0.70, 1.12, 0.68];
+    const lounge = name === "lounge-chair";
+    const size = lounge ? [0.66, 1.02, 0.65] : [0.70, 1.12, 0.68];
+    if (lounge) {
+      const atEnd = Math.abs(Math.sin(yaw)) > 0.5;
+      colliders.push({ x, z, width: atEnd ? size[2] : size[0], depth: atEnd ? size[0] : size[2] });
+    }
     models.add(name, [x, 0, z], size, yaw, () => {
       addCylinder(x, 0.45, z, 0.31, 0.34, 0.13, mats.fabric, 12);
-      addBox(x, 0.81, z + 0.24, 0.58, 0.62, 0.12, mats.fabric, { collidable: true });
+      if (lounge) {
+        const back = addBox(x - 0.24 * Math.sin(yaw), 0.81, z - 0.24 * Math.cos(yaw), 0.58, 0.62, 0.12, mats.fabric);
+        back.rotation.y = yaw;
+      } else {
+        addBox(x, 0.81, z + 0.24, 0.58, 0.62, 0.12, mats.fabric, { collidable: true });
+      }
       addCylinder(x, 0.22, z, 0.06, 0.07, 0.42, mats.metal, 8);
       for (let i = 0; i < 4; i += 1) {
         const angle = i * Math.PI / 2;
@@ -615,31 +639,41 @@ function createWorld(THREE) {
       addChair(x + i * 0.95, z - 1.35, "office-chair", 0);
       addChair(x + i * 0.95, z + 1.35, "office-chair", Math.PI);
     }
-    addBox(roomId === "meeting-a" ? -13.15 : 13.15, 1.83, z - 3.2, 0.12, 1.25, 3.3, mats.whiteboard, { collidable: true });
+    // Keep the whiteboard short of the shared wall so its edge stays inside the meeting room.
+    addBox(roomId === "meeting-a" ? -13.15 : 13.15, 1.83, z - 1.55, 0.12, 1.25, 2.1, mats.whiteboard, { collidable: true });
     if (roomId === "meeting-a") {
       models.add("meeting-display", [-13.15, 1.32, -4.25], [1.54, 0.88, 0.08], Math.PI / 2, () => {
         addBox(-13.15, 1.76, -4.25, 0.08, 0.88, 1.54, mats.monitor);
       });
     }
   }
+  function addLoungeTable({ x, z, width, depth, seatOffsets, seatAtEnds = false }) {
+    colliders.push({ x, z, width, depth });
+    models.add("wood-table", [x, 0, z], [width, 0.825, depth], 0, () => {
+      addBox(x, 0.76, z, width, 0.13, depth, mats.woodLight);
+      for (const dx of [-0.4, 0.4]) for (const dz of [-0.34, 0.34]) {
+        addBox(x + dx * width, 0.38, z + dz * depth, 0.09, 0.74, 0.09, mats.wood);
+      }
+    });
+    const setback = (seatAtEnds ? width : depth) / 2 + 0.8;
+    const turn = seatAtEnds ? Math.PI / 2 : 0;
+    for (const side of [-1, 1]) {
+      const yaw = turn + (side === 1 ? Math.PI : 0);
+      for (const offset of seatOffsets) {
+        addChair(x + (seatAtEnds ? side * setback : offset),
+          z + (seatAtEnds ? offset : side * setback), "lounge-chair", yaw);
+      }
+    }
+  }
   function addLounge() {
     const fixtures = OFFICE_CONFIG.fixtures.lounge;
-    const table = fixtures.table;
-    models.add("wood-table", [table.x, 0, table.z], [4.3, 0.825, 1.8], 0, () => {
-      addBox(table.x, 0.76, table.z, 4.3, 0.13, 1.8, mats.woodLight, { collidable: true });
-      for (const x of [-1.7, 1.7]) for (const z of [-0.62, 0.62]) addBox(x + table.x, 0.38, z + table.z, 0.09, 0.74, 0.09, mats.wood);
-    });
-    for (const x of [-2.5, -1.1, 1.1, 2.5]) {
-      addChair(x, table.z - 1.7, "lounge-chair", 0);
-      addChair(x, table.z + 1.7, "lounge-chair", Math.PI);
-    }
+    for (const table of fixtures.tables) addLoungeTable(table);
     addSofa(fixtures.sofa.x, 0, fixtures.sofa.z, 3.8, 0.95);
     addBookshelf(-12.8, 1.15, -16.5, Math.PI / 2);
     addCoffeeCounter(fixtures.counter.x, fixtures.counter.z);
     addPlant(-4.5, -21.2, 1.35);
     addPechiBed(fixtures.pechi.x, fixtures.pechi.z);
     addMarketShelf(OFFICE_CONFIG.fixtures.market.shelf.x, OFFICE_CONFIG.fixtures.market.shelf.z);
-    addLoungePhoto(fixtures.photo.x, fixtures.photo.z);
     addWindowBand(0, -23.32, 12, true);
   }
   function addSofa(x, y, z, width, depth) {
@@ -730,17 +764,6 @@ function createWorld(THREE) {
   }
   function addPlants() {
     for (const [x, z] of [[-12.4, 12.2], [12.4, 12.2], [-12.4, -3.6], [12.4, -3.6], [-12.4, -19], [5.6, -22]]) addPlant(x, z, 1.25);
-  }
-  function addLoungePhoto(x, z) {
-    addBox(x, 1.55, z, 3.8, 2.45, 0.16, mats.trim);
-    const textureLoader = new THREE.TextureLoader();
-    textureLoader.load("../image/lounge/lounge-evening001.jpg", (texture) => {
-      texture.colorSpace = THREE.SRGBColorSpace;
-      texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
-      const image = new THREE.Mesh(new THREE.PlaneGeometry(3.55, 2.15), new THREE.MeshBasicMaterial({ map: texture, side: THREE.DoubleSide }));
-      image.position.set(x, 1.58, z + 0.09);
-      scene.add(image);
-    });
   }
   function createHotspotSprite(_THREE, label) {
     const canvas = document.createElement("canvas");
