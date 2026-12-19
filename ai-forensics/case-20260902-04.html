@@ -14,7 +14,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="../favicon.ico" />
     <link rel="stylesheet" href="../styles.css?v=20261016-logo" />
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ChatGPTの共有リンクを消しても、相手が保存した会話までは消えない。送る前と取り消す時に見る場所", "description": "OpenAIは、ChatGPTの共有リンクについて、個人アカウントで作成した会話リンクはリンクを知る人が閲覧でき、会話履歴・画像・アップロード済みファイルを含む場合があると案内しています。リンクを削除すれば以後そのURLからは開けなくなりますが、相手がすでに会話を自分のアカウントへ保存していた場合、そのコピーまでは消えません。また、個人アカウントの共有リンクには相手ごとの閲覧制限や有効期限の設定はありません。会話を送る時はURLを作る前にプレビューの範囲を見直し、不要になった時はSettingsのData controlsから共有リンクを個別に削除する、という二段階で扱う必要があります。", "datePublished": "2026-09-02", "mainEntityOfPage": "https://mainichi-miru.com/ai-forensics/case-20260902-04", "inLanguage": "ja"}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ChatGPTの共有リンクを消しても、相手が保存した会話までは消えない。送る前と取り消す時に見る場所", "description": "OpenAIは、ChatGPTの共有リンクについて、個人アカウントで作成した会話リンクはリンクを知る人が閲覧でき、会話履歴・画像・アップロード済みファイルを含む場合があると案内しています。リンクを削除すれば以後そのURLからは開けなくなりますが、相手がすでに会話を自分のアカウントへ保存していた場合、そのコピーまでは消えません。また、個人アカウントの共有リンクには相手ごとの閲覧制限や有効期限の設定はありません。会話を送る時はURLを作る前にプレビューの範囲を見直し、不要になった時はSettingsのData controlsから共有リンクを個別に削除する、という二段階で扱う必要があります。", "datePublished": "2026-09-02", "mainEntityOfPage": "https://mainichi-miru.com/ai-forensics/case-20260902-04", "inLanguage": "ja", "dateModified": "2026-12-19"}</script>
     <!-- GOOGLE_TAG_START -->
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-35Q8QP7V1W"></script>
@@ -75,7 +75,7 @@
               <span>セキュリティ・権限</span>
               <span>標準</span>
               <time datetime="2026-09-02">2026.09.02</time>
-
+              <span>更新 <time datetime="2026-12-19">2026.12.19</time></span>
             </div>
             <h1>ChatGPTの共有リンクを消しても、相手が保存した会話までは消えない。送る前と取り消す時に見る場所</h1>
             <p>OpenAIは、ChatGPTの共有リンクについて、個人アカウントで作成した会話リンクはリンクを知る人が閲覧でき、会話履歴・画像・アップロード済みファイルを含む場合があると案内しています。リンクを削除すれば以後そのURLからは開けなくなりますが、相手がすでに会話を自分のアカウントへ保存していた場合、そのコピーまでは消えません。また、個人アカウントの共有リンクには相手ごとの閲覧制限や有効期限の設定はありません。会話を送る時はURLを作る前にプレビューの範囲を見直し、不要になった時はSettingsのData controlsから共有リンクを個別に削除する、という二段階で扱う必要があります。</p>
@@ -165,6 +165,16 @@
               <h3>取り消し後に残るもの</h3>
               <p>Settings → Data controls → Shared links → Manageからリンクを個別に削除できます。ただし、受け手が既に会話を保存していた場合、その相手側のコピーは消えません。</p>
             </article>
+            <article class="inspection-card priority-high">
+              <span>優先して確認</span>
+              <h3>会話とタスクの共有リンクは別に管理</h3>
+              <p>会話を削除すると、その共有会話リンクも削除されます。一方、関連するスケジュール済みタスクは一時停止しても、共有タスクリンクは残るため、アクセスを止めるには別途削除が必要です。元のタスクを削除するとその共有タスクリンクも削除されますが、受け手が既に保存した会話やタスクは残ります。</p>
+            </article>
+            <article class="inspection-card priority-high">
+              <span>優先して確認</span>
+              <h3>共有タスクの確認とリンク削除</h3>
+              <p>共有タスクにはタイトル、指示全文、スケジュール、タイムゾーンが含まれます。設定→データコントロール→共有リンク→管理で会話とタスクのリンクを確認し、不要な項目の「共有リンクを削除」を選びます。タスクの共有画面からも削除できます。職場の機密情報を誤って共有した場合は組織の担当者にも相談します。</p>
+            </article>
             <article class="inspection-card priority-medium">
               <span>できれば確認</span>
               <h3>有効期限と相手ごとの制限</h3>
@@ -188,6 +198,7 @@
             <li><strong>個人アカウントのリンクは、URLを知る人が閲覧できる前提で、機密情報を含む会話を共有しない</strong><span>相手ごとの閲覧制限や有効期限は設定できません。</span></li>
             <li><strong>共有が不要になったらSettings → Data controls → Shared links → Manageで該当リンクを削除する</strong><span>以後、その共有URLから会話へアクセスされることを止められます。</span></li>
             <li><strong>相手が会話を保存している可能性がある場合は、リンク削除だけでコピーが消えるとは考えない</strong><span>受け手のアカウントに作られた会話コピーは、共有リンクの削除対象ではありません。</span></li>
+            <li><strong>共有したタスクがある場合、会話リンクとは別にタスクリンクを確認し、不要なら削除する</strong><span>会話を削除しても関連タスクの共有リンクは残り、受け手が保存済みのタスクもリンク削除では消えません。</span></li>
             </ul></div>
             <div><h3>避けたい行動</h3><ul class="action-list avoid-action-list">
             <li><strong>ランダムなURLだから実質的に非公開だと考え、会話全体を確認せずに送る</strong><span>個人アカウントの共有リンクは、URLを知る人が閲覧できます。</span></li>
@@ -210,7 +221,7 @@
             <img src="../image/icon/icon_mmc010.jpg" alt="誠のアイコン" loading="lazy" />
           </figure>
           <div>
-            <h2>誠主任からひとこと</h2>
+            <h2>誠からひとこと</h2>
             <blockquote>共有リンクは、チャット画面の中では軽い「送る」操作に見えます。でも実際には、会話の一部をURLとして持ち出す操作です。削除ボタンがあるから安心、ではなく、どこまで見せるかをプレビューで決め、消せるのはリンクまでだと理解しておく。この二つが分かるだけで、共有の便利さを保ったまま後悔を減らせます。</blockquote>
           </div>
         </section>
@@ -224,7 +235,7 @@
           <h2>情報源</h2>
           <ul class="forensics-source-list">
             <li>
-              <strong><a href="https://help.openai.com/en/articles/7925741-chatgpt-shared-links-faq/" target="_blank" rel="noopener noreferrer">ChatGPT shared links<span class="visually-hidden">（外部リンク）</span></a></strong>
+              <strong><a href="https://help.openai.com/ja-jp/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt" target="_blank" rel="noopener noreferrer">ChatGPT での会話とスケジュール済みタスクの共有<span class="visually-hidden">（外部リンク）</span></a></strong>
               <span>OpenAI Help Center</span>
               <span>公式発表</span>
             </li>

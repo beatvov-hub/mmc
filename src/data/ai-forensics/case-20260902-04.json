@@ -56,6 +56,16 @@
       "priority": "high"
     },
     {
+      "title": "会話とタスクの共有リンクは別に管理",
+      "description": "会話を削除すると、その共有会話リンクも削除されます。一方、関連するスケジュール済みタスクは一時停止しても、共有タスクリンクは残るため、アクセスを止めるには別途削除が必要です。元のタスクを削除するとその共有タスクリンクも削除されますが、受け手が既に保存した会話やタスクは残ります。",
+      "priority": "high"
+    },
+    {
+      "title": "共有タスクの確認とリンク削除",
+      "description": "共有タスクにはタイトル、指示全文、スケジュール、タイムゾーンが含まれます。設定→データコントロール→共有リンク→管理で会話とタスクのリンクを確認し、不要な項目の「共有リンクを削除」を選びます。タスクの共有画面からも削除できます。職場の機密情報を誤って共有した場合は組織の担当者にも相談します。",
+      "priority": "high"
+    },
+    {
       "title": "有効期限と相手ごとの制限",
       "description": "個人アカウントの共有リンクには、相手ごとの閲覧制限や設定可能な有効期限はありません。必要な期間だけにしたい場合も、不要になった時点で削除します。",
       "priority": "medium"
@@ -85,6 +95,10 @@
     {
       "action": "相手が会話を保存している可能性がある場合は、リンク削除だけでコピーが消えるとは考えない",
       "reason": "受け手のアカウントに作られた会話コピーは、共有リンクの削除対象ではありません。"
+    },
+    {
+      "action": "共有したタスクがある場合、会話リンクとは別にタスクリンクを確認し、不要なら削除する",
+      "reason": "会話を削除しても関連タスクの共有リンクは残り、受け手が保存済みのタスクもリンク削除では消えません。"
     }
   ],
   "avoidActions": [
@@ -123,11 +137,11 @@
   ],
   "sources": [
     {
-      "title": "ChatGPT shared links",
+      "title": "ChatGPT での会話とスケジュール済みタスクの共有",
       "publisher": "OpenAI Help Center",
       "sourceType": "official",
       "publishedAt": null,
-      "url": "https://help.openai.com/en/articles/7925741-chatgpt-shared-links-faq/"
+      "url": "https://help.openai.com/ja-jp/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt"
     },
     {
       "title": "Reporting Content in ChatGPT and OpenAI Platforms",
@@ -144,5 +158,6 @@
   },
   "relatedArticleIds": [
     "case-20261101-02"
-  ]
+  ],
+  "updatedAt": "2026-12-19"
 }
