@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-20",
   "entries": [
     {
       "date": "2026-08-28",
@@ -5510,6 +5510,60 @@
         {
           "label": "Qwen公式発表：Qwen2.5各モデルのライセンスと対応言語",
           "url": "https://qwenlm.github.io/blog/qwen2.5/"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "slug": "scrcpy-record-android-gameplay-bug-repro-clip",
+      "useCategory": "デザイン・動画・ゲーム制作",
+      "name": "scrcpy",
+      "category": "Android画面ミラーリング・録画",
+      "officialUrl": "https://github.com/Genymobile/scrcpy",
+      "summary": "Android端末の画面をPCに映し、操作の様子を動画ファイルに記録できる無料のオープンソースツールです。",
+      "whyToday": "Androidゲームの不具合は、発生条件や操作の順番を文章だけで共有すると受け取り手が再現しにくいことがあります。scrcpyなら端末画面をPCに表示しながら、その映像を直接ファイルへ記録できます。",
+      "useFor": "例えば、Androidゲームで特定の操作後に表示が崩れる想定例です。PCに公式配布版を用意し、端末でUSBデバッグを有効にしてPC接続を承認したうえで、ゲームの再現手順を実行します。scrcpyの録画オプションで映像をMP4などに保存し、録画を再生して発生箇所と操作の流れが映っているか確認すれば、共有用の短い再現動画が成果物になります。まずテスト用の画面で短く記録し、必要な場面が読めることを確かめてください。この想定例は実機では試していません。",
+      "recommendedFor": {
+        "employeeId": "MMC-012",
+        "reason": "ゲーム体験レビュアーの颯太に、Android版の再現手順を一つ記録する想定です。発生場面が分かる短い動画と、再現した操作順のメモを受け取れば、開発担当が状況を追いやすくなります。"
+      },
+      "keiComment": "操作の順番を映像で残せるため、口頭説明の行き違いを減らせそうです。録画前に通知を止め、共有してよいテスト画面だけが映る状態に整えると運用しやすいですね。",
+      "verifiedAt": "2026-12-20",
+      "status": "published",
+      "pricing": "scrcpyは無料のオープンソースソフトウェアで、公式リポジトリのライセンスはApache License 2.0です。",
+      "conditions": "Android端末とPCが必要です。USB接続の場合は端末側のUSBデバッグを有効にして接続先PCを承認します。ソフト利用料やアカウント登録は不要ですが、PC・端末など機器の費用は別途です。",
+      "license": "Apache License 2.0",
+      "notes": "想定例。実機検証は未実施です。scrcpyはAndroid画面をPCに表示・録画する周辺ツールで、Agent SkillやMCPではありません。",
+      "archiveTitle": "scrcpyでAndroidゲームの不具合を動画で記録できる？",
+      "archiveDescription": "Androidゲームの操作不具合を短い動画で共有したいとき、scrcpyで端末画面をPCに映して記録する方法を紹介します。USBデバッグの準備と、録画内容の確認ポイントも説明します。",
+      "forWho": "Androidアプリやゲームの不具合を、操作手順ごと開発担当へ共有したいテスター・制作者向けです。",
+      "cautions": "USBデバッグ接続は信頼できるPCだけで承認してください。録画には通知や個人情報が映る可能性があるため、テスト用画面で記録し、共有前に動画を見直してください。",
+      "faq": [
+        {
+          "question": "Android端末にscrcpyアプリを入れる必要がありますか？",
+          "answer": "公式READMEによると、端末へのアプリのインストールやroot化は不要です。PC側でscrcpyを用意し、対応する方法でAndroid端末へ接続します。"
+        },
+        {
+          "question": "iPhoneの画面も同じ方法で記録できますか？",
+          "answer": "scrcpyはAndroid端末向けのツールです。公式リポジトリに記載された接続・ミラーリング機能はAndroidが対象です。"
+        }
+      ],
+      "officialSources": [
+        {
+          "label": "scrcpy公式README：機能・対応環境・利用条件",
+          "url": "https://github.com/Genymobile/scrcpy"
+        },
+        {
+          "label": "scrcpy公式ガイド：録画方法",
+          "url": "https://github.com/Genymobile/scrcpy/blob/master/doc/recording.md"
+        },
+        {
+          "label": "scrcpy公式ガイド：端末の接続方法",
+          "url": "https://github.com/Genymobile/scrcpy/blob/master/doc/connection.md"
+        },
+        {
+          "label": "scrcpy公式ライセンス",
+          "url": "https://github.com/Genymobile/scrcpy/blob/master/LICENSE"
         }
       ]
     }
