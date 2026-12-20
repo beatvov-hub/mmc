@@ -1,0 +1,148 @@
+{
+  "id": "case-20261220-01",
+  "publishedAt": "2026-12-20",
+  "title": "OneDriveの個人用Vaultでファイルが見つからない？ ロックとごみ箱の確認方法",
+  "shortTitle": "OneDriveの個人用Vaultを確認",
+  "category": "work-use",
+  "difficulty": "beginner",
+  "targetAudience": [
+    "個人用OneDriveのVaultに保存したファイルを探している人"
+  ],
+  "summary": "OneDriveの個人用Vault内のファイルは通常の検索結果に表示されません。削除したファイルをWeb版のごみ箱で確認する前に、正しい個人用アカウントとVaultのロック状態を確認しましょう。",
+  "scenario": {
+    "headline": "Vaultに保存したファイルが検索やごみ箱に出てこない",
+    "description": "削除されたのか、別のアカウントに保存したのか判断できず困っています。",
+    "whyItMatters": "Vaultのロック状態によって、削除済みファイルがごみ箱に表示されない場合があります。"
+  },
+  "question": {
+    "text": "まず何を確認する？",
+    "choices": [
+      {
+        "id": "check",
+        "label": "個人用アカウントとVaultの中身・ロック状態を確認する",
+        "description": "検索に表示されないファイルや、Vaultのごみ箱を確認できます。"
+      },
+      {
+        "id": "wrong",
+        "label": "検索に出ないので必ず完全に消えたと考える",
+        "description": "Vault内のファイルは通常の検索結果に表示されません。"
+      },
+      {
+        "id": "wrong2",
+        "label": "確認コードを他人に送って解除してもらう",
+        "description": "認証情報は他人に渡さず公式画面で操作します。"
+      }
+    ],
+    "recommendedAnswers": [
+      "check"
+    ],
+    "explanation": "正しい個人用MicrosoftアカウントでOneDriveを開き、Vault内やロック解除後のごみ箱を確認します。"
+  },
+  "inspectionPoints": [
+    {
+      "title": "対象は個人用OneDrive",
+      "description": "Personal Vaultは個人向けOneDriveの保護領域です。職場・学校用のOneDriveを探している場合は、対象アカウントと管理者の案内を確認します。",
+      "priority": "high"
+    },
+    {
+      "title": "検索に出なくてもVaultを開く",
+      "description": "MicrosoftによるとVault内のファイルは通常の検索結果に表示されません。Web版OneDriveで正しいアカウントにサインインし、Personal Vaultを選んで本人確認を行い、中身を確認します。",
+      "priority": "high"
+    },
+    {
+      "title": "削除した場合はロック解除後にごみ箱を確認",
+      "description": "OneDrive.comやモバイルでは、Vaultを解除するまで、Vaultから削除したファイルはごみ箱に表示されません。Web版のごみ箱にある「個人用 Vault アイテムを表示する」から解除し、対象を選んで復元できるか確認します。",
+      "priority": "high"
+    },
+    {
+      "title": "共有とロックは別の操作",
+      "description": "Vaultは一定時間操作しないと自動でロックされます。MicrosoftはVault内のファイルを直接共有できないと説明しています。共有が必要な場合は移動先と情報の扱いを確認してください。",
+      "priority": "medium"
+    },
+    {
+      "title": "見つからない場合",
+      "description": "別のMicrosoftアカウントや保存先、同期の状況を確認します。ごみ箱にも見つからない場合はMicrosoftの公式サポートへ相談し、不要な削除や再設定を急がないようにします。",
+      "priority": "medium"
+    }
+  ],
+  "verificationLevel": 3,
+  "verificationLabel": "公式資料と確認手順を確認",
+  "verificationMessage": "利用しているアカウントと公式の案内を確認し、必要な操作を選びましょう。",
+  "verdict": {
+    "label": "正しいアカウントでVaultを開き、解除後のごみ箱も確認する",
+    "description": "Vault内のファイルは通常の検索に表示されず、削除済みの項目もロック解除後にごみ箱で確認します。",
+    "confidence": "high"
+  },
+  "safeActions": [
+    {
+      "action": "Web版OneDriveで個人用Microsoftアカウントを確認する",
+      "reason": "別のアカウントに保存されている場合があります。"
+    },
+    {
+      "action": "Personal Vaultを開いて本人確認し、ファイルを探す",
+      "reason": "Vault内のファイルは通常の検索結果に出ません。"
+    },
+    {
+      "action": "ごみ箱でVaultのロックを解除し、対象があれば復元を選ぶ",
+      "reason": "削除済みのVault項目は解除前には表示されません。"
+    },
+    {
+      "action": "見つからない場合は公式サポートへ相談する",
+      "reason": "保存先や復元可能な状態を確認するためです。"
+    }
+  ],
+  "avoidActions": [
+    {
+      "action": "検索結果にないだけで完全に削除されたと決めつける",
+      "reason": "Vaultの中身は通常の検索結果に表示されません。"
+    },
+    {
+      "action": "本人確認のコードを他人に伝える",
+      "reason": "アカウントの認証情報は他人に渡さず公式画面で使います。"
+    }
+  ],
+  "positiveUse": {
+    "title": "確認項目を整理する",
+    "description": "ファイルの内容や認証情報をAIに入力せず、一般的な確認項目を整理できます。実際の操作は公式案内に従います。",
+    "examples": [
+      "正しいアカウントを確認する",
+      "Vaultを開いて中身を探す",
+      "解除後にごみ箱を確認する"
+    ]
+  },
+  "makotoComment": "検索に出ないことと、ファイルが消えたことは同じではありません。正しいアカウントとVaultのロックを順番に確認しましょう。",
+  "oneLineLesson": "個人用Vault内と、ロック解除後のごみ箱を確認する。",
+  "tags": [
+    "OneDrive",
+    "個人用Vault",
+    "ファイル復元",
+    "ごみ箱",
+    "Microsoft"
+  ],
+  "sources": [
+    {
+      "title": "Personal Vault で OneDrive ファイルを保護する",
+      "publisher": "Microsoft サポート",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://support.microsoft.com/ja-jp/onedrive/protect-your-onedrive-files-in-personal-vault"
+    },
+    {
+      "title": "OneDrive で喪失したか、見つからないファイルを検索する",
+      "publisher": "Microsoft サポート",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://support.microsoft.com/ja-jp/onedrive/find-lost-or-missing-files-in-onedrive"
+    }
+  ],
+  "visualSuggestion": {
+    "mainVisual": "OneDriveの個人用Vaultとごみ箱を順に確認する図",
+    "cardIcon": "shield",
+    "accentTone": "calm"
+  },
+  "relatedArticleIds": [
+    "case-20261118-02",
+    "case-20261206-01"
+  ],
+  "relatedArticlesCurated": true
+}
