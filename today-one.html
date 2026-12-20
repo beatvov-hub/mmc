@@ -81,61 +81,61 @@
       <article class="today-one-entry" aria-labelledby="today-one-entry-name">
         <header class="today-one-entry-header">
           <div class="today-one-entry-meta">
-            <time datetime="2026-12-20">2026.12.20 SUN</time>
-            <span>Android画面ミラーリング・録画</span>
+            <time datetime="2026-12-21">2026.12.21 MON</time>
+            <span>写真メタデータ確認・削除</span>
           </div>
           <p class="today-one-entry-label">今日のひとつ</p>
-          <h2 id="today-one-entry-name">scrcpy</h2>
-          <a class="today-one-official-link" href="https://github.com/Genymobile/scrcpy" target="_blank" rel="noopener noreferrer">公式サイトを見る <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a>
+          <h2 id="today-one-entry-name">ExifTool</h2>
+          <a class="today-one-official-link" href="https://exiftool.sourceforge.net/" target="_blank" rel="noopener noreferrer">公式サイトを見る <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a>
         </header>
         <div class="today-one-content-grid">
           <section class="today-one-section today-one-audience" aria-labelledby="today-one-audience-title">
             <p class="section-kicker">For Whom</p>
             <h2 id="today-one-audience-title">こんな人向け</h2>
-            <p>Androidアプリやゲームの不具合を、操作手順ごと開発担当へ共有したいテスター・制作者向けです。</p>
+            <p>社内写真を外部共有する前に、位置情報や撮影日時が画像に残っていないか確かめたい総務・広報担当者向けです。</p>
           </section>
           <section class="today-one-section today-one-conclusion" aria-labelledby="today-one-conclusion-title">
             <p class="section-kicker">The Answer</p>
             <h2 id="today-one-conclusion-title">結論</h2>
-            <p>Android端末の画面をPCに映し、操作の様子を動画ファイルに記録できる無料のオープンソースツールです。</p>
+            <p>写真に記録された撮影日時や位置情報などのメタデータを調べ、必要に応じて削除できる無料ツールです。</p>
           </section>
           <section class="today-one-section today-one-method" aria-labelledby="today-one-use-title">
             <p class="section-kicker">How to Use</p>
             <h2 id="today-one-use-title">やり方／確認方法</h2>
-            <p>例えば、Androidゲームで特定の操作後に表示が崩れる想定例です。PCに公式配布版を用意し、端末でUSBデバッグを有効にしてPC接続を承認したうえで、ゲームの再現手順を実行します。scrcpyの録画オプションで映像をMP4などに保存し、録画を再生して発生箇所と操作の流れが映っているか確認すれば、共有用の短い再現動画が成果物になります。まずテスト用の画面で短く記録し、必要な場面が読めることを確かめてください。この想定例は実機では試していません。</p>
+            <p>例えば、社内イベント写真を外部へ渡す前に位置情報などを確認する想定例です。PCへExifToolを用意し、共有用フォルダーに置いた写真1枚のメタデータを表示して、位置情報や撮影日時が含まれるか調べます。必要なら複製した画像に対して削除オプションを実行し、もう一度表示して残った項目を確認します。成果物は、元画像を保持したまま作る共有用コピーと、そのコピーを確認した結果です。まずテスト写真1枚で始め、位置情報が消えているか、色味など必要な情報まで失われていないかを見てください。この想定例は実機検証していません。</p>
           </section>
           <section class="today-one-section" aria-labelledby="today-one-why-title">
             <p class="section-kicker">Why Today</p>
             <h2 id="today-one-why-title">なぜ今日はこれ？</h2>
-            <p>Androidゲームの不具合は、発生条件や操作の順番を文章だけで共有すると受け取り手が再現しにくいことがあります。scrcpyなら端末画面をPCに表示しながら、その映像を直接ファイルへ記録できます。</p>
+            <p>画像を共有するとき、写真そのものだけでなく撮影日時や位置情報まで一緒に渡してよいか判断しづらいことがあります。ExifToolならファイルに付いたメタデータを表示でき、共有用コピーから不要な情報を取り除いたかも確認できます。</p>
           </section>
           <section class="today-one-section today-one-faq" aria-labelledby="today-one-faq-title">
             <p class="section-kicker">Cautions & FAQ</p>
             <h2 id="today-one-faq-title">注意点・FAQ</h2>
-            <p class="today-one-caution">USBデバッグ接続は信頼できるPCだけで承認してください。録画には通知や個人情報が映る可能性があるため、テスト用画面で記録し、共有前に動画を見直してください。</p><div class="today-one-faq-item">
-          <h3>Android端末にscrcpyアプリを入れる必要がありますか？</h3>
-          <p>公式READMEによると、端末へのアプリのインストールやroot化は不要です。PC側でscrcpyを用意し、対応する方法でAndroid端末へ接続します。</p>
+            <p class="today-one-caution">書き込み時は既定で元ファイル名に_originalを付けたバックアップが作られますが、作業前にも複製を保管してください。すべてのメタデータを削除すると色プロファイルなども影響を受ける場合があります。削除後に対象画像の表示と必要な情報を確認してください。</p><div class="today-one-faq-item">
+          <h3>ExifToolは写真のメタデータを表示するだけですか？</h3>
+          <p>表示だけでなく、メタデータの書き込みや編集にも対応します。公式資料には、-all=でメタデータ全体を削除する例があり、書き込み時は元ファイル名に_originalを付けて元データを保持すると説明されています。</p>
         </div><div class="today-one-faq-item">
-          <h3>iPhoneの画面も同じ方法で記録できますか？</h3>
-          <p>scrcpyはAndroid端末向けのツールです。公式リポジトリに記載された接続・ミラーリング機能はAndroidが対象です。</p>
+          <h3>共有用に位置情報だけを消す場合、何を先に確認すればよいですか？</h3>
+          <p>公式資料では、実際にファイルに存在する項目を表示して確認できます。削除対象を決める前に対象画像のメタデータを調べ、削除後も再表示して結果を確かめてください。</p>
         </div>
           </section>
           <section class="today-one-section today-one-sources" aria-labelledby="today-one-sources-title">
             <p class="section-kicker">Primary Sources</p>
             <h2 id="today-one-sources-title">公式ソース</h2>
-            <ul><li><a href="https://github.com/Genymobile/scrcpy" target="_blank" rel="noopener noreferrer">scrcpy公式README：機能・対応環境・利用条件 <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://github.com/Genymobile/scrcpy/blob/master/doc/recording.md" target="_blank" rel="noopener noreferrer">scrcpy公式ガイド：録画方法 <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://github.com/Genymobile/scrcpy/blob/master/doc/connection.md" target="_blank" rel="noopener noreferrer">scrcpy公式ガイド：端末の接続方法 <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://github.com/Genymobile/scrcpy/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">scrcpy公式ライセンス <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li></ul>
+            <ul><li><a href="https://exiftool.sourceforge.net/" target="_blank" rel="noopener noreferrer">ExifTool公式サイト：機能・実行方法・ライセンス <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://exiftool.sourceforge.net/exiftool_pod.html" target="_blank" rel="noopener noreferrer">ExifTool公式コマンド資料：メタデータ表示と削除の書式 <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://exiftool.sourceforge.net/install.html" target="_blank" rel="noopener noreferrer">ExifTool公式インストール案内 <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li></ul>
           </section>
                   <section class="today-one-section today-one-recommendation" aria-labelledby="today-one-recommendation-title">
           <p class="section-kicker">Recommended For</p>
           <h2 id="today-one-recommendation-title">誰に持たせたい？</h2>
           <div class="today-one-member-card">
-            <img src="image/staff/mmc-012.webp" alt="颯太" loading="lazy" />
+            <img src="image/staff/mmc-001-coworks.webp" alt="ほのちゃん" loading="lazy" />
             <div>
-              <small>MMC-012</small>
-              <h3>颯太</h3>
-              <p class="today-one-member-role">ゲーム体験レビュアー <span>ゲーム制作部</span></p>
-              <p>ゲーム体験レビュアーの颯太に、Android版の再現手順を一つ記録する想定です。発生場面が分かる短い動画と、再現した操作順のメモを受け取れば、開発担当が状況を追いやすくなります。</p>
-              <a class="today-one-profile-link" href="members/sota">プロフィールを見る</a>
+              <small>MMC-001</small>
+              <h3>ほのちゃん</h3>
+              <p class="today-one-member-role">総務部長兼経理部長 <span>総務部／経理部</span></p>
+              <p>総務・経理のほのちゃんに、社内イベント写真1枚を想定した共有前チェック項目を整理してもらいたいです。確認対象と、位置情報などを除いた共有用コピーの受け渡し条件を短い手順書にまとめる作業から始められます。</p>
+              <a class="today-one-profile-link" href="members/hono">プロフィールを見る</a>
             </div>
           </div>
         </section>
@@ -148,7 +148,7 @@
                 <img src="image/staff/mmc-009-coworks.webp" alt="ケイ" loading="lazy" />
                 <strong>ケイ｜広報部長</strong>
               </div>
-              <p>操作の順番を映像で残せるため、口頭説明の行き違いを減らせそうです。録画前に通知を止め、共有してよいテスト画面だけが映る状態に整えると運用しやすいですね。</p>
+              <p>位置情報の有無を見てから削除を選べるので、元画像を残す運用にしやすいですね。削除対象を広く指定すると色プロファイルなども影響を受ける場合があるため、試し画像と元データを分けて確認する手順を添えたいです。</p>
             </div>
             <figure class="today-one-kei-visual">
               <img src="image/today-one/kei-note.webp" alt="メガホン、ノート、虫眼鏡のコラージュ" loading="lazy" />
@@ -159,7 +159,7 @@
                   <section class="today-one-section today-one-basic" aria-labelledby="today-one-basic-title">
           <p class="section-kicker">Basic Information</p>
           <h2 id="today-one-basic-title">基本情報</h2>
-          <dl><div><dt>種別</dt><dd>Android画面ミラーリング・録画</dd></div><div><dt>公式サイト</dt><dd><a href="https://github.com/Genymobile/scrcpy" target="_blank" rel="noopener noreferrer">公式サイトを開く（外部サイト）</a></dd></div><div><dt>確認日</dt><dd><time datetime="2026-12-20">2026-12-20</time></dd></div><div><dt>料金</dt><dd>scrcpyは無料のオープンソースソフトウェアで、公式リポジトリのライセンスはApache License 2.0です。</dd></div><div><dt>利用条件</dt><dd>Android端末とPCが必要です。USB接続の場合は端末側のUSBデバッグを有効にして接続先PCを承認します。ソフト利用料やアカウント登録は不要ですが、PC・端末など機器の費用は別途です。</dd></div><div><dt>ライセンス</dt><dd>Apache License 2.0</dd></div><div><dt>補足</dt><dd>想定例。実機検証は未実施です。scrcpyはAndroid画面をPCに表示・録画する周辺ツールで、Agent SkillやMCPではありません。</dd></div></dl>
+          <dl><div><dt>種別</dt><dd>写真メタデータ確認・削除</dd></div><div><dt>公式サイト</dt><dd><a href="https://exiftool.sourceforge.net/" target="_blank" rel="noopener noreferrer">公式サイトを開く（外部サイト）</a></dd></div><div><dt>確認日</dt><dd><time datetime="2026-12-21">2026-12-21</time></dd></div><div><dt>料金</dt><dd>ExifToolは公式案内で無料ソフトウェアとして提供されています。利用条件はPerlと同じ条件に基づくと公式ライセンスに記載されています。</dd></div><div><dt>利用条件</dt><dd>PCとExifToolの実行環境が必要です。アカウントやクラウドへのアップロードは不要で、ローカルの画像ファイルを処理できます。実際の画像形式ごとの書き込み制限は公式資料で確認してください。</dd></div><div><dt>ライセンス</dt><dd>公式サイトの記載は「Perlと同じ条件で再配布・変更可能」です。</dd></div><div><dt>補足</dt><dd>想定例。実機検証は未実施です。ExifToolはメタデータを読む・書くコマンドラインツールであり、Agent SkillやMCPではありません。削除範囲により色プロファイルなど必要な情報も影響を受ける可能性があるため、複製ファイルで確認します。</dd></div></dl>
         </section>
         </div>
       </article>
@@ -168,9 +168,9 @@
           <p class="section-kicker">Archive</p>
           <h2 id="today-one-archive-promo-title">これまでのひとつ。</h2>
         </div>
-        <a class="today-one-archive-latest" href="today-one/archive/2026-12-19-ollama-local-model-draft-event-faq-on-pc">
-          <time datetime="2026-12-19">2026.12.19</time>
-          <strong>Ollamaで告知文のFAQ案をPC内で作れる？</strong>
+        <a class="today-one-archive-latest" href="today-one/archive/2026-12-20-scrcpy-record-android-gameplay-bug-repro-clip">
+          <time datetime="2026-12-20">2026.12.20</time>
+          <strong>scrcpyでAndroidゲームの不具合を動画で記録できる？</strong>
           <span>この日のひとつを見る →</span>
         </a>
         <a class="today-one-archive-index-link" href="today-one/archive/">アーカイブを見る <span aria-hidden="true">→</span></a>
