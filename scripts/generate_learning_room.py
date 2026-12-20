@@ -22,12 +22,18 @@ def hub(data):
     published = {node.text for node in ET.parse(ROOT / 'sitemap.xml').findall('s:url/s:loc', ns)}
     articles = [a for a in forensics.load_articles() if a['id'] not in forensics.RETIRED_CASE_REDIRECTS and re.fullmatch(r'case-[a-z0-9-]+', a['id']) and (ROOT / 'ai-forensics' / (a['id'] + '.html')).is_file() and f'https://mainichi-miru.com/ai-forensics/{a["id"]}' in published]
     articles.sort(key=lambda a: (a['publishedAt'], a['id']), reverse=True)
+    curated_ids = json.loads((ROOT / 'src/data/learningRoomForensics.json').read_text(encoding='utf-8'))
+    by_id = {article['id']: article for article in articles}
+    # Only link to eligible published pages; fill any unavailable slots with recent articles.
+    selected = [by_id[article_id] for article_id in dict.fromkeys(curated_ids) if article_id in by_id]
+    selected_ids = {article['id'] for article in selected}
+    selected.extend(article for article in articles if article['id'] not in selected_ids)
     def article_card(a):
         img = a.get('caseImage', {})
         src = img.get('src', '') if isinstance(img, dict) else ''
         image = f'<img src="/{e(src.lstrip("/"))}" alt="" loading="lazy">' if src and (ROOT / src.lstrip('/')).is_file() else ''
         return f'<article class="learning-article">{image}<time datetime="{e(a["publishedAt"])}">{e(a["publishedAt"])}</time><h3><a href="/ai-forensics/{e(a["id"])}">{e(a["title"])}</a></h3><p>{e(a["summary"])}</p></article>'
-    latest = ''.join(map(article_card, articles[:4])) or '<p>記事を準備中です。</p>'
+    latest = ''.join(map(article_card, selected[:10])) or '<p>記事を準備中です。</p>'
     note_path = ROOT / 'src/data/learningRoomArticles.json'
     notes = json.loads(note_path.read_text(encoding='utf-8'))
     def note_card(a):
