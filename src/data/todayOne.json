@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-22",
   "entries": [
     {
       "date": "2026-08-28",
@@ -5614,6 +5614,60 @@
         {
           "label": "ExifTool公式インストール案内",
           "url": "https://exiftool.sourceforge.net/install.html"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "slug": "powertoys-text-extractor-copy-error-text-from-screen",
+      "useCategory": "文書・データ整理",
+      "name": "PowerToys Text Extractor",
+      "category": "Windows画面OCR・テキスト抽出",
+      "officialUrl": "https://learn.microsoft.com/windows/powertoys/text-extractor",
+      "summary": "Windows画面に表示された選択できない文字を読み取り、クリップボードへコピーする機能です。",
+      "whyToday": "エラー画面の文字を手入力して共有すると、長い識別子や記号を写し間違えることがあります。Text Extractorなら画面の一部分を選んで文字として取り出せるため、原因調査に必要な文面を issue の記録へ渡しやすくなります。",
+      "useFor": "例えば、Windowsアプリの選択できないエラーダイアログを開発担当へ報告する想定例です。PowerToysを導入したWindows PCで既定のWin+Shift+Tを押し、エラー文の範囲をドラッグして選びます。認識された文はクリップボードへ入るので、報告欄へ貼り付け、画面上の表示と英数字・記号を照合します。成果物は転記したエラー文と発生画面の記録です。まず短いメッセージ1件で試し、WindowsのOCR言語設定が対象言語に合うか、記号が正しく読めるか確認してください。この想定例は実機検証していません。",
+      "recommendedFor": {
+        "employeeId": "MMC-008",
+        "reason": "開発推進部長のアキトに、画面から抽出したエラー文を使う報告テンプレートの項目を整理してもらいたいです。発生条件、貼り付けた文面、画面上で照合する文字を含む短い受け渡し例が成果物になります。"
+      },
+      "keiComment": "画面から文字を取って報告欄へ移せるので、長いエラー文の転記を始めやすくなります。OCRは完璧ではないと公式案内にもあるため、識別子や記号の確認までをセットにすると調査の往復を減らせそうです。",
+      "verifiedAt": "2026-12-22",
+      "status": "published",
+      "pricing": "PowerToysは無料で利用できるオープンソースのWindowsユーティリティです。公式リポジトリのライセンスはMIT Licenseです。",
+      "conditions": "Windows 11またはWindows 10 version 2004以降のPCにPowerToysを導入します。Text Extractorの既定ショートカットはWin+Shift+Tで、選択範囲の認識結果はクリップボードへコピーされます。対象言語のOCR言語パックが必要です。",
+      "license": "MIT License（PowerToys公式リポジトリ）",
+      "notes": "想定例。実機検証は未実施です。Text Extractorは画面上の文字をOCRでコピーするWindowsユーティリティで、Agent SkillやMCPではありません。スクリーンショットを撮る機能としてではなく、選択できない文字を取り出す用途を紹介しています。",
+      "archiveTitle": "PowerToys Text Extractorで選択できないエラー文をコピーできる？",
+      "archiveDescription": "画面上で選択できないエラー文を報告に使いたい人向けに、PowerToys Text Extractorで範囲を選び、文字をクリップボードへコピーして照合する手順を紹介します。",
+      "forWho": "選択できない画面上のエラー文を、開発担当へ正確に共有したいWindows利用者向けです。",
+      "cautions": "OCRの出力は完全ではなく、記号や英数字を誤認識することがあります。公式案内では、認識後に文面を確認するよう推奨されています。対応言語のOCR言語パックが導入済みかも確認してください。",
+      "faq": [
+        {
+          "question": "Text Extractorを起動する既定のキー操作は何ですか？",
+          "answer": "公式のMicrosoft Learnでは、既定の起動ショートカットはWin+Shift+Tと案内されています。設定から変更もできます。選択した範囲の認識結果はクリップボードへ保存されます。"
+        },
+        {
+          "question": "日本語の画面なら追加の言語設定はいりませんか？",
+          "answer": "認識できる言語はOCR言語パックがインストールされているものに限られます。公式案内で対象言語のOCRパックを確認し、認識後の文字も画面と照合してください。"
+        }
+      ],
+      "officialSources": [
+        {
+          "label": "Microsoft Learn：Text Extractorの使い方・注意点・対応言語",
+          "url": "https://learn.microsoft.com/windows/powertoys/text-extractor"
+        },
+        {
+          "label": "Microsoft Learn：PowerToysの対応Windowsとインストール条件",
+          "url": "https://learn.microsoft.com/windows/powertoys/install"
+        },
+        {
+          "label": "Microsoft PowerToys公式リポジトリ",
+          "url": "https://github.com/microsoft/PowerToys"
+        },
+        {
+          "label": "PowerToys公式ライセンス（MIT）",
+          "url": "https://github.com/microsoft/PowerToys/blob/main/LICENSE"
         }
       ]
     }
