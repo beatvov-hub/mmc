@@ -1,0 +1,148 @@
+{
+  "id": "case-20261221-02",
+  "publishedAt": "2026-12-21",
+  "title": "OneDriveが「同期保留中」のまま？ ファイルを削除する前に確認すること",
+  "shortTitle": "OneDriveの同期保留を確認",
+  "category": "work-use",
+  "difficulty": "beginner",
+  "targetAudience": [
+    "OneDriveで同期保留が続き、ファイルを削除してよいか迷う人"
+  ],
+  "summary": "OneDriveの「同期保留中」には、隠しファイルや空のフォルダーなど複数の原因が考えられます。対象と保存状態を確かめ、使用中か分からない一時ファイルは削除しないようにしましょう。",
+  "scenario": {
+    "headline": "OneDriveの同期保留が続き、作業内容が保存されたか心配",
+    "description": "OneDriveの「同期保留中」には、隠しファイルや空のフォルダーなど複数の原因が考えられます。対象と保存状態を確かめ、使用中か分からない一時ファイルは削除しないようにしましょう。",
+    "whyItMatters": "保留の表示だけで削除せず、端末とクラウドの保存状態を確認しましょう。"
+  },
+  "question": {
+    "text": "同期が進まないとき、まずどうする？",
+    "choices": [
+      {
+        "id": "check",
+        "label": "OneDriveの状態と対象ファイル、クラウド側の保存状況を確認する",
+        "description": "対象と設定を確認してから判断します。"
+      },
+      {
+        "id": "wrong",
+        "label": "保留中のファイルを原因を見ずにすべて削除する",
+        "description": "公式の案内と実際の設定を確認しましょう。"
+      },
+      {
+        "id": "wrong2",
+        "label": "一時ファイルは必ず不要だと考える",
+        "description": "操作の影響を確認してから判断します。"
+      }
+    ],
+    "recommendedAnswers": [
+      "check"
+    ],
+    "explanation": "OneDriveの「同期保留中」には、隠しファイルや空のフォルダーなど複数の原因が考えられます。対象と保存状態を確かめ、使用中か分からない一時ファイルは削除しないようにしましょう。"
+  },
+  "inspectionPoints": [
+    {
+      "title": "対象とアイコンを確認",
+      "description": "Windowsの通知領域やMacのメニューバーでOneDriveの雲アイコンを選び、表示される状態やエラーを確認します。赤い丸に白い十字は同期できないファイルやフォルダーがあることを示します。",
+      "priority": "high"
+    },
+    {
+      "title": "保存先と接続を確認",
+      "description": "正しいアカウントとインターネット接続を確認し、OneDrive.comで対象のファイルが保存されているか確認します。Web側に見える内容が最新とは限らないため、端末の未同期の変更にも注意します。",
+      "priority": "high"
+    },
+    {
+      "title": "隠しファイルや空のフォルダー",
+      "description": "Microsoftによると、保留の原因が隠しファイルの場合があります。また空のフォルダーは、ファイルを入れるまで保留と表示されることがあります。表示だけで削除せず、対象を確認します。",
+      "priority": "high"
+    },
+    {
+      "title": "TMPファイルは急いで消さない",
+      "description": "一時的なTMPファイルはアプリの作業やデータ保護に使われることがあります。使用されていないと確認できなければ、削除や移動、名前の変更を行いません。",
+      "priority": "medium"
+    },
+    {
+      "title": "解消しない場合",
+      "description": "表示されたエラーと対象を控え、公式サポートに相談します。会社・学校のアカウントは組織の管理者にも相談し、未同期データの取り扱いを確認します。",
+      "priority": "medium"
+    }
+  ],
+  "verificationLevel": 3,
+  "verificationLabel": "公式資料と確認手順を確認",
+  "verificationMessage": "利用環境と公式の案内を確認し、必要な操作を選びましょう。",
+  "verdict": {
+    "label": "OneDriveの状態と対象ファイル、クラウド側の保存状況を確認する",
+    "description": "OneDriveの「同期保留中」には、隠しファイルや空のフォルダーなど複数の原因が考えられます。対象と保存状態を確かめ、使用中か分からない一時ファイルは削除しないようにしましょう。",
+    "confidence": "high"
+  },
+  "safeActions": [
+    {
+      "action": "OneDriveアイコンと表示されたエラーを確認する",
+      "reason": "原因の手掛かりを把握します。"
+    },
+    {
+      "action": "正しいアカウントとWeb版・端末の保存状況を確認する",
+      "reason": "未同期の変更を見落とさないためです。"
+    },
+    {
+      "action": "隠しファイルや空フォルダーの状態を確認する",
+      "reason": "保留表示の原因になり得ます。"
+    },
+    {
+      "action": "解消しなければ公式窓口や組織の管理者に相談する",
+      "reason": "利用環境に応じた対応が必要です。"
+    }
+  ],
+  "avoidActions": [
+    {
+      "action": "使用中か分からないTMPファイルを削除・移動する",
+      "reason": "未保存の作業が失われる場合があります。"
+    },
+    {
+      "action": "Webにファイルが見えるだけで端末の最新変更も同期済みと決めつける",
+      "reason": "未同期の変更が残る場合があります。"
+    }
+  ],
+  "positiveUse": {
+    "title": "確認項目を整理する",
+    "description": "個人情報やファイルの内容をAIへ入力せず、一般的な確認項目の整理に使えます。具体的な設定は公式案内や管理者に確認します。",
+    "examples": [
+      "OneDriveアイコンと表示されたエラーを確認する",
+      "正しいアカウントとWeb版・端末の保存状況を確認する",
+      "隠しファイルや空フォルダーの状態を確認する"
+    ]
+  },
+  "makotoComment": "保留の表示だけで削除せず、端末とクラウドの保存状態を確認しましょう。",
+  "oneLineLesson": "保留の表示だけで削除せず、端末とクラウドの保存状態を確認しましょう。",
+  "tags": [
+    "OneDrive",
+    "同期保留中",
+    "同期",
+    "TMP",
+    "ファイル"
+  ],
+  "sources": [
+    {
+      "title": "OneDrive が「同期保留中」で停止する",
+      "publisher": "Microsoft サポート",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://support.microsoft.com/ja-jp/onedrive/onedrive-is-stuck-on-sync-pending"
+    },
+    {
+      "title": "OneDrive アイコンの意味は?",
+      "publisher": "Microsoft サポート",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://support.microsoft.com/ja-jp/onedrive/what-do-the-onedrive-icons-mean"
+    }
+  ],
+  "visualSuggestion": {
+    "mainVisual": "確認する対象と操作を順番に示す図",
+    "cardIcon": "shield",
+    "accentTone": "calm"
+  },
+  "relatedArticleIds": [
+    "case-20261206-01",
+    "case-20261118-02"
+  ],
+  "relatedArticlesCurated": true
+}
