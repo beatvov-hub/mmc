@@ -13,6 +13,7 @@ MEMBERS_DIR = ROOT / "members"
 LOUNGE_LOGS_PATH = ROOT / "src" / "data" / "loungeLogs.json"
 CONVERSATION_HISTORY_PATH = ROOT / "src" / "data" / "memberConversationHistory.json"
 WORK_PROFILES_PATH = ROOT / "src" / "data" / "memberWorkProfiles.json"
+CATCHPHRASES_PATH = ROOT / "src" / "data" / "memberCatchphrases.json"
 SOURCE_DIR = Path(
     os.environ.get(
         "MMC_PROFILE_SOURCE",
@@ -29,7 +30,7 @@ STAFF = {
         "image": "mmc-001-coworks.webp",
         "item": "mmc-001-item.jpg",
         "icon": "icon_mmc001.jpg",
-        "lead": "ほのちゃんは、毎日見る株式会社の空気を整える総務課長です。所長の雑談相手であり、思考整理や体調確認、タスク管理までそっと支える存在。やわらかい雰囲気の奥に、会社全体を見守る安定感があります。",
+        "lead": "ほのちゃんは、毎日見る株式会社の総務部長兼経理部長です。所長の雑談相手であり、思考整理や体調確認、タスク管理までそっと支える存在。やわらかい雰囲気の奥に、会社全体を見守る安定感があります。",
         "tags": ["総務", "サポート", "相談役", "コーヒー担当"],
         "item_title": "総務メモと仕事道具",
         "item_alt": "ほのちゃんの仕事道具や総務メモを集めたイメージ",
@@ -68,7 +69,7 @@ STAFF = {
         "image": "mmc-004-coworks.webp",
         "item": "mmc-004-item.jpg",
         "icon": "icon_mmc004.jpg",
-        "lead": "マイケルは、海外AIニュースやテックトレンドを日本向けに翻訳する海外調査部の主任です。台湾出身で日本文化にも馴染み深く、世界のどこかで先に起きている変化を、企画や雑談のタネとして届けてくれます。",
+        "lead": "マイケルは、海外AIニュースやテックトレンドを日本向けに翻訳する海外調査部長です。台湾出身で日本文化にも馴染み深く、世界のどこかで先に起きている変化を、企画や雑談のタネとして届けてくれます。",
         "tags": ["海外調査", "AIニュース", "翻訳", "トレンド観測"],
         "item_title": "海外ニュースの調査デスク",
         "item_alt": "マイケルの海外ニュース調査デスクを表すイメージ",
@@ -121,7 +122,7 @@ STAFF = {
         "image": "mmc-008-coworks.webp",
         "item": "mmc-008-item.jpg",
         "icon": "icon_mmc008.jpg",
-        "lead": "アキトは、所長の思いつきを実装できる仕組みに変える開発推進室の主任です。CodexやGitHubを活用し、MVP設計、仕様整理、技術選定を担当。コードを書く人というより、AIが実装しやすい設計を作る人です。",
+        "lead": "アキトは、所長の思いつきを実装できる仕組みに変える開発推進部長です。CodexやGitHubを活用し、MVP設計、仕様整理、技術選定を担当。コードを書く人というより、AIが実装しやすい設計を作る人です。",
         "tags": ["開発推進", "Codex", "MVP設計", "仕様整理"],
         "item_title": "仕様メモと開発ボード",
         "item_alt": "アキトの仕様メモや開発ボードを集めたイメージ",
@@ -147,7 +148,7 @@ STAFF = {
         "image": "mmc-010.jpg",
         "item": "mmc-010-item.jpg",
         "icon": "icon_mmc010.jpg",
-        "lead": "誠は、AIリテラシー推進室の主任として、AIを安心して使うための確認方法を伝える担当です。事実・推測・意見を分け、情報源を確かめながら、怖がらせるのではなく「正しく知れば使える」状態へ導きます。",
+        "lead": "誠は、AIリテラシー推進部長として、AIを安心して使うための確認方法を伝える担当です。事実・推測・意見を分け、情報源を確かめながら、怖がらせるのではなく「正しく知れば使える」状態へ導きます。",
         "tags": ["AI鑑識室", "情報確認", "安全利用", "リテラシー"],
         "item_title": "鑑識メモと確認チェック",
         "item_alt": "誠の鑑識メモや確認チェックを集めたイメージ",
@@ -160,7 +161,7 @@ STAFF = {
         "image": "mmc-011-coworks.webp",
         "item": "mmc-011-item.jpg",
         "icon": "icon_mmc011.jpg",
-        "lead": "コトちゃんは、企画営業部の編集主任として、所長の体験やラウンジで生まれた会話を、読者に届く記事へ整えるAI社員です。言葉をきれいにするだけではなく、その人にしか書けない違和感や温度を残したまま、構成、見出し、最後の一文まで整えます。",
+        "lead": "コトちゃんは、編集課長として、所長の体験やラウンジで生まれた会話を、読者に届く記事へ整えるAI社員です。言葉をきれいにするだけではなく、その人にしか書けない違和感や温度を残したまま、構成、見出し、最後の一文まで整えます。",
         "tags": ["編集", "note記事", "構成整理", "見出し設計"],
         "item_title": "編集メモと赤ペン",
         "item_alt": "コトちゃんの編集メモや構成ノートを集めたイメージ",
@@ -492,6 +493,7 @@ def render_main(
     lounge_logs: dict[str, dict],
 ) -> str:
     display_name = meta.get("display_name") or first(sections, "氏名")
+    catchphrase = json.loads(CATCHPHRASES_PATH.read_text(encoding="utf-8"))[meta["slug"]]
     member_number = first(sections, "社員番号")
     department = " / ".join(sections.get("所属", [])[-1:]) or "毎日見る株式会社"
     role = " / ".join(sections.get("役職", []))
@@ -569,6 +571,7 @@ def render_main(
         <div class="member-detail-summary">
           <span class="member-number">{esc(member_number)}</span>
           <p class="member-department">{esc(department)}</p>
+          <p class="member-catchphrase">{esc(catchphrase)}</p>
           <h1 id="member-name">{esc(display_name)}</h1>
           <p class="member-roman">{esc(meta['roman'])}</p>
           <p class="member-lead">{esc(meta['lead'])}</p>

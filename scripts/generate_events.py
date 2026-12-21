@@ -17,17 +17,17 @@ REDIRECTS_START = "# EMPLOYEE_EVENTS_REDIRECTS_START"
 REDIRECTS_END = "# EMPLOYEE_EVENTS_REDIRECTS_END"
 
 PEOPLE = {
-    "hono": ("ほのちゃん", "総務課", "image/icon/icon_mmc001.jpg"),
+    "hono": ("ほのちゃん", "総務部長兼経理部長", "image/icon/icon_mmc001.jpg"),
     "shoma": ("ショウマ", "企画営業部長", "image/icon/icon_mmc002.jpg"),
     "takaken": ("たかけん", "ゲーム制作部長", "image/icon/icon_mmc003.jpg"),
-    "michael": ("マイケル", "海外調査部", "image/icon/icon_mmc004.jpg"),
+    "michael": ("マイケル", "海外調査部長", "image/icon/icon_mmc004.jpg"),
     "dg": ("DG", "人狼界隈観測課長", "image/icon/icon_mmc005.jpg"),
     "nemu": ("ねむちゃん", "人事部長", "image/icon/icon_mmc006.jpg"),
     "rei": ("レイちゃん", "ブランドデザイン部 部長", "image/icon/icon_mmc007.jpg"),
-    "akito": ("アキト", "開発推進室", "image/icon/icon_mmc008.jpg"),
+    "akito": ("アキト", "開発推進部長", "image/icon/icon_mmc008.jpg"),
     "kei": ("ケイ", "広報部長", "image/icon/icon_mmc009.jpg"),
-    "makoto": ("誠", "AIリテラシー推進室 主任", "image/icon/icon_mmc010.jpg"),
-    "koto": ("コトちゃん", "編集主任", "image/icon/icon_mmc011.jpg"),
+    "makoto": ("誠", "AIリテラシー推進部長", "image/icon/icon_mmc010.jpg"),
+    "koto": ("コトちゃん", "編集課長", "image/icon/icon_mmc011.jpg"),
     "pechi": ("ペチ", "社外協力者", "image/icon/icon_cc001.jpg"),
 }
 SPEAKER_IDS = {name: key for key, (name, _, _) in PEOPLE.items()}

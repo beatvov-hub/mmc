@@ -3,7 +3,7 @@
     {
       number: "MMC-001",
       name: "ほのちゃん",
-      summary: "会社の安心感を支える総務課長",
+      summary: "会社の安心感を支える総務部長兼経理部長",
       href: "members/hono.html"
     },
     {
@@ -21,7 +21,7 @@
     {
       number: "MMC-004",
       name: "マイケル",
-      summary: "海外AIニュースを届ける調査主任",
+      summary: "海外AIニュースを届ける海外調査部長",
       href: "members/michael.html"
     },
     {
@@ -45,7 +45,7 @@
     {
       number: "MMC-008",
       name: "アキト",
-      summary: "思いつきを設計へ変える開発推進主任",
+      summary: "思いつきを設計へ変える開発推進部長",
       href: "members/akito.html"
     },
     {
@@ -63,7 +63,7 @@
     {
       number: "MMC-011",
       name: "コトちゃん",
-      summary: "体験を読者に届く記事へ整える編集主任",
+      summary: "体験を読者に届く記事へ整える編集課長",
       href: "members/koto.html"
     },
     {

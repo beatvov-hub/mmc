@@ -535,7 +535,7 @@ def render_index_page(articles: list[dict[str, Any]]) -> str:
             '        <div class="forensics-makoto-card">',
             render_makoto_avatar("../"),
             "          <div>",
-            '            <p class="section-kicker">AIリテラシー推進室 主任</p>',
+            '            <p class="section-kicker">AIリテラシー推進部長</p>',
             '            <h2 id="forensics-makoto-title">誠</h2>',
             "            <p>AIだから疑うのではなく、出どころを確認することが大切です。</p>",
             "            <p>分からないことを急いで決める必要はありません。今分かっていることと、まだ確認が必要なことを、一緒に整理していきましょう。</p>",

@@ -74,7 +74,7 @@ def render() -> str:
 </article>'''
         )
     fair_markup = (
-        f'''<section class="market-limited market-skewer" id="skewer-fair" aria-labelledby="skewer-fair-title">
+        f'''    <section class="market-limited market-skewer" id="skewer-fair" aria-labelledby="skewer-fair-title">
   <img class="market-skewer__banner" src="assets/{esc(fair["banner"])}" alt="" loading="lazy" decoding="async" />
   <header class="market-limited__heading"><p class="market-eyebrow">{esc(fair["eyebrow"])}</p><h2 id="skewer-fair-title">{esc(fair["title"])}</h2><p>{esc(fair["description"])}</p><p>2026年11月1日からの期間限定企画です。掲載商品は架空のメニューです。</p></header>
   <div class="market-grid">{"".join(fair_cards)}</div>
@@ -134,7 +134,7 @@ def render() -> str:
       </div>
     </section>
     <section class="market-catalog" aria-labelledby="market-catalog-title">
-    {fair_markup}
+{fair_markup}
     <p class="market-archive-link"><a href="archive/">過去の期間限定メニューを見る →</a></p>
       <header class="market-catalog__heading"><p class="market-eyebrow">TAKE A LOOK AROUND</p><h2 id="market-catalog-title">お店の商品</h2><p>カテゴリーを選んで、気になる棚をのぞいてみてください。</p></header>
     <nav class="market-category-nav" aria-label="商品カテゴリー">{nav}</nav>

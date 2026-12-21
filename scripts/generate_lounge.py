@@ -94,7 +94,7 @@ SPEAKER_DEFAULTS = {
         "speakerClass": "speaker-hono",
         "icon": "image/icon/icon_mmc001.jpg",
         "alt": "ほのちゃんのアイコン",
-        "role": "総務課",
+        "role": "総務部長兼経理部長",
     },
     "ショウマ": {
         "speakerClass": "speaker-shoma",
@@ -112,7 +112,7 @@ SPEAKER_DEFAULTS = {
         "speakerClass": "speaker-michael",
         "icon": "image/icon/icon_mmc004.jpg",
         "alt": "マイケルのアイコン",
-        "role": "海外調査部",
+        "role": "海外調査部長",
     },
     "DG": {
         "speakerClass": "speaker-dg",
@@ -136,7 +136,7 @@ SPEAKER_DEFAULTS = {
         "speakerClass": "speaker-akito",
         "icon": "image/icon/icon_mmc008.jpg",
         "alt": "アキトのアイコン",
-        "role": "開発推進室",
+        "role": "開発推進部長",
     },
     "ケイ": {
         "speakerClass": "speaker-kei",
@@ -148,25 +148,25 @@ SPEAKER_DEFAULTS = {
         "speakerClass": "speaker-makoto",
         "icon": "image/icon/icon_mmc010.jpg",
         "alt": "誠のアイコン",
-        "role": "AIリテラシー推進室 主任",
+        "role": "AIリテラシー推進部長",
     },
     "誠さん": {
         "speakerClass": "speaker-makoto",
         "icon": "image/icon/icon_mmc010.jpg",
         "alt": "誠のアイコン",
-        "role": "AIリテラシー推進室 主任",
+        "role": "AIリテラシー推進部長",
     },
     "誠主任": {
         "speakerClass": "speaker-makoto",
         "icon": "image/icon/icon_mmc010.jpg",
         "alt": "誠のアイコン",
-        "role": "AIリテラシー推進室 主任",
+        "role": "AIリテラシー推進部長",
     },
     "コトちゃん": {
         "speakerClass": "speaker-koto",
         "icon": "image/icon/icon_mmc011.jpg",
         "alt": "コトちゃんのアイコン",
-        "role": "編集主任",
+        "role": "編集課長",
     },
     "颯太": {
         "speakerClass": "speaker-sota",
@@ -179,6 +179,24 @@ SPEAKER_DEFAULTS = {
         "icon": "image/icon/icon_cc001.jpg",
         "alt": "ペチのアイコン",
         "role": "社外協力者",
+    },
+    "Peco": {
+        "speakerClass": "speaker-peco",
+        "icon": "image/icon/icon_peco01.webp",
+        "alt": "Pecoのアイコン",
+        "role": "",
+    },
+    "ペコ": {
+        "speakerClass": "speaker-peco",
+        "icon": "image/icon/icon_peco01.webp",
+        "alt": "Pecoのアイコン",
+        "role": "",
+    },
+    "ぺこ": {
+        "speakerClass": "speaker-peco",
+        "icon": "image/icon/icon_peco01.webp",
+        "alt": "ぺこのアイコン",
+        "role": "社内共用ロボット",
     },
     "所長": {
         "speakerClass": "speaker-director",
