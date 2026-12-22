@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-23",
   "entries": [
     {
       "date": "2026-08-28",
@@ -5668,6 +5668,56 @@
         {
           "label": "PowerToys公式ライセンス（MIT）",
           "url": "https://github.com/microsoft/PowerToys/blob/main/LICENSE"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "slug": "krokiet-find-identical-files-in-research-archive",
+      "useCategory": "ファイル共有・情報管理",
+      "name": "Krokiet",
+      "category": "重複ファイル検出・整理",
+      "officialUrl": "https://github.com/qarmin/czkawka",
+      "summary": "指定したフォルダーから内容が同じファイルを探し、重複候補をまとめて見直せる無料のファイル整理ツールです。",
+      "whyToday": "調査資料を案件ごとのフォルダーへ複製していると、同じ画像や添付ファイルが何か所にも残り、どれを参照すべきか分かりにくくなります。KrokietのDuplicate Filesは、名前だけでなくファイル内容のハッシュを使って同一データを探せるので、整理の前に候補を一覧で確かめられます。",
+      "useFor": "例えば、海外調査の参考画像を案件別に保管した際、同じファイルが重なっていないか調べる想定例です。公式配布版のKrokietをPCで起動し、確認対象のフォルダーを指定してDuplicate Filesを選びます。既定のHash方式でスキャンした後、候補グループのファイル名と保存場所を見比べ、必要なパスを記録します。成果物は、重複候補の場所をまとめた確認メモです。まず対象を1フォルダーに絞り、同じ内容の別名ファイルだけが候補になることを確かめてください。検出されたファイルは自動削除せず、参照先を確認してから整理します。この想定例は実機検証していません。",
+      "recommendedFor": {
+        "employeeId": "MMC-004",
+        "reason": "海外調査部長のマイケルに、調査案件の参考画像フォルダーで同一ファイル候補を確認する想定です。候補ごとのファイル名と保存場所、残す参照先をまとめたメモを受け取れば、調査資料を整理しやすくなります。"
+      },
+      "keiComment": "同じ名前かどうかではなく内容の一致で候補を探せる点が、複製された資料の棚卸しに向いています。削除対象の自動選択に進む前に、レポートや共有先が参照しているパスを確認する段取りを添えると安心です。",
+      "verifiedAt": "2026-12-23",
+      "status": "published",
+      "pricing": "公式READMEはKrokiet/Czkawkaを無料のオープンソースソフトウェアとして案内しています。",
+      "conditions": "Windows 10/11、macOS、Linux向けの事前ビルド版があります。PC上で指定フォルダーをスキャンするデスクトップツールです。ソフトの利用料やアカウント登録は不要です。",
+      "license": "KrokietのREADMEでは、コードはMIT License、プロジェクト全体はSlintのライセンス制約によりGPL-3.0と案内されています。",
+      "notes": "想定例。実機検証は未実施です。KrokietはCzkawkaプロジェクトの新しいGUIで、旧Czkawka GUIは公式READMEで後継のKrokietへ移行を案内されています。Agent SkillやMCPではありません。重複候補の検出は不要ファイルの判断・削除を自動で保証しません。",
+      "archiveTitle": "Krokietで調査フォルダーの重複ファイルを見つけられる？",
+      "archiveDescription": "案件別フォルダーに同じ参考画像が重なったとき、KrokietのHash方式で内容が一致するファイルを探し、場所を確認して整理候補をまとめる方法を紹介します。",
+      "forWho": "案件フォルダーに複製した画像や添付ファイルが増え、整理前に同じ内容のものを確認したい調査・資料管理担当者向けです。",
+      "cautions": "検出結果は同一内容の候補であり、削除してよいファイルの判定ではありません。資料やリンクがどの保存場所を参照しているかを確認し、必要な元ファイルを残してください。",
+      "faq": [
+        {
+          "question": "ファイル名が違っていても同じ内容なら見つかりますか？",
+          "answer": "KrokietのDuplicate Filesは既定のHash方式で内容を比較します。公式ガイドはこの方法を推奨しており、名前やサイズだけを使う方法は誤検出が多いと説明しています。"
+        },
+        {
+          "question": "重複が見つかったら自動で削除されますか？",
+          "answer": "いいえ。Krokietは候補を表示し、選択したファイルに移動などの操作を行う仕組みです。削除や移動の前に、残す場所と参照関係を確認してください。"
+        }
+      ],
+      "officialSources": [
+        {
+          "label": "Czkawka公式README：Krokietの位置づけ・機能・無料提供",
+          "url": "https://github.com/qarmin/czkawka"
+        },
+        {
+          "label": "Krokiet公式README：対応OS・配布方法・ライセンス",
+          "url": "https://github.com/qarmin/czkawka/blob/master/krokiet/README.md"
+        },
+        {
+          "label": "Krokiet公式操作ガイド：重複ファイルのHash方式と結果操作",
+          "url": "https://github.com/qarmin/czkawka/blob/master/instructions/Instruction_Krokiet.md"
         }
       ]
     }
