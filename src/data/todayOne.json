@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-24",
   "entries": [
     {
       "date": "2026-08-28",
@@ -5720,6 +5720,60 @@
           "url": "https://github.com/qarmin/czkawka/blob/master/instructions/INSTRUCTION_KROKIET.md"
         }
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "slug": "sqlite-cli-count-survey-csv-answers-by-category",
+      "useCategory": "文書・データ整理",
+      "name": "SQLite CLI",
+      "category": "ローカルデータ集計",
+      "officialUrl": "https://www.sqlite.org/cli.html",
+      "archiveTitle": "SQLite CLIでアンケートCSVの回答を項目別に数えられる？",
+      "archiveDescription": "SQLiteのコマンドラインでCSVを読み込み、回答項目ごとの件数を数えて集計結果をCSVに保存する手順と注意点を紹介します。",
+      "forWho": "アンケートの回答一覧から選択肢ごとの件数を出し、再確認できる表を作りたい企画・調査担当者向けです。",
+      "summary": "SQLite CLIは、手元のCSVを表として読み込み、回答項目ごとの件数を数えられる道具です。",
+      "useFor": "例えば、イベント後の回答CSVを集計する想定例です。SQLiteのコマンドライン版と、1行目に answer 列があるダミーCSV answers.csv を用意します。新しいデータベースを開き、.import --csv answers.csv responses で新しい表へ取り込みます。SELECT answer, COUNT(*) FROM responses GROUP BY answer; で項目別の件数を表示し、.mode csv と .once summary.csv を設定して同じSELECTを実行すればCSVに保存できます。まず数行だけで試し、入力行数と集計件数の合計が合うか確認します。",
+      "whyToday": "回答の選択肢を一つずつ数えると、集計のやり直しが必要になったときに手順を再現しにくくなります。SQLiteなら使った問い合わせを残し、同じ分類で再集計できます。",
+      "cautions": "既存の表に取り込む場合、CSVの見出し行もデータ扱いになります。見出しを除く設定を確認し、元のCSVを残して作業してください。",
+      "faq": [
+        {
+          "question": "CSVの先頭行は列名になりますか？",
+          "answer": "取込先の表がまだ存在しない場合、最初の行が列名になり、データは2行目から取り込まれます。既存の表に取り込む場合は先頭行もデータとして扱うため、必要に応じて --skip 1 を指定します。"
+        },
+        {
+          "question": "集計結果をCSVとして保存できますか？",
+          "answer": "はい。コマンドラインで .mode csv を設定し、.once に保存先を指定してからSELECTを実行すると、次の問い合わせ結果をCSVに書き出せます。"
+        }
+      ],
+      "officialSources": [
+        {
+          "label": "SQLite公式：コマンドラインの起動・CSV取込と出力",
+          "url": "https://www.sqlite.org/cli.html"
+        },
+        {
+          "label": "SQLite公式：SELECTとGROUP BY",
+          "url": "https://www.sqlite.org/lang_select.html"
+        },
+        {
+          "label": "SQLite公式：配布コードとパブリックドメイン",
+          "url": "https://www.sqlite.org/copyright.html"
+        },
+        {
+          "label": "SQLite公式：ダウンロード",
+          "url": "https://www.sqlite.org/download.html"
+        }
+      ],
+      "recommendedFor": {
+        "employeeId": "MMC-002",
+        "reason": "企画営業部長のショウマに、イベント回答のダミーCSVを選択肢別に集計してもらい、件数表と入力行数の照合メモを受け取ります。"
+      },
+      "keiComment": "集計結果をCSVに残せば、報告用の表に渡す前に数を見直せます。表記ゆれや空欄が別の項目として数えられていないか、最初の少数データで確認したいです。",
+      "pricing": "SQLite本体は無償で利用できます。今回のローカル集計に有料プランや外部APIは必要ありません。",
+      "conditions": "SQLiteのコマンドライン版を利用できるPCと、列名付きCSVが必要です。初回はダミーデータと新しいデータベースで試します。",
+      "license": "SQLiteの配布コードはパブリックドメインです。公式は権原保証書を別途販売しています。",
+      "notes": "想定例です。実機検証は行っていません。SQLite CLIはデータベース操作ツールで、Agent SkillやMCPではありません。",
+      "verifiedAt": "2026-12-24",
+      "status": "published"
     }
   ]
 }

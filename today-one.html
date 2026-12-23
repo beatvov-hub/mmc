@@ -81,61 +81,61 @@
       <article class="today-one-entry" aria-labelledby="today-one-entry-name">
         <header class="today-one-entry-header">
           <div class="today-one-entry-meta">
-            <time datetime="2026-12-23">2026.12.23 WED</time>
-            <span>重複ファイル検出・整理</span>
+            <time datetime="2026-12-24">2026.12.24 THU</time>
+            <span>ローカルデータ集計</span>
           </div>
           <p class="today-one-entry-label">今日のひとつ</p>
-          <h2 id="today-one-entry-name">Krokiet</h2>
-          <a class="today-one-official-link" href="https://github.com/qarmin/czkawka" target="_blank" rel="noopener noreferrer">公式サイトを見る <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a>
+          <h2 id="today-one-entry-name">SQLite CLI</h2>
+          <a class="today-one-official-link" href="https://www.sqlite.org/cli.html" target="_blank" rel="noopener noreferrer">公式サイトを見る <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a>
         </header>
         <div class="today-one-content-grid">
           <section class="today-one-section today-one-audience" aria-labelledby="today-one-audience-title">
             <p class="section-kicker">For Whom</p>
             <h2 id="today-one-audience-title">こんな人向け</h2>
-            <p>案件フォルダーに複製した画像や添付ファイルが増え、整理前に同じ内容のものを確認したい調査・資料管理担当者向けです。</p>
+            <p>アンケートの回答一覧から選択肢ごとの件数を出し、再確認できる表を作りたい企画・調査担当者向けです。</p>
           </section>
           <section class="today-one-section today-one-conclusion" aria-labelledby="today-one-conclusion-title">
             <p class="section-kicker">The Answer</p>
             <h2 id="today-one-conclusion-title">結論</h2>
-            <p>指定したフォルダーから内容が同じファイルを探し、重複候補をまとめて見直せる無料のファイル整理ツールです。</p>
+            <p>SQLite CLIは、手元のCSVを表として読み込み、回答項目ごとの件数を数えられる道具です。</p>
           </section>
           <section class="today-one-section today-one-method" aria-labelledby="today-one-use-title">
             <p class="section-kicker">How to Use</p>
             <h2 id="today-one-use-title">やり方／確認方法</h2>
-            <p>例えば、海外調査の参考画像を案件別に保管した際、同じファイルが重なっていないか調べる想定例です。公式配布版のKrokietをPCで起動し、確認対象のフォルダーを指定してDuplicate Filesを選びます。既定のHash方式でスキャンした後、候補グループのファイル名と保存場所を見比べ、必要なパスを記録します。成果物は、重複候補の場所をまとめた確認メモです。まず対象を1フォルダーに絞り、同じ内容の別名ファイルだけが候補になることを確かめてください。検出されたファイルは自動削除せず、参照先を確認してから整理します。この想定例は実機検証していません。</p>
+            <p>例えば、イベント後の回答CSVを集計する想定例です。SQLiteのコマンドライン版と、1行目に answer 列があるダミーCSV answers.csv を用意します。新しいデータベースを開き、.import --csv answers.csv responses で新しい表へ取り込みます。SELECT answer, COUNT(*) FROM responses GROUP BY answer; で項目別の件数を表示し、.mode csv と .once summary.csv を設定して同じSELECTを実行すればCSVに保存できます。まず数行だけで試し、入力行数と集計件数の合計が合うか確認します。</p>
           </section>
           <section class="today-one-section" aria-labelledby="today-one-why-title">
             <p class="section-kicker">Why Today</p>
             <h2 id="today-one-why-title">なぜ今日はこれ？</h2>
-            <p>調査資料を案件ごとのフォルダーへ複製していると、同じ画像や添付ファイルが何か所にも残り、どれを参照すべきか分かりにくくなります。KrokietのDuplicate Filesは、名前だけでなくファイル内容のハッシュを使って同一データを探せるので、整理の前に候補を一覧で確かめられます。</p>
+            <p>回答の選択肢を一つずつ数えると、集計のやり直しが必要になったときに手順を再現しにくくなります。SQLiteなら使った問い合わせを残し、同じ分類で再集計できます。</p>
           </section>
           <section class="today-one-section today-one-faq" aria-labelledby="today-one-faq-title">
             <p class="section-kicker">Cautions & FAQ</p>
             <h2 id="today-one-faq-title">注意点・FAQ</h2>
-            <p class="today-one-caution">検出結果は同一内容の候補であり、削除してよいファイルの判定ではありません。資料やリンクがどの保存場所を参照しているかを確認し、必要な元ファイルを残してください。</p><div class="today-one-faq-item">
-          <h3>ファイル名が違っていても同じ内容なら見つかりますか？</h3>
-          <p>KrokietのDuplicate Filesは既定のHash方式で内容を比較します。公式ガイドはこの方法を推奨しており、名前やサイズだけを使う方法は誤検出が多いと説明しています。</p>
+            <p class="today-one-caution">既存の表に取り込む場合、CSVの見出し行もデータ扱いになります。見出しを除く設定を確認し、元のCSVを残して作業してください。</p><div class="today-one-faq-item">
+          <h3>CSVの先頭行は列名になりますか？</h3>
+          <p>取込先の表がまだ存在しない場合、最初の行が列名になり、データは2行目から取り込まれます。既存の表に取り込む場合は先頭行もデータとして扱うため、必要に応じて --skip 1 を指定します。</p>
         </div><div class="today-one-faq-item">
-          <h3>重複が見つかったら自動で削除されますか？</h3>
-          <p>いいえ。Krokietは候補を表示し、選択したファイルに移動などの操作を行う仕組みです。削除や移動の前に、残す場所と参照関係を確認してください。</p>
+          <h3>集計結果をCSVとして保存できますか？</h3>
+          <p>はい。コマンドラインで .mode csv を設定し、.once に保存先を指定してからSELECTを実行すると、次の問い合わせ結果をCSVに書き出せます。</p>
         </div>
           </section>
           <section class="today-one-section today-one-sources" aria-labelledby="today-one-sources-title">
             <p class="section-kicker">Primary Sources</p>
             <h2 id="today-one-sources-title">公式ソース</h2>
-            <ul><li><a href="https://github.com/qarmin/czkawka" target="_blank" rel="noopener noreferrer">Czkawka公式README：Krokietの位置づけ・機能・無料提供 <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://github.com/qarmin/czkawka/blob/master/krokiet/README.md" target="_blank" rel="noopener noreferrer">Krokiet公式README：対応OS・配布方法・ライセンス <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://github.com/qarmin/czkawka/blob/master/instructions/INSTRUCTION_KROKIET.md" target="_blank" rel="noopener noreferrer">Krokiet公式操作ガイド：重複ファイルのHash方式と結果操作 <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li></ul>
+            <ul><li><a href="https://www.sqlite.org/cli.html" target="_blank" rel="noopener noreferrer">SQLite公式：コマンドラインの起動・CSV取込と出力 <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://www.sqlite.org/lang_select.html" target="_blank" rel="noopener noreferrer">SQLite公式：SELECTとGROUP BY <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://www.sqlite.org/copyright.html" target="_blank" rel="noopener noreferrer">SQLite公式：配布コードとパブリックドメイン <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://www.sqlite.org/download.html" target="_blank" rel="noopener noreferrer">SQLite公式：ダウンロード <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li></ul>
           </section>
                   <section class="today-one-section today-one-recommendation" aria-labelledby="today-one-recommendation-title">
           <p class="section-kicker">Recommended For</p>
           <h2 id="today-one-recommendation-title">誰に持たせたい？</h2>
           <div class="today-one-member-card">
-            <img src="image/staff/mmc-004-coworks.webp" alt="マイケル" loading="lazy" />
+            <img src="image/staff/mmc-002-coworks.webp" alt="ショウマ" loading="lazy" />
             <div>
-              <small>MMC-004</small>
-              <h3>マイケル</h3>
-              <p class="today-one-member-role">海外調査部長 <span>海外調査部</span></p>
-              <p>海外調査部長のマイケルに、調査案件の参考画像フォルダーで同一ファイル候補を確認する想定です。候補ごとのファイル名と保存場所、残す参照先をまとめたメモを受け取れば、調査資料を整理しやすくなります。</p>
-              <a class="today-one-profile-link" href="members/michael">プロフィールを見る</a>
+              <small>MMC-002</small>
+              <h3>ショウマ</h3>
+              <p class="today-one-member-role">企画営業部長 <span>企画営業部</span></p>
+              <p>企画営業部長のショウマに、イベント回答のダミーCSVを選択肢別に集計してもらい、件数表と入力行数の照合メモを受け取ります。</p>
+              <a class="today-one-profile-link" href="members/shoma">プロフィールを見る</a>
             </div>
           </div>
         </section>
@@ -148,7 +148,7 @@
                 <img src="image/staff/mmc-009-coworks.webp" alt="ケイ" loading="lazy" />
                 <strong>ケイ｜広報部長</strong>
               </div>
-              <p>同じ名前かどうかではなく内容の一致で候補を探せる点が、複製された資料の棚卸しに向いています。削除対象の自動選択に進む前に、レポートや共有先が参照しているパスを確認する段取りを添えると安心です。</p>
+              <p>集計結果をCSVに残せば、報告用の表に渡す前に数を見直せます。表記ゆれや空欄が別の項目として数えられていないか、最初の少数データで確認したいです。</p>
             </div>
             <figure class="today-one-kei-visual">
               <img src="image/today-one/kei-note.webp" alt="メガホン、ノート、虫眼鏡のコラージュ" loading="lazy" />
@@ -159,7 +159,7 @@
                   <section class="today-one-section today-one-basic" aria-labelledby="today-one-basic-title">
           <p class="section-kicker">Basic Information</p>
           <h2 id="today-one-basic-title">基本情報</h2>
-          <dl><div><dt>種別</dt><dd>重複ファイル検出・整理</dd></div><div><dt>公式サイト</dt><dd><a href="https://github.com/qarmin/czkawka" target="_blank" rel="noopener noreferrer">公式サイトを開く（外部サイト）</a></dd></div><div><dt>確認日</dt><dd><time datetime="2026-12-23">2026-12-23</time></dd></div><div><dt>料金</dt><dd>公式READMEはKrokiet/Czkawkaを無料のオープンソースソフトウェアとして案内しています。</dd></div><div><dt>利用条件</dt><dd>Windows 10/11、macOS、Linux向けの事前ビルド版があります。PC上で指定フォルダーをスキャンするデスクトップツールです。ソフトの利用料やアカウント登録は不要です。</dd></div><div><dt>ライセンス</dt><dd>KrokietのREADMEでは、コードはMIT License、プロジェクト全体はSlintのライセンス制約によりGPL-3.0と案内されています。</dd></div><div><dt>補足</dt><dd>想定例。実機検証は未実施です。KrokietはCzkawkaプロジェクトの新しいGUIで、旧Czkawka GUIは公式READMEで後継のKrokietへ移行を案内されています。Agent SkillやMCPではありません。重複候補の検出は不要ファイルの判断・削除を自動で保証しません。</dd></div></dl>
+          <dl><div><dt>種別</dt><dd>ローカルデータ集計</dd></div><div><dt>公式サイト</dt><dd><a href="https://www.sqlite.org/cli.html" target="_blank" rel="noopener noreferrer">公式サイトを開く（外部サイト）</a></dd></div><div><dt>確認日</dt><dd><time datetime="2026-12-24">2026-12-24</time></dd></div><div><dt>料金</dt><dd>SQLite本体は無償で利用できます。今回のローカル集計に有料プランや外部APIは必要ありません。</dd></div><div><dt>利用条件</dt><dd>SQLiteのコマンドライン版を利用できるPCと、列名付きCSVが必要です。初回はダミーデータと新しいデータベースで試します。</dd></div><div><dt>ライセンス</dt><dd>SQLiteの配布コードはパブリックドメインです。公式は権原保証書を別途販売しています。</dd></div><div><dt>補足</dt><dd>想定例です。実機検証は行っていません。SQLite CLIはデータベース操作ツールで、Agent SkillやMCPではありません。</dd></div></dl>
         </section>
         </div>
       </article>
@@ -168,9 +168,9 @@
           <p class="section-kicker">Archive</p>
           <h2 id="today-one-archive-promo-title">これまでのひとつ。</h2>
         </div>
-        <a class="today-one-archive-latest" href="today-one/archive/2026-12-22-powertoys-text-extractor-copy-error-text-from-screen">
-          <time datetime="2026-12-22">2026.12.22</time>
-          <strong>PowerToys Text Extractorで選択できないエラー文をコピーできる？</strong>
+        <a class="today-one-archive-latest" href="today-one/archive/2026-12-23-krokiet-find-identical-files-in-research-archive">
+          <time datetime="2026-12-23">2026.12.23</time>
+          <strong>Krokietで調査フォルダーの重複ファイルを見つけられる？</strong>
           <span>この日のひとつを見る →</span>
         </a>
         <a class="today-one-archive-index-link" href="today-one/archive/">アーカイブを見る <span aria-hidden="true">→</span></a>
