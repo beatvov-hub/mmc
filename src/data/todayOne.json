@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "entries": [
     {
       "date": "2026-08-28",
@@ -5773,6 +5773,48 @@
       "license": "SQLiteの配布コードはパブリックドメインです。公式は権原保証書を別途販売しています。",
       "notes": "想定例です。実機検証は行っていません。SQLite CLIはデータベース操作ツールで、Agent SkillやMCPではありません。",
       "verifiedAt": "2026-12-24",
+      "status": "published"
+    },
+    {
+      "date": "2026-12-25",
+      "slug": "jq-extract-public-json-fields-for-review",
+      "useCategory": "開発・テスト",
+      "name": "jq",
+      "category": "コマンドラインツール",
+      "officialUrl": "https://jqlang.org/",
+      "archiveTitle": "jqでJSONから必要な項目だけ取り出せる？",
+      "archiveDescription": "公開JSONの確認で項目が多いとき、jqで配列から必要な値を抜き出す方法と、元データとの照合ポイントを紹介します。",
+      "forWho": "公開データやアプリの設定をJSONで受け取り、必要な項目を確認したい開発・運用担当者向けです。",
+      "summary": "jqは、JSONから指定した項目を取り出して表示できるコマンドラインツールです。",
+      "useFor": "例えば、公開用の記事データから道具名だけを確かめる想定例です。jqを使えるPCと、entriesという配列の各要素にnameがあるダミーのJSONファイルを用意します。端末でファイルを入力にして「.entries[].name」をフィルターとして実行すると、各道具名が表示されます。まず数件のデータで試し、表示された名前の数と内容を元のJSONと照合します。成果物は、確認画面に並ぶ道具名の一覧です。",
+      "whyToday": "JSONは1件に多くの項目が入るため、一覧の目視確認では目的の値を追いにくくなります。jqは配列の各要素を順に取り出し、必要なフィールドだけ表示できます。",
+      "cautions": "指定した項目が存在しない場合、結果にnullが出ることがあります。項目名や配列の位置を元データと照合してください。",
+      "faq": [
+        {
+          "question": "取り出した文字列に付く二重引用符を外せますか？",
+          "answer": "はい。-r（--raw-output）を指定すると、文字列はJSON形式の引用符を付けずに出力されます。"
+        }
+      ],
+      "officialSources": [
+        {
+          "label": "jq公式マニュアル：フィルターと出力",
+          "url": "https://jqlang.org/manual/"
+        },
+        {
+          "label": "jq公式：ダウンロードとライセンス",
+          "url": "https://jqlang.org/download/"
+        }
+      ],
+      "recommendedFor": {
+        "employeeId": "MMC-008",
+        "reason": "開発推進のアキトにダミーの記事JSONから道具名を抜き出してもらい、元データと件数を照合した一覧を受け取りたいです。"
+      },
+      "keiComment": "確認したい名前だけが並べば、公開前の一覧を追いやすいですね。元データと件数が合うかを小さなサンプルで確かめてから、対象を広げたいです。",
+      "pricing": "jqはMITライセンスで公開され、ローカルで無償利用できます。この例に外部APIや有料サービスは不要です。",
+      "conditions": "jqを実行できるPCとJSONファイルが必要です。公式サイトはWindows、macOS、Linux向けの実行ファイルを案内しています。",
+      "license": "MIT License",
+      "notes": "活用例は公式情報に基づく想定で、実機検証は未実施です。jqはJSON処理ツールであり、Agent SkillやMCPではありません。",
+      "verifiedAt": "2026-12-25",
       "status": "published"
     }
   ]
