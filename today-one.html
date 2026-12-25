@@ -81,58 +81,61 @@
       <article class="today-one-entry" aria-labelledby="today-one-entry-name">
         <header class="today-one-entry-header">
           <div class="today-one-entry-meta">
-            <time datetime="2026-12-25">2026.12.25 FRI</time>
-            <span>コマンドラインツール</span>
+            <time datetime="2026-12-26">2026.12.26 SAT</time>
+            <span>動画編集ツール</span>
           </div>
           <p class="today-one-entry-label">今日のひとつ</p>
-          <h2 id="today-one-entry-name">jq</h2>
-          <a class="today-one-official-link" href="https://jqlang.org/" target="_blank" rel="noopener noreferrer">公式サイトを見る <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a>
+          <h2 id="today-one-entry-name">LosslessCut</h2>
+          <a class="today-one-official-link" href="https://losslesscut.app/" target="_blank" rel="noopener noreferrer">公式サイトを見る <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a>
         </header>
         <div class="today-one-content-grid">
           <section class="today-one-section today-one-audience" aria-labelledby="today-one-audience-title">
             <p class="section-kicker">For Whom</p>
             <h2 id="today-one-audience-title">こんな人向け</h2>
-            <p>公開データやアプリの設定をJSONで受け取り、必要な項目を確認したい開発・運用担当者向けです。</p>
+            <p>ゲームの確認用動画が長く、共有したい場面だけを取り出したい制作担当者向けです。</p>
           </section>
           <section class="today-one-section today-one-conclusion" aria-labelledby="today-one-conclusion-title">
             <p class="section-kicker">The Answer</p>
             <h2 id="today-one-conclusion-title">結論</h2>
-            <p>jqは、JSONから指定した項目を取り出して表示できるコマンドラインツールです。</p>
+            <p>LosslessCutは、動画の必要な区間を再圧縮せずに別ファイルへ切り出せる道具です。</p>
           </section>
           <section class="today-one-section today-one-method" aria-labelledby="today-one-use-title">
             <p class="section-kicker">How to Use</p>
             <h2 id="today-one-use-title">やり方／確認方法</h2>
-            <p>例えば、公開用の記事データから道具名だけを確かめる想定例です。jqを使えるPCと、entriesという配列の各要素にnameがあるダミーのJSONファイルを用意します。端末でファイルを入力にして「.entries[].name」をフィルターとして実行すると、各道具名が表示されます。まず数件のデータで試し、表示された名前の数と内容を元のJSONと照合します。成果物は、確認画面に並ぶ道具名の一覧です。</p>
+            <p>例えば、ゲームの操作確認動画から一場面を切り出す想定例です。LosslessCutを使えるPCと、共有可能な短いダミー動画を用意し、動画を画面にドラッグします。タイムラインで開始位置に移動してI、終了位置でOを押し、Exportを押して設定を確認してからもう一度Exportを押します。できた別ファイルを再生し、最初は一場面だけで、必要な動きとその前後が含まれるか確認します。</p>
           </section>
           <section class="today-one-section" aria-labelledby="today-one-why-title">
             <p class="section-kicker">Why Today</p>
             <h2 id="today-one-why-title">なぜ今日はこれ？</h2>
-            <p>JSONは1件に多くの項目が入るため、一覧の目視確認では目的の値を追いにくくなります。jqは配列の各要素を順に取り出し、必要なフィールドだけ表示できます。</p>
+            <p>長い録画をそのまま渡すと、確認してほしい場面を探す手間が生じます。LosslessCutは再圧縮しない区間切り出しに特化しており、場面の共有用ファイルを作れます。</p>
           </section>
           <section class="today-one-section today-one-faq" aria-labelledby="today-one-faq-title">
             <p class="section-kicker">Cautions & FAQ</p>
             <h2 id="today-one-faq-title">注意点・FAQ</h2>
-            <p class="today-one-caution">指定した項目が存在しない場合、結果にnullが出ることがあります。項目名や配列の位置を元データと照合してください。</p><div class="today-one-faq-item">
-          <h3>取り出した文字列に付く二重引用符を外せますか？</h3>
-          <p>はい。-r（--raw-output）を指定すると、文字列はJSON形式の引用符を付けずに出力されます。</p>
+            <p class="today-one-caution">再圧縮しない切り出しでは、開始位置が指定より前のキーフレームになることがあります。不要な映像や音声が残っていないか、書き出したファイルを確認してください。</p><div class="today-one-faq-item">
+          <h3>切り出した動画の開始位置が指定より前になるのはなぜ？</h3>
+          <p>再圧縮しない切り出しは、指定位置より前にあるキーフレームから始まるためです。書き出した動画を再生して範囲を確かめてください。</p>
+        </div><div class="today-one-faq-item">
+          <h3>元の動画は上書きされますか？</h3>
+          <p>通常の書き出しでは元の動画は変更されず、別ファイルが作られます。</p>
         </div>
           </section>
           <section class="today-one-section today-one-sources" aria-labelledby="today-one-sources-title">
             <p class="section-kicker">Primary Sources</p>
             <h2 id="today-one-sources-title">公式ソース</h2>
-            <ul><li><a href="https://jqlang.org/manual/" target="_blank" rel="noopener noreferrer">jq公式マニュアル：フィルターと出力 <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://jqlang.org/download/" target="_blank" rel="noopener noreferrer">jq公式：ダウンロードとライセンス <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li></ul>
+            <ul><li><a href="https://losslesscut.app/docs/getting-started" target="_blank" rel="noopener noreferrer">公式：最初の切り出し手順 <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://github.com/mifi/lossless-cut/blob/master/docs/faq.md" target="_blank" rel="noopener noreferrer">公式FAQ：無料配布と開始位置 <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li><li><a href="https://github.com/mifi/lossless-cut" target="_blank" rel="noopener noreferrer">公式GitHub：配布とライセンス <span aria-hidden="true">↗</span><span class="visually-hidden">（外部サイト）</span></a></li></ul>
           </section>
                   <section class="today-one-section today-one-recommendation" aria-labelledby="today-one-recommendation-title">
           <p class="section-kicker">Recommended For</p>
           <h2 id="today-one-recommendation-title">誰に持たせたい？</h2>
           <div class="today-one-member-card">
-            <img src="image/staff/mmc-008-coworks.webp" alt="アキト" loading="lazy" />
+            <img src="image/staff/mmc-003-coworks.webp" alt="たかけん" loading="lazy" />
             <div>
-              <small>MMC-008</small>
-              <h3>アキト</h3>
-              <p class="today-one-member-role">開発推進部長 <span>開発推進部</span></p>
-              <p>開発推進のアキトにダミーの記事JSONから道具名を抜き出してもらい、元データと件数を照合した一覧を受け取りたいです。</p>
-              <a class="today-one-profile-link" href="members/akito">プロフィールを見る</a>
+              <small>MMC-003</small>
+              <h3>たかけん</h3>
+              <p class="today-one-member-role">ゲーム制作部長 <span>ゲーム制作部</span></p>
+              <p>ゲーム制作部長のたかけんに、ダミーの操作確認動画から注目場面を切り出してもらい、前後の範囲を確認した共有用クリップを受け取りたいです。</p>
+              <a class="today-one-profile-link" href="members/takaken">プロフィールを見る</a>
             </div>
           </div>
         </section>
@@ -145,7 +148,7 @@
                 <img src="image/staff/mmc-009-coworks.webp" alt="ケイ" loading="lazy" />
                 <strong>ケイ｜広報部長</strong>
               </div>
-              <p>確認したい名前だけが並べば、公開前の一覧を追いやすいですね。元データと件数が合うかを小さなサンプルで確かめてから、対象を広げたいです。</p>
+              <p>確認したい場面を短く渡せると、見る人が迷いにくいですね。共有前に冒頭へ余分な映像や音声が入っていないか確かめたいです。</p>
             </div>
             <figure class="today-one-kei-visual">
               <img src="image/today-one/kei-note.webp" alt="メガホン、ノート、虫眼鏡のコラージュ" loading="lazy" />
@@ -156,7 +159,7 @@
                   <section class="today-one-section today-one-basic" aria-labelledby="today-one-basic-title">
           <p class="section-kicker">Basic Information</p>
           <h2 id="today-one-basic-title">基本情報</h2>
-          <dl><div><dt>種別</dt><dd>コマンドラインツール</dd></div><div><dt>公式サイト</dt><dd><a href="https://jqlang.org/" target="_blank" rel="noopener noreferrer">公式サイトを開く（外部サイト）</a></dd></div><div><dt>確認日</dt><dd><time datetime="2026-12-25">2026-12-25</time></dd></div><div><dt>料金</dt><dd>jqはMITライセンスで公開され、ローカルで無償利用できます。この例に外部APIや有料サービスは不要です。</dd></div><div><dt>利用条件</dt><dd>jqを実行できるPCとJSONファイルが必要です。公式サイトはWindows、macOS、Linux向けの実行ファイルを案内しています。</dd></div><div><dt>ライセンス</dt><dd>MIT License</dd></div><div><dt>補足</dt><dd>活用例は公式情報に基づく想定で、実機検証は未実施です。jqはJSON処理ツールであり、Agent SkillやMCPではありません。</dd></div></dl>
+          <dl><div><dt>種別</dt><dd>動画編集ツール</dd></div><div><dt>公式サイト</dt><dd><a href="https://losslesscut.app/" target="_blank" rel="noopener noreferrer">公式サイトを開く（外部サイト）</a></dd></div><div><dt>確認日</dt><dd><time datetime="2026-12-26">2026-12-26</time></dd></div><div><dt>料金</dt><dd>GitHub版は無料で利用できます。Mac App Store版とMicrosoft Store版は有料です。</dd></div><div><dt>利用条件</dt><dd>対応するWindows、macOS、LinuxのPCと動画ファイルが必要です。無料で試す場合は公式GitHub版を入手します。</dd></div><div><dt>ライセンス</dt><dd>GPL-2.0</dd></div><div><dt>補足</dt><dd>活用例は公式情報に基づく想定で、実機検証は未実施です。動画編集ツールであり、Agent SkillやMCPではありません。</dd></div></dl>
         </section>
         </div>
       </article>
@@ -165,9 +168,9 @@
           <p class="section-kicker">Archive</p>
           <h2 id="today-one-archive-promo-title">これまでのひとつ。</h2>
         </div>
-        <a class="today-one-archive-latest" href="today-one/archive/2026-12-24-sqlite-cli-count-survey-csv-answers-by-category">
-          <time datetime="2026-12-24">2026.12.24</time>
-          <strong>SQLite CLIでアンケートCSVの回答を項目別に数えられる？</strong>
+        <a class="today-one-archive-latest" href="today-one/archive/2026-12-25-jq-extract-public-json-fields-for-review">
+          <time datetime="2026-12-25">2026.12.25</time>
+          <strong>jqでJSONから必要な項目だけ取り出せる？</strong>
           <span>この日のひとつを見る →</span>
         </a>
         <a class="today-one-archive-index-link" href="today-one/archive/">アーカイブを見る <span aria-hidden="true">→</span></a>

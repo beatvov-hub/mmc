@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-26",
   "entries": [
     {
       "date": "2026-08-28",
@@ -5815,6 +5815,56 @@
       "license": "MIT License",
       "notes": "活用例は公式情報に基づく想定で、実機検証は未実施です。jqはJSON処理ツールであり、Agent SkillやMCPではありません。",
       "verifiedAt": "2026-12-25",
+      "status": "published"
+    },
+    {
+      "date": "2026-12-26",
+      "slug": "losslesscut-extract-gameplay-clip-without-reencoding",
+      "useCategory": "デザイン・動画・ゲーム制作",
+      "name": "LosslessCut",
+      "category": "動画編集ツール",
+      "officialUrl": "https://losslesscut.app/",
+      "archiveTitle": "LosslessCutでゲーム動画の必要な場面だけ切り出せる？",
+      "archiveDescription": "LosslessCutでゲームの確認用動画から一場面を再圧縮せずに切り出す手順と、開始位置の注意点を紹介します。",
+      "forWho": "ゲームの確認用動画が長く、共有したい場面だけを取り出したい制作担当者向けです。",
+      "summary": "LosslessCutは、動画の必要な区間を再圧縮せずに別ファイルへ切り出せる道具です。",
+      "useFor": "例えば、ゲームの操作確認動画から一場面を切り出す想定例です。LosslessCutを使えるPCと、共有可能な短いダミー動画を用意し、動画を画面にドラッグします。タイムラインで開始位置に移動してI、終了位置でOを押し、Exportを押して設定を確認してからもう一度Exportを押します。できた別ファイルを再生し、最初は一場面だけで、必要な動きとその前後が含まれるか確認します。",
+      "whyToday": "長い録画をそのまま渡すと、確認してほしい場面を探す手間が生じます。LosslessCutは再圧縮しない区間切り出しに特化しており、場面の共有用ファイルを作れます。",
+      "cautions": "再圧縮しない切り出しでは、開始位置が指定より前のキーフレームになることがあります。不要な映像や音声が残っていないか、書き出したファイルを確認してください。",
+      "faq": [
+        {
+          "question": "切り出した動画の開始位置が指定より前になるのはなぜ？",
+          "answer": "再圧縮しない切り出しは、指定位置より前にあるキーフレームから始まるためです。書き出した動画を再生して範囲を確かめてください。"
+        },
+        {
+          "question": "元の動画は上書きされますか？",
+          "answer": "通常の書き出しでは元の動画は変更されず、別ファイルが作られます。"
+        }
+      ],
+      "officialSources": [
+        {
+          "label": "公式：最初の切り出し手順",
+          "url": "https://losslesscut.app/docs/getting-started"
+        },
+        {
+          "label": "公式FAQ：無料配布と開始位置",
+          "url": "https://github.com/mifi/lossless-cut/blob/master/docs/faq.md"
+        },
+        {
+          "label": "公式GitHub：配布とライセンス",
+          "url": "https://github.com/mifi/lossless-cut"
+        }
+      ],
+      "recommendedFor": {
+        "employeeId": "MMC-003",
+        "reason": "ゲーム制作部長のたかけんに、ダミーの操作確認動画から注目場面を切り出してもらい、前後の範囲を確認した共有用クリップを受け取りたいです。"
+      },
+      "keiComment": "確認したい場面を短く渡せると、見る人が迷いにくいですね。共有前に冒頭へ余分な映像や音声が入っていないか確かめたいです。",
+      "pricing": "GitHub版は無料で利用できます。Mac App Store版とMicrosoft Store版は有料です。",
+      "conditions": "対応するWindows、macOS、LinuxのPCと動画ファイルが必要です。無料で試す場合は公式GitHub版を入手します。",
+      "license": "GPL-2.0",
+      "notes": "活用例は公式情報に基づく想定で、実機検証は未実施です。動画編集ツールであり、Agent SkillやMCPではありません。",
+      "verifiedAt": "2026-12-26",
       "status": "published"
     }
   ]
