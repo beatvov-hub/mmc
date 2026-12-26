@@ -86,7 +86,7 @@ def render_work_card_visual(work: dict) -> str:
         return ""
     return (
         '            <figure class="work-card-visual">\n'
-        f'              <img src="{esc(visual["square"])}" width="1254" height="1254" loading="lazy" alt="{esc(work["title"])}のキービジュアル" />\n'
+        f'              <img src="{esc(visual["square"])}" width="1254" height="1254" loading="lazy" alt="{esc(work.get("visualAlt") or work["title"] + "のキービジュアル")}" />\n'
         "            </figure>"
     )
 
@@ -96,10 +96,10 @@ def render_work_detail_visual(work: dict) -> str:
     if not visual:
         return ""
     return (
-        '      <figure class="work-detail-visual">\n'
+        f'      <figure class="work-detail-visual{ " work-detail-visual--landscape" if work.get("landscapeVisualOnly") else "" }">\n'
         "        <picture>\n"
         f'          <source media="(max-width: 620px)" srcset="../{esc(visual["portrait"])}" />\n'
-        f'          <img src="../{esc(visual["landscape"])}" width="1672" height="941" loading="eager" alt="{esc(work["title"])}のキービジュアル" />\n'
+        f'          <img src="../{esc(visual["landscape"])}" width="1672" height="941" loading="eager" alt="{esc(work.get("visualAlt") or work["title"] + "のキービジュアル")}" />\n'
         "        </picture>\n"
         "      </figure>"
     )
@@ -362,7 +362,7 @@ def is_published_game(work: dict) -> bool:
 GAME_GENRES = [
     ("strategy", "戦略・ボードゲーム", {"mmc-werewolf-lab", "route47", "teiji", "chair-hideout", "tile-control", "shirokuro-forest", "kamimura-phase-duel", "hits-and-outs", "mind-bluff", "gift-bluff", "saino-eden", "kaisai-oh"}),
     ("puzzle", "パズル・ことば", {"sushi-showtime", "word-link-rush", "perfect-madori", "3d-puzzle-archive", "illuminastraea"}),
-    ("action", "アクション・シューティング", {"crazzzy-movers", "keep-it-going", "cat-escape-coaster", "rubber-steel-underground", "my-star-cheese", "reiwa-ninja"}),
+    ("action", "アクション・シューティング", {"vacancy", "crazzzy-movers", "keep-it-going", "cat-escape-coaster", "rubber-steel-underground", "my-star-cheese", "reiwa-ninja"}),
     ("simulation", "育成・シミュレーション", {"my-gent-cost", "starline", "shotengai-saisei-game", "copypasta9"}),
     ("adventure", "探偵・アドベンチャー", {"misleading-detective-agency", "re-witness"}),
     ("ai", "AIと遊ぶ", {"personality-test-for-ai"}),
