@@ -14,6 +14,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="../favicon.ico" />
     <link rel="stylesheet" href="../styles.css?v=20261016-logo" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ChatGPTの連携は『確認・切断・データ削除』を分けて管理する", "description": "OpenAIは、ChatGPTのアプリ権限設定は、接続済みアカウントを使う時に読み取りや操作の確認をいつ求めるかを決めるもので、接続そのものや提供元アカウントの権限を取り消す設定ではないと説明しています。選べる確認方法はアカウント、アプリ、ワークスペースによって異なり、読み取りを許可して変更時に確認する設定や、すべての操作前に確認する設定などがあります。今後のアクセスを止めるにはアプリをDisconnectしますが、別アカウントや管理者管理の接続が残る場合があります。また、Disconnectだけでは既存・アーカイブ済み会話、保存ファイル、Memory summaryや保存済みMemoryは自動削除されません。連携を使う時は確認の粒度を選び、終了時は接続・会話やファイル・Memoryを別々に確認します。", "datePublished": "2026-09-04", "mainEntityOfPage": "https://mainichi-miru.com/ai-forensics/case-20260904-03", "inLanguage": "ja", "dateModified": "2026-12-26"}</script>
     <!-- GOOGLE_TAG_START -->
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-35Q8QP7V1W"></script>
@@ -29,8 +30,7 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9855736132276938"
       crossorigin="anonymous"></script>
     <!-- ADSENSE_END -->
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ChatGPTの連携は『確認・切断・データ削除』を分けて管理する", "description": "OpenAIは、ChatGPTのアプリ権限設定は、接続済みアカウントを使う時に読み取りや操作の確認をいつ求めるかを決めるもので、接続そのものや提供元アカウントの権限を取り消す設定ではないと説明しています。選べる確認方法はアカウント、アプリ、ワークスペースによって異なり、読み取りを許可して変更時に確認する設定や、すべての操作前に確認する設定などがあります。今後のアクセスを止めるにはアプリをDisconnectしますが、別アカウントや管理者管理の接続が残る場合があります。また、Disconnectだけでは既存・アーカイブ済み会話、保存ファイル、Memory summaryや保存済みMemoryは自動削除されません。連携を使う時は確認の粒度を選び、終了時は接続・会話やファイル・Memoryを別々に確認します。", "datePublished": "2026-09-04", "mainEntityOfPage": "https://mainichi-miru.com/ai-forensics/case-20260904-03", "inLanguage": "ja"}</script>
-</head>
+  </head>
   <body class="subpage ai-forensics-page forensics-article-page">
     <!-- SITE_HEADER_START -->
     <header class="site-header" aria-label="サイトヘッダー">
@@ -75,6 +75,7 @@
               <span>セキュリティ・権限</span>
               <span>標準</span>
               <time datetime="2026-09-04">2026.09.04</time>
+              <span>更新 <time datetime="2026-12-26">2026.12.26</time></span>
             </div>
             <h1>ChatGPTの連携は『確認・切断・データ削除』を分けて管理する</h1>
             <p>OpenAIは、ChatGPTのアプリ権限設定は、接続済みアカウントを使う時に読み取りや操作の確認をいつ求めるかを決めるもので、接続そのものや提供元アカウントの権限を取り消す設定ではないと説明しています。選べる確認方法はアカウント、アプリ、ワークスペースによって異なり、読み取りを許可して変更時に確認する設定や、すべての操作前に確認する設定などがあります。今後のアクセスを止めるにはアプリをDisconnectしますが、別アカウントや管理者管理の接続が残る場合があります。また、Disconnectだけでは既存・アーカイブ済み会話、保存ファイル、Memory summaryや保存済みMemoryは自動削除されません。連携を使う時は確認の粒度を選び、終了時は接続・会話やファイル・Memoryを別々に確認します。</p>
@@ -174,6 +175,11 @@
               <h3>Memoryの確認</h3>
               <p>Memoryを有効にしている場合は、Memoryの設定で保存済み内容を確認し、不要なものを別途削除します。アプリ接続の解除だけではMemory summaryや保存済みMemoryは消えません。</p>
             </article>
+            <article class="inspection-card priority-high">
+              <span>優先して確認</span>
+              <h3>iCloudのアプリ用パスワードはApple側で確認</h3>
+              <p>OpenAIは、ChatGPTでiCloud接続を解除しても、Apple側のアプリ用パスワードは取り消されないと案内しています。必要ならApple Accountの「サインインとセキュリティ」→「アプリ用パスワード」で対象を確認して個別に無効化します。同じパスワードを使うほかの接続にも影響する場合があるため、取り消す前に利用先を確認しましょう。</p>
+            </article>
           </div>
         </section>
 
@@ -193,6 +199,7 @@
             <li><strong>対象アプリの他のConnected accountsや、組織管理の接続が残っていないかを確認する</strong><span>一つのアカウントを切っても、別アカウントや管理者管理の接続は残る場合があります。</span></li>
             <li><strong>連携中に作った会話や保存ファイルを見直し、残さないものを削除する</strong><span>Disconnectは既存・アーカイブ済み会話や保存ファイルを自動削除しません。</span></li>
             <li><strong>Memoryの設定で保存済みMemoryを確認し、不要な内容を別途削除する</strong><span>Memory summaryや保存済みMemoryは、アプリ連携の解除とは別に管理されます。</span></li>
+            <li><strong>iCloud連携を終える場合はApple側のアプリ用パスワードも確認する</strong><span>ChatGPTの接続解除だけではApple側のパスワードが無効にならないためです。</span></li>
             </ul></div>
             <div><h3>避けたい行動</h3><ul class="action-list avoid-action-list">
             <li><strong>Disconnectだけで、プロジェクトに関する会話やファイルがすべて消えたと判断する</strong><span>接続解除は既存の会話や保存ファイルを自動削除しません。</span></li>
@@ -215,7 +222,7 @@
             <img src="../image/icon/icon_mmc010.jpg" alt="誠のアイコン" loading="lazy" />
           </figure>
           <div>
-            <h2>誠主任からひとこと</h2>
+            <h2>誠からひとこと</h2>
             <blockquote>『連携を切る』という言葉は、全部を片付けた感じがして便利です。でも実際には、未来のアクセスを止めることと、過去に作った記録を整理することは別の仕事です。入口の鍵を閉めたあと、机の上に残った書類も確認する。その二段階を意識しておくと、必要な連携を試す時にも、終える時にも落ち着いて扱えます。</blockquote>
           </div>
         </section>
@@ -243,33 +250,21 @@
               <span>OpenAI Help Center</span>
               <span>その他</span>
             </li>
+            <li>
+              <strong><a href="https://help.openai.com/en/articles/20001494-connecting-and-managing-app-accounts-in-chatgpt" target="_blank" rel="noopener noreferrer">Connecting and managing app accounts in ChatGPT<span class="visually-hidden">（外部リンク）</span></a></strong>
+              <span>OpenAI Help Center</span>
+              <span>その他</span>
+            </li>
+            <li>
+              <strong><a href="https://support.apple.com/ja-jp/102654" target="_blank" rel="noopener noreferrer">アプリ用パスワードを使ってApple Accountでアプリにサインインする<span class="visually-hidden">（外部リンク）</span></a></strong>
+              <span>Apple サポート</span>
+              <span>その他</span>
+            </li>
           </ul>
         </section>
         <section class="forensics-article-section forensics-related">
           <h2>関連記事</h2>
           <div class="forensics-related-grid">
-          <a class="forensics-card tone-calm" href="case-20260828-02" data-forensics-card data-category="work-use" data-level="3" data-difficulty="beginner" data-search-text="一時チャットは「記憶なし」だけではない。開始前に選ぶパーソナライズと保存後の変化 一時チャットは開始前の設定で変わる OpenAIは2026年8月27日、ChatGPTのTemporary Chatで、開始時にパーソナライズの有無を選べるようにしたと案内しました。既定の非パーソナライズは既存Memory、Custom Instructions、Pluginsを使いませんが、パーソナライズを選ぶとそれらを参照して回答を整えられます。どちらのTemporary Chatも新しいMemoryを作らず、保存するまで履歴には出ません。ただし開始後にこの選択は変更できず、保存すると通常チャットになり、アカウントのパーソナライズやモデル改善の設定が適用されます。つまり「一時」と表示されていることだけで決めず、過去の設定や接続ツールを使う必要があるか、保存する可能性があるかを開始前に分けて選ぶ必要があります。 仕事・AI活用 はじめて ChatGPT Temporary Chat Memory Custom Instructions Plugins データ設定 一時チャット 業務利用 ChatGPTで一時的な下書きや相談をする人 過去の好み・カスタム指示・プラグインを使うか迷う人 一時チャットを後から保存することがある人">
-            <div class="forensics-card-head">
-              <span class="forensics-card-icon" aria-hidden="true">temporary-chat-settings</span>
-              <div>
-                <p>一時チャットは開始前の設定で変わる</p>
-                <h3>一時チャットは「記憶なし」だけではない。開始前に選ぶパーソナライズと保存後の変化</h3>
-              </div>
-            </div>
-            <div class="forensics-card-meta">
-              <time datetime="2026-08-28">2026.08.28</time>
-              <span>仕事・AI活用</span>
-              <span>はじめて</span>
-            </div>
-            <p class="forensics-card-summary">OpenAIは2026年8月27日、ChatGPTのTemporary Chatで、開始時にパーソナライズの有無を選べるようにしたと案内しました。既定の非パーソナライズは既存Memory、Custom Instructions、Pluginsを使いませんが、パーソナライズを選ぶとそれらを参照して回答を整えられます。どちらのTemporary Chatも新しいMemoryを作らず、保存するまで履歴には出ません。ただし開始後にこの選択は変更できず、保存すると通常チャットになり、アカウントのパーソナライズやモデル改善の設定が適用されます。つまり「一時」と表示されていることだけで決めず、過去の設定や接続ツールを使う必要があるか、保存する可能性があるかを開始前に分けて選ぶ必要があります。</p>
-            <div class="forensics-card-level">
-              <strong>確認レベル 3</strong>
-              <span>開始時設定と保存後の扱いを分けて確認する</span>
-            </div>
-            <ul class="forensics-card-audience"><li>ChatGPTで一時的な下書きや相談をする人</li><li>過去の好み・カスタム指示・プラグインを使うか迷う人</li></ul>
-            <ul class="pill-list forensics-card-tags"><li>ChatGPT</li><li>Temporary Chat</li><li>Memory</li></ul>
-            <span class="mini-button">記事を見る</span>
-          </a>
           <a class="forensics-card tone-calm" href="case-20260922-02" data-forensics-card data-category="work-use" data-level="4" data-difficulty="advanced" data-search-text="社内ChatGPTの同期検索は、個人のアプリ連携と別に範囲を確認する ChatGPT同期検索は個人連携と別に管理する OpenAIは、管理者が設定するChatGPTのアプリ同期は、個人が外部アカウントを接続して行うライブ利用とは別の仕組みだと案内しています。同期検索で参照できる内容は、管理者が選んだソース範囲だけでなく、元のGoogle Drive、SharePoint、Microsoft Teamsなどで各メンバーが閲覧できる範囲にも従います。個人接続を外しても管理者同期の情報源が消えるとは限らず、メンバー自身では管理者同期のソースを切断できません。導入前に、同期範囲・役割・元サービス権限を分けて確認する記事です。 仕事・AI活用 発展 ChatGPT 同期検索 Google Drive SharePoint Microsoft Teams 社内資料 組織でChatGPTのアプリ同期を検討する人 社内資料をAI検索に使う管理者">
             <div class="forensics-card-head">
               <span class="forensics-card-icon" aria-hidden="true">chatgpt-admin-sync</span>
@@ -290,6 +285,29 @@
             </div>
             <ul class="forensics-card-audience"><li>組織でChatGPTのアプリ同期を検討する人</li><li>社内資料をAI検索に使う管理者</li></ul>
             <ul class="pill-list forensics-card-tags"><li>ChatGPT</li><li>同期検索</li><li>Google Drive</li></ul>
+            <span class="mini-button">記事を見る</span>
+          </a>
+          <a class="forensics-card tone-calm" href="case-20260828-02" data-forensics-card data-category="work-use" data-level="3" data-difficulty="beginner" data-search-text="一時チャットは「記憶なし」だけではない。開始前に選ぶパーソナライズと保存後の変化 一時チャットは開始前の設定で変わる OpenAIは2026年8月27日、ChatGPTのTemporary Chatで、開始時にパーソナライズの有無を選べるようにしたと案内しました。既定の非パーソナライズは既存Memory、Custom Instructions、Pluginsを使いませんが、パーソナライズを選ぶとそれらを参照して回答を整えられます。どちらのTemporary Chatも新しいMemoryを作らず、保存するまで履歴には出ません。ただし開始後にこの選択は変更できず、保存すると通常チャットになり、アカウントのパーソナライズやモデル改善の設定が適用されます。つまり「一時」と表示されていることだけで決めず、過去の設定や接続ツールを使う必要があるか、保存する可能性があるかを開始前に分けて選ぶ必要があります。 ただしOpenAIは、まれな高リスクの状況では、安全性のために過去の会話の限定的な文脈を使う場合があるとも説明しています。 仕事・AI活用 はじめて ChatGPT Temporary Chat Memory Custom Instructions Plugins データ設定 一時チャット 業務利用 ChatGPTで一時的な下書きや相談をする人 過去の好み・カスタム指示・プラグインを使うか迷う人 一時チャットを後から保存することがある人">
+            <div class="forensics-card-head">
+              <span class="forensics-card-icon" aria-hidden="true">temporary-chat-settings</span>
+              <div>
+                <p>一時チャットは開始前の設定で変わる</p>
+                <h3>一時チャットは「記憶なし」だけではない。開始前に選ぶパーソナライズと保存後の変化</h3>
+              </div>
+            </div>
+            <div class="forensics-card-meta">
+              <time datetime="2026-08-28">2026.08.28</time>
+              <span>更新 <time datetime="2026-12-25">2026.12.25</time></span>
+              <span>仕事・AI活用</span>
+              <span>はじめて</span>
+            </div>
+            <p class="forensics-card-summary">OpenAIは2026年8月27日、ChatGPTのTemporary Chatで、開始時にパーソナライズの有無を選べるようにしたと案内しました。既定の非パーソナライズは既存Memory、Custom Instructions、Pluginsを使いませんが、パーソナライズを選ぶとそれらを参照して回答を整えられます。どちらのTemporary Chatも新しいMemoryを作らず、保存するまで履歴には出ません。ただし開始後にこの選択は変更できず、保存すると通常チャットになり、アカウントのパーソナライズやモデル改善の設定が適用されます。つまり「一時」と表示されていることだけで決めず、過去の設定や接続ツールを使う必要があるか、保存する可能性があるかを開始前に分けて選ぶ必要があります。 ただしOpenAIは、まれな高リスクの状況では、安全性のために過去の会話の限定的な文脈を使う場合があるとも説明しています。</p>
+            <div class="forensics-card-level">
+              <strong>確認レベル 3</strong>
+              <span>開始時設定と保存後の扱いを分けて確認する</span>
+            </div>
+            <ul class="forensics-card-audience"><li>ChatGPTで一時的な下書きや相談をする人</li><li>過去の好み・カスタム指示・プラグインを使うか迷う人</li></ul>
+            <ul class="pill-list forensics-card-tags"><li>ChatGPT</li><li>Temporary Chat</li><li>Memory</li></ul>
             <span class="mini-button">記事を見る</span>
           </a>
           </div>
@@ -325,9 +343,9 @@
             <a href="../contact">お問い合わせ</a>
             <a href="../privacy-policy">プライバシーポリシー</a>
           </nav>
-          <nav class="site-footer-nav site-footer-nav--quiz" aria-label="毎日一問。メニュー">
-            <p class="site-footer-nav__title">毎日一問。</p>
-            <a href="../quiz/">毎日一問。トップ</a>
+          <nav class="site-footer-nav site-footer-nav--quiz" aria-label="AI学習室メニュー">
+            <p class="site-footer-nav__title">AI学習室</p>
+            <a href="../quiz/">AI学習室トップ</a>
             <a class="site-footer-nav__child" href="../quiz/g-kentei/">G検定</a>
             <a class="site-footer-nav__child" href="../quiz/it-passport/">ITパスポート</a>
             <a class="site-footer-nav__child" href="../quiz/generative-ai-passport/">生成AIパスポート</a>

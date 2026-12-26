@@ -34,6 +34,7 @@ PICKUP_ARTICLE_IDS = [
 
 # Consolidated duplicate pages keep their older article as the canonical page.
 RETIRED_CASE_REDIRECTS = {
+    "case-20261225-02": "case-20261108-03",
     "case-20260910-01": "case-20260903-01",
     "case-20260910-02": "case-20260903-02",
     "case-20260914-02": "case-20260902-03",

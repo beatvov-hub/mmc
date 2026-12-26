@@ -64,6 +64,11 @@
       "title": "Memoryの確認",
       "description": "Memoryを有効にしている場合は、Memoryの設定で保存済み内容を確認し、不要なものを別途削除します。アプリ接続の解除だけではMemory summaryや保存済みMemoryは消えません。",
       "priority": "high"
+    },
+    {
+      "title": "iCloudのアプリ用パスワードはApple側で確認",
+      "description": "OpenAIは、ChatGPTでiCloud接続を解除しても、Apple側のアプリ用パスワードは取り消されないと案内しています。必要ならApple Accountの「サインインとセキュリティ」→「アプリ用パスワード」で対象を確認して個別に無効化します。同じパスワードを使うほかの接続にも影響する場合があるため、取り消す前に利用先を確認しましょう。",
+      "priority": "high"
     }
   ],
   "verificationLevel": 2,
@@ -94,6 +99,10 @@
     {
       "action": "Memoryの設定で保存済みMemoryを確認し、不要な内容を別途削除する",
       "reason": "Memory summaryや保存済みMemoryは、アプリ連携の解除とは別に管理されます。"
+    },
+    {
+      "action": "iCloud連携を終える場合はApple側のアプリ用パスワードも確認する",
+      "reason": "ChatGPTの接続解除だけではApple側のパスワードが無効にならないためです。"
     }
   ],
   "avoidActions": [
@@ -151,11 +160,26 @@
       "sourceType": "official-product-documentation",
       "publishedAt": null,
       "url": "https://help.openai.com/en/articles/10408842-google-connector-for-chatgpt-data-controls-faq"
+    },
+    {
+      "title": "Connecting and managing app accounts in ChatGPT",
+      "publisher": "OpenAI Help Center",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://help.openai.com/en/articles/20001494-connecting-and-managing-app-accounts-in-chatgpt"
+    },
+    {
+      "title": "アプリ用パスワードを使ってApple Accountでアプリにサインインする",
+      "publisher": "Apple サポート",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://support.apple.com/ja-jp/102654"
     }
   ],
   "visualSuggestion": {
     "mainVisual": "ChatGPTの連携終了を三つに分けた図解。左から『アカウントをDisconnect』、『関連会話・ファイルを確認して削除』、『Memoryを確認して削除』の順に置き、Disconnectだけでは後ろ二つが自動で完了しないことを明確にする。",
     "cardIcon": "chatgpt-app-disconnect-checklist",
     "accentTone": "caution"
-  }
+  },
+  "updatedAt": "2026-12-26"
 }

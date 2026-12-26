@@ -1,0 +1,149 @@
+{
+  "id": "case-20261226-02",
+  "publishedAt": "2026-12-26",
+  "title": "Androidで「不明なアプリのインストール」を許可してしまったら？ Pixelの設定と確認方法",
+  "shortTitle": "Pixelの不明なアプリの許可",
+  "category": "security",
+  "difficulty": "beginner",
+  "targetAudience": [
+    "Pixelで不審なアプリのインストール許可をオンにした人"
+  ],
+  "summary": "Pixelでは設定から提供元ごとの「不明なアプリのインストール」の許可を確認し、不要ならオフにできます。許可をオフにしてもインストール済みアプリが自動で消えるとは限らないため、別に確認しましょう。",
+  "scenario": {
+    "headline": "Pixelで不明なアプリのインストールを許可してしまった",
+    "description": "Pixelでは設定から提供元ごとの「不明なアプリのインストール」の許可を確認し、不要ならオフにできます。許可をオフにしてもインストール済みアプリが自動で消えるとは限らないため、別に確認しましょう。",
+    "whyItMatters": "許可を戻すことと、入っているアプリを確認することは別です。何をしたか順に整理してから対処しましょう。"
+  },
+  "question": {
+    "text": "不明なアプリのインストールを許可してしまったら？",
+    "choices": [
+      {
+        "id": "correct",
+        "label": "提供元の許可を確認し、入れたアプリや権限も別に確認する",
+        "description": "対象と条件を確認して対応します。"
+      },
+      {
+        "id": "wrong1",
+        "label": "許可をオフにすれば既に入れたアプリも必ず削除されると思う",
+        "description": "状況や条件を確認しましょう。"
+      },
+      {
+        "id": "wrong2",
+        "label": "アプリが求めた制限付き設定を確認せず許可する",
+        "description": "公式の窓口で確認しましょう。"
+      }
+    ],
+    "recommendedAnswers": [
+      "correct"
+    ],
+    "explanation": "Pixelでは設定から提供元ごとの「不明なアプリのインストール」の許可を確認し、不要ならオフにできます。許可をオフにしてもインストール済みアプリが自動で消えるとは限らないため、別に確認しましょう。"
+  },
+  "inspectionPoints": [
+    {
+      "title": "まず対象を確認",
+      "description": "この手順はGoogle Pixelの公式案内をもとにしています。Androidの版やメーカーによって表示は異なります。職場の管理端末や削除対象に迷う場合は管理者に相談します。",
+      "priority": "high"
+    },
+    {
+      "title": "提供元の許可をオフ",
+      "description": "設定→「アプリ」→「特別なアプリアクセス」→「不明なアプリのインストール」を開き、許可したブラウザなどを選び「この提供元のアプリを許可」をオフにします。",
+      "priority": "high"
+    },
+    {
+      "title": "インストール済みアプリを別に確認",
+      "description": "提供元の許可をオフにする操作は、既にインストールしたアプリを自動で削除する操作ではありません。不審なアプリを入れた場合は、アプリ一覧で名前を確認し、削除を検討します。",
+      "priority": "high"
+    },
+    {
+      "title": "ユーザー補助などの設定に注意",
+      "description": "Androidは、アプリが制限付き設定を求める場合に注意を促しています。ユーザー補助へのアクセスは画面の読み取りや操作に関わるため、信頼できないアプリの要求を許可しません。既に許可した場合は、設定を確認し、判断に迷えば専門家に相談します。",
+      "priority": "medium"
+    },
+    {
+      "title": "情報を入力した場合",
+      "description": "Play プロテクトの警告も確認します。ID、パスワード、認証コードや決済情報を入力した場合は、端末の状況に注意しつつ別の信頼できる端末や公式連絡先からサービス・カード会社へ相談します。",
+      "priority": "medium"
+    }
+  ],
+  "verificationLevel": 3,
+  "verificationLabel": "公式資料と確認手順を確認",
+  "verificationMessage": "公式案内をもとに、対象と操作の条件を確認しました。",
+  "verdict": {
+    "label": "提供元の許可を確認し、入れたアプリや権限も別に確認する",
+    "description": "Pixelでは設定から提供元ごとの「不明なアプリのインストール」の許可を確認し、不要ならオフにできます。許可をオフにしてもインストール済みアプリが自動で消えるとは限らないため、別に確認しましょう。",
+    "confidence": "high"
+  },
+  "safeActions": [
+    {
+      "action": "提供元ごとのインストール許可を確認する",
+      "reason": "ブラウザなどの提供元単位で設定されています。"
+    },
+    {
+      "action": "不審なアプリと要求された権限を確認する",
+      "reason": "許可解除だけではインストール済みアプリの削除にはなりません。"
+    },
+    {
+      "action": "情報を入力した場合は公式窓口へ相談する",
+      "reason": "アカウントや支払いの保護が必要になる場合があります。"
+    }
+  ],
+  "avoidActions": [
+    {
+      "action": "警告を無視して再度アプリを入れる",
+      "reason": "提供元や操作の安全性を確認できていません。"
+    },
+    {
+      "action": "許可をオフにしただけですべて解決したと思う",
+      "reason": "既に入ったアプリや入力した情報は別に確認が必要です。"
+    }
+  ],
+  "positiveUse": {
+    "title": "確認の順番を整理する",
+    "description": "公式案内で対象と条件を確認し、状況に合う対応を選びましょう。",
+    "examples": [
+      "提供元ごとのインストール許可を確認する",
+      "不審なアプリと要求された権限を確認する",
+      "情報を入力した場合は公式窓口へ相談する"
+    ]
+  },
+  "makotoComment": "許可を戻すことと、入っているアプリを確認することは別です。何をしたか順に整理してから対処しましょう。",
+  "oneLineLesson": "許可を戻すことと、入っているアプリを確認することは別です。何をしたか順に整理してから対処しましょう。",
+  "tags": [
+    "Android",
+    "Pixel",
+    "不明なアプリ",
+    "セキュリティ"
+  ],
+  "sources": [
+    {
+      "title": "Google Pixel にアプリをダウンロードする",
+      "publisher": "Google Pixel ヘルプ",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://support.google.com/pixelphone/answer/7391672?hl=ja"
+    },
+    {
+      "title": "制限付き設定について",
+      "publisher": "Android ヘルプ",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://support.google.com/android/answer/12623953?hl=ja"
+    },
+    {
+      "title": "Android デバイスでアプリを削除する",
+      "publisher": "Google Pixel ヘルプ",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://support.google.com/pixelphone/answer/13627402?hl=ja"
+    }
+  ],
+  "visualSuggestion": {
+    "mainVisual": "確認する対象と操作を順番に示す図",
+    "cardIcon": "shield",
+    "accentTone": "calm"
+  },
+  "relatedArticleIds": [
+    "case-20261208-01"
+  ],
+  "relatedArticlesCurated": true
+}
