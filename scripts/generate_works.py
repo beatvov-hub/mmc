@@ -172,7 +172,7 @@ def rich_detail_sections(work: dict) -> list[dict]:
     if work.get("featureOverviewOnly"):
         sections = [{"id": "overview", "title": "作品概要", "lead": work.get("storySummary", ""), "paragraphs": [work.get("overview", "")], "wide": True}]
         for index, section in enumerate(work.get("detailSections", []), start=1):
-            sections.append({"id": section.get("id") or f"detail-{index}", "title": section["title"], "paragraphs": section.get("paragraphs", []), "items": section.get("items", []), "wide": True})
+            sections.append({"id": section.get("id") or f"detail-{index}", "title": section["title"], "paragraphs": section.get("paragraphs", []), "items": section.get("items", []), "links": section.get("links", []), "wide": True})
         sections.append({"id": "status", "title": "公開状況", "paragraphs": [work.get("statusBody", "")], "wide": True})
         return sections
     sections: list[dict] = [
@@ -288,6 +288,8 @@ def render_rich_detail_article(work: dict, section: dict) -> str:
     else:
         lines.extend(render_work_paragraphs(section.get("paragraphs", [])))
         lines.extend(render_work_items(section.get("items", [])))
+        for link in section.get("links", []):
+            lines.append(f'          <p><a class="mini-button mini-button-secondary" href="{esc(link["url"])}" target="_blank" rel="noopener noreferrer">{esc(link["label"])}</a></p>')
     lines.append("        </article>")
     return "\n".join(lines)
 
