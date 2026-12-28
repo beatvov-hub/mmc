@@ -30,7 +30,7 @@ def story(blocks):
  heads=[b for b in blocks if b['type']=='heading']
  if heads:
   lines.append('<nav aria-label="会話の目次">')
-  lines.extend(f'<a class="lounge-log-link" href="#{esc(b["id"])}">{esc(b["text"])}</a> ' for b in heads)
+  lines.extend(f'<a class="lounge-log-link" href="#{esc(b["id"])}">{esc(b["text"])}</a>' for b in heads)
   lines.append('</nav>')
  for b in blocks:
   t=b['type']
