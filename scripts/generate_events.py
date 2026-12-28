@@ -282,6 +282,7 @@ def update_redirects(events: list[dict]) -> None:
         f"/lounge/events/{event['slug']}.html /lounge/events/{event['slug']}{'/' if event.get('directoryDetail') else ''} 301"
         for event in events
     )
+    rules.extend(f"/lounge/events/{slug}.html /lounge/events/{slug} 301" for event in events for slug in event.get("preserveSlugs", []))
     for event in events:
         if event.get("directoryDetail"):
             rules.extend([f"/lounge/events/{event['slug']}/index.html /lounge/events/{event['slug']}/ 301", f"/lounge/events/{event['slug']} /lounge/events/{event['slug']}/ 301"])
@@ -296,6 +297,7 @@ def update_redirects(events: list[dict]) -> None:
         f"/lounge/events/{event['slug']}/ /lounge/events/{event['slug']}/index.html 200" if event.get("directoryDetail") else f"/lounge/events/{event['slug']} /lounge/events/{event['slug']}.html 200"
         for event in events
     )
+    rewrite_rules.extend(f"/lounge/events/{slug} /lounge/events/{slug}.html 200" for event in events for slug in event.get("preserveSlugs", []))
     marker = "\n".join([REDIRECTS_START, *rewrite_rules, REDIRECTS_END])
     start = text.index(REDIRECTS_START, start + len(redirect_block))
     end = text.index(REDIRECTS_END, start) + len(REDIRECTS_END)
@@ -306,6 +308,7 @@ def main() -> None:
     events = load_events()
     EVENTS_DIR.mkdir(parents=True, exist_ok=True)
     preserved_slugs = {event["slug"] for event in events if event.get("preserveDetail")}
+    preserved_slugs.update(slug for event in events for slug in event.get("preserveSlugs", []))
     for path in EVENTS_DIR.glob("*.html"):
         if path.stem not in preserved_slugs:
             path.unlink()
