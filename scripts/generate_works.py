@@ -365,7 +365,7 @@ GAME_GENRES = [
     ("strategy", "戦略・ボードゲーム", {"liar-bluff", "mmc-werewolf-lab", "route47", "teiji", "chair-hideout", "tile-control", "shirokuro-forest", "kamimura-phase-duel", "hits-and-outs", "mind-bluff", "gift-bluff", "saino-eden", "kaisai-oh"}),
     ("puzzle", "パズル・ことば", {"sushi-showtime", "word-link-rush", "perfect-madori", "3d-puzzle-archive", "illuminastraea"}),
     ("action", "アクション・シューティング", {"cop-kitty", "vacancy", "crazzzy-movers", "keep-it-going", "cat-escape-coaster", "rubber-steel-underground", "my-star-cheese", "reiwa-ninja"}),
-    ("simulation", "育成・シミュレーション", {"diamond-frontier", "my-gent-cost", "starline", "shotengai-saisei-game", "copypasta9"}),
+    ("simulation", "育成・シミュレーション", {"what-the-drone", "diamond-frontier", "my-gent-cost", "starline", "shotengai-saisei-game", "copypasta9"}),
     ("adventure", "探偵・アドベンチャー", {"misleading-detective-agency", "re-witness"}),
     ("ai", "AIと遊ぶ", {"personality-test-for-ai"}),
 ]
