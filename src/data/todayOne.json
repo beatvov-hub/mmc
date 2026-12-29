@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-30",
   "entries": [
     {
       "date": "2026-08-28",
@@ -5961,6 +5961,56 @@
       "license": "公式GitHubのソースコードはUnlicense。公式は無料版の生成音について商用利用に制限はないと案内しています。",
       "notes": "活用例は公式情報に基づく想定で、実機検証は未実施です。効果音生成ツールであり、Agent SkillやMCPではありません。",
       "verifiedAt": "2026-12-28",
+      "status": "published"
+    },
+    {
+      "date": "2026-12-30",
+      "slug": "webaim-contrast-checker-test-event-page-text-colors",
+      "useCategory": "Web運用・アクセス分析",
+      "name": "WebAIM Contrast Checker",
+      "category": "色のコントラスト確認ツール",
+      "officialUrl": "https://webaim.org/resources/contrastchecker/",
+      "archiveTitle": "WebAIM Contrast Checkerで文字と背景の色の読みやすさを確認できる？",
+      "archiveDescription": "WebAIM Contrast Checkerで文字色と背景色のコントラスト比を調べ、通常文字のWCAG AA判定を確認する方法を紹介します。",
+      "forWho": "イベント告知ページの文字と背景の組み合わせを、公開前に確認したいデザイン・Web運用担当者向けです。",
+      "summary": "WebAIM Contrast Checkerは、文字色と背景色を入力し、コントラスト比と基準に照らした判定を確認できる無料ツールです。",
+      "useFor": "例えば、イベント告知ページの本文色を確認する想定例です。文字色と背景色のカラーコードを用意し、JavaScriptを有効にしたブラウザで公式ページを開きます。Foregroundに文字色、Backgroundに背景色を入力し、Contrast RatioとNormal TextのWCAG AA判定を確認します。まず本文の一組だけ試し、結果と実際の文字・背景の色が対応しているか照合して、色コードと判定を確認メモに残します。",
+      "whyToday": "画面上では読めるように見えても、文字と背景の明るさが近いと読みにくい場合があります。この道具は色の組み合わせごとに比率と文字サイズ別の判定を示すため、修正候補を比較できます。",
+      "cautions": "この判定は入力した二色のコントラストについての確認です。ページ全体のアクセシビリティを保証するものではなく、画像やグラデーション上の文字などは実際の背景に注意が必要です。",
+      "faq": [
+        {
+          "question": "通常サイズの文字はどの数値を目安にしますか？",
+          "answer": "公式の説明では、通常文字のWCAG AAには4.5対1以上のコントラスト比が必要です。大きな文字は条件が異なります。"
+        },
+        {
+          "question": "基準に届かないときは色を調整できますか？",
+          "answer": "はい。ForegroundまたはBackgroundのLightnessスライダーを動かし、希望する比率になる色を確認できます。"
+        }
+      ],
+      "officialSources": [
+        {
+          "label": "WebAIM公式：Contrast Checkerと判定基準",
+          "url": "https://webaim.org/resources/contrastchecker/"
+        },
+        {
+          "label": "WebAIM公式：色の入力と判定の確認方法",
+          "url": "https://webaim.org/articles/contrast/evaluating"
+        },
+        {
+          "label": "WebAIM公式：無料ツールの案内",
+          "url": "https://webaim.org/newsletter/2025/september"
+        }
+      ],
+      "recommendedFor": {
+        "employeeId": "MMC-007",
+        "reason": "ブランドデザイン部のレイちゃんに、告知ページの本文と背景の一組を確認してもらい、色コードと判定のメモを受け取りたいです。"
+      },
+      "keiComment": "告知の色を決める段階で結果を残せば、修正の相談がしやすくなりますね。文字が写真の上に重なる場合は、使う場所ごとに背景が変わらないかも見ておきたいです。",
+      "pricing": "公式はContrast Checkerを無料ツールとして案内しています。この例の色の確認に有料サービスは必要ありません。",
+      "conditions": "JavaScriptを有効にしたブラウザと、確認する文字色・背景色のカラーコードが必要です。",
+      "license": "WebAIMが提供するWebツールです。",
+      "notes": "活用例は公式情報に基づく想定で、実機検証は未実施です。色の確認ツールであり、Agent SkillやMCPではありません。",
+      "verifiedAt": "2026-12-30",
       "status": "published"
     }
   ]
