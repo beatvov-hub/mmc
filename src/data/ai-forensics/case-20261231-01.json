@@ -1,0 +1,145 @@
+{
+  "id": "case-20261231-01",
+  "publishedAt": "2026-12-31",
+  "title": "Google連絡帳で消した連絡先は戻せる？ 個別復元と統合を戻すときの注意",
+  "shortTitle": "Google連絡帳の復元と誤統合",
+  "category": "work-use",
+  "difficulty": "beginner",
+  "targetAudience": [
+    "Google連絡帳で連絡先を誤って削除した人",
+    "連絡先を間違って統合した人"
+  ],
+  "summary": "Googleアカウントに保存した連絡先は、削除後30日以内ならゴミ箱から個別に復元できる場合があります。誤って統合した場合の「変更を元に戻す」は一括操作なので、他の変更への影響も確認しましょう。",
+  "scenario": {
+    "headline": "連絡先を消した、または別人の情報を統合してしまった",
+    "description": "Google連絡帳で、削除した連絡先を戻す方法と、誤統合を戻す操作の影響を確認します。",
+    "whyItMatters": "ゴミ箱からの個別復元と、連絡先への変更を一括で戻す操作では、影響する範囲が異なります。"
+  },
+  "question": {
+    "text": "連絡先を誤って削除したとき、まず確認することは？",
+    "choices": [
+      {
+        "id": "check",
+        "label": "Googleアカウントとゴミ箱を確認し、必要な連絡先を選んで復元する",
+        "description": "一括操作の前に、対象がゴミ箱にあるか確認します。"
+      },
+      {
+        "id": "wrong1",
+        "label": "すぐにすべての変更を元に戻す",
+        "description": "その後に追加した連絡先などにも影響する場合があります。"
+      },
+      {
+        "id": "wrong2",
+        "label": "ゴミ箱を空にしてから探す",
+        "description": "連絡先が完全に削除されるおそれがあります。"
+      }
+    ],
+    "recommendedAnswers": [
+      "check"
+    ],
+    "explanation": "Googleアカウントに保存した連絡先は、削除後30日以内ならゴミ箱から個別に復元できる場合があります。誤って統合した場合の「変更を元に戻す」は一括操作なので、他の変更への影響も確認しましょう。"
+  },
+  "inspectionPoints": [
+    {
+      "title": "対象はGoogleアカウントの連絡先",
+      "description": "AndroidのGoogle連絡帳を開き、右上で削除したときのGoogleアカウントを選びます。Googleアカウントに保存されていなかった連絡先は、このゴミ箱からは復元できません。別のサービスや端末内の連絡先は、それぞれの提供元の案内を確認します。",
+      "priority": "high"
+    },
+    {
+      "title": "ゴミ箱から個別に復元",
+      "description": "連絡帳の「整理」→「ゴミ箱」を開き、対象を選んで「復元」をタップします。Googleは過去30日以内に削除した連絡先を復元できると案内しています。ゴミ箱を開くには自動同期とネット接続が必要です。完全に削除する前に確認してください。",
+      "priority": "high"
+    },
+    {
+      "title": "間違えて統合した場合",
+      "description": "Googleは統合した連絡先を分割する方法として「変更を元に戻す」を案内しています。重複の統合前に、候補が同じ人か名前や番号を一件ずつ確認します。異なるGoogleアカウントの連絡先同士は統合できません。",
+      "priority": "high"
+    },
+    {
+      "title": "一括で変更を戻す前に",
+      "description": "連絡帳のプロフィール写真→「連絡先の設定」→「連絡先の編集」→「変更を元に戻す」で対象アカウントと時点を選びます。この操作は過去30日間の変更を一括で戻します。選んだ時点より後に追加した連絡先は表示されなくなるため、Googleは事前のエクスポートと後からの再追加を案内しています。",
+      "priority": "high"
+    },
+    {
+      "title": "完全削除と管理アカウント",
+      "description": "ゴミ箱から完全に削除された連絡先は「変更を元に戻す」でも復元できません。仕事や学校のアカウントは、操作前に管理者へ相談しましょう。画面の表記はアプリや端末により異なることがあります。",
+      "priority": "medium"
+    }
+  ],
+  "verificationLevel": 3,
+  "verificationLabel": "公式資料と確認手順を確認",
+  "verificationMessage": "保存先と操作の影響範囲を確認してから対応しましょう。",
+  "verdict": {
+    "label": "ゴミ箱の個別復元を確認し、一括変更の影響を確かめる",
+    "description": "Googleアカウントに保存した連絡先は、削除後30日以内ならゴミ箱から個別に復元できる場合があります。誤って統合した場合の「変更を元に戻す」は一括操作なので、他の変更への影響も確認しましょう。",
+    "confidence": "high"
+  },
+  "safeActions": [
+    {
+      "action": "削除時のGoogleアカウントを選んでゴミ箱を確認する",
+      "reason": "対象が残っていれば個別に復元できます。"
+    },
+    {
+      "action": "誤統合では一括変更の影響と現在の連絡先の保存を確認する",
+      "reason": "その後の追加や編集にも影響するためです。"
+    },
+    {
+      "action": "仕事や学校のアカウントは管理者に相談する",
+      "reason": "組織の管理や共有方法によって対応が異なります。"
+    }
+  ],
+  "avoidActions": [
+    {
+      "action": "ゴミ箱を空にしてから探す",
+      "reason": "残っている連絡先が完全に削除されます。"
+    },
+    {
+      "action": "影響範囲を確認せず過去の時点に戻す",
+      "reason": "その時点より後に追加した連絡先が表示されなくなります。"
+    }
+  ],
+  "positiveUse": {
+    "title": "連絡先の整理を落ち着いて進める",
+    "description": "保存先と操作範囲を確認してから、必要なものを復元しましょう。",
+    "examples": [
+      "Googleアカウントを確認する",
+      "ゴミ箱の対象を個別に選ぶ",
+      "一括で戻す前に現在の連絡先を保存する"
+    ]
+  },
+  "makotoComment": "一件だけ戻せる操作と、変更全体を巻き戻す操作は影響が違います。まず保存先とゴミ箱を確認しましょう。",
+  "oneLineLesson": "連絡先の個別復元と一括の変更取り消しを分けて考える。",
+  "tags": [
+    "Google連絡帳",
+    "連絡先",
+    "復元",
+    "誤削除",
+    "統合"
+  ],
+  "sources": [
+    {
+      "title": "連絡先を編集、削除する — Android",
+      "publisher": "Google 連絡先 ヘルプ",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://support.google.com/contacts/answer/7280886?co=GENIE.Platform%3DAndroid&hl=ja"
+    },
+    {
+      "title": "重複した連絡先を統合する — Android",
+      "publisher": "Google 連絡先 ヘルプ",
+      "sourceType": "official-product-documentation",
+      "publishedAt": null,
+      "url": "https://support.google.com/contacts/answer/7078226?co=GENIE.Platform%3DAndroid&hl=ja"
+    }
+  ],
+  "visualSuggestion": {
+    "mainVisual": "連絡先とゴミ箱、統合前の確認を示すイメージ",
+    "cardIcon": "shield",
+    "accentTone": "calm"
+  },
+  "relatedArticleIds": [
+    "case-20261126-02",
+    "case-20261230-01"
+  ],
+  "relatedArticlesCurated": true
+}
