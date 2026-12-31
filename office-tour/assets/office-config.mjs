@@ -100,9 +100,30 @@ export const OFFICE_CONFIG = {
     planning: { desks: [{ x: 7.3, z: 10 }, { x: 11, z: 10 }, { x: 7.3, z: 3.2 }, { x: 11, z: 3.2 }], board: { x: 13.2, z: 7 } },
     "meeting-a": { table: { x: -8, z: -5.1 } },
     "meeting-b": { table: { x: 8, z: -5.1 } },
-    lounge: { table: { x: 0, z: -15 }, sofa: { x: 7.8, z: -11.6 }, counter: { x: -9.2, z: -21.5 }, photo: { x: -11.2, z: -12.7 }, pechi: { x: 6, z: -15 } },
+    lounge: {
+      tables: [
+        { x: 0, z: -15, width: 4.3, depth: 1.8, seatOffsets: [-2.5, -1.1, 1.1, 2.5] },
+        { x: -8.7, z: -14.2, width: 2.25, depth: 1.15, seatOffsets: [0] },
+        { x: 5.9, z: -20.35, width: 2.2, depth: 1.15, seatOffsets: [0], seatAtEnds: true },
+      ],
+      sofa: { x: 7.8, z: -11.6 }, counter: { x: -9.2, z: -21.5 }, pechi: { x: 6, z: -15 },
+    },
     market: { shelf: { x: 12.1, z: -16.3 } },
   },
+  decorativePlants: [
+    // Frame the lounge seating and coffee area while keeping the path to MARKET open.
+    { kind: "kentia", x: -11.8, z: -9.85, scale: 1.12 },
+    { kind: "monstera", x: -9.8, z: -10.55, scale: 0.98 },
+    { kind: "snake", x: -6.3, z: -12.85, scale: 0.94 },
+    { kind: "pothos", x: -11.7, z: -13.7, scale: 1.1 },
+    { kind: "kentia", x: 12.1, z: -21.8, scale: 0.94 },
+    { kind: "monstera", x: -0.7, z: -21.1, scale: 1.03 },
+    { kind: "snake", x: 10.55, z: -11.4, scale: 0.86 },
+    { kind: "pothos", x: 4.35, z: -10.4, scale: 0.95 },
+    { kind: "snake", x: -11.2, z: 16, scale: 0.84 },
+    { kind: "pothos", x: -13.15, z: 5.45, scale: 0.88 },
+    { kind: "monstera", x: 12.65, z: 1.55, scale: 0.86 },
+  ],
 };
 
 export function wallRects(config = OFFICE_CONFIG) {
